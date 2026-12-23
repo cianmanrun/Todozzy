@@ -25,7 +25,7 @@ for route,title in pages.items():
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · GitZec</title>
 <meta name="description" content="Find open issues, plan a Solana community coin and follow the work behind open-source Zcash projects.">
-<meta name="theme-color" content="#ffc21b">
+<meta name="theme-color" content="#fffaf0">
 <meta property="og:title" content="GitZec | {escape(title)}">
 <meta property="og:description" content="Explore real Zcash work on GitHub, plan community funding and check pull requests.">
 <meta property="og:image" content="https://cianmanrun.github.io/gitzec/assets/gitZec.png">
@@ -45,5 +45,5 @@ for route,title in pages.items():
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')
 
-order=['icons','core','showcase','listings','discovery','studio','community','main']
+order=['icons','core','sidebar','showcase','listings','discovery','studio','community','main']
 P('assets/site.js').write_text('\n'.join(P('frontend/'+n+'.js').read_text(encoding='utf8') for n in order),encoding='utf8',newline='\n')

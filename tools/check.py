@@ -27,7 +27,7 @@ async def run():
                 path=q.get_nowait()
                 try:
                     r=await t.goto(base+path,wait_until='domcontentloaded',timeout=18000)
-                    await t.wait_for_selector('header .brand', timeout=14000)
+                    await t.wait_for_selector('header .brand:visible', timeout=14000)
                     body=await t.locator('main').inner_text()
                     if len(body)<115 or 'Could not open this page' in body: failures.add((path,'Missing content: '+body[:75]))
                     if 'Githook' in body or 'HATCH' in body: failures.add((path,'Legacy branding'))

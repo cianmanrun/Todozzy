@@ -166,21 +166,9 @@ function navigation() {
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  const nav = menus
-    .map(
-      ([name, items]) =>
-        `<div class="menu"><button class="navtoggle ${items.some(([s]) => s === route) ? "current" : ""}" aria-expanded="false">${name} ${icon("chevron-down", 14)}</button><div class="drop">${items.map(([s, l]) => a(s, l)).join("")}</div></div>`,
-    )
-    .join("");
-  $("#header").innerHTML =
-    `<div class="wrap top">${brand()}<nav id="nav">${nav}</nav><div class="tools">${ca ? `<button class="ca" title="Copy ${ca}" data-copy="${ca}">CA • ${ca.slice(0, 4)}…${ca.slice(-4)} ${icon("copy", 14)}</button>` : '<span class="ca">CA: TBA</span>'}${social}<button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button><button id="hamburger" aria-label="Navigation" aria-expanded="false">${icon("menu", 25)}</button></div></div>`;
+  sidebar(ca, social);
   $("footer").innerHTML =
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p>${social} ${ext("https://github.com/cianmanrun/gitzec", "GitHub")}</div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
-  $("#hamburger").onclick = (e) =>
-    e.currentTarget.setAttribute(
-      "aria-expanded",
-      $("#nav").classList.toggle("open"),
-    );
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -246,30 +234,11 @@ function resetWallet() {
   $("#wallet span").textContent = "Connect wallet";
 }
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("button,a"),
-    toggle = t?.classList.contains("navtoggle");
-  $$(".navtoggle").forEach((n) =>
-    n.setAttribute(
-      "aria-expanded",
-      toggle && t === n && n.getAttribute("aria-expanded") !== "true",
-    ),
-  );
-  if (!e.target.closest("#header")) {
-    $("#nav")?.classList.remove("open");
-    $("#hamburger")?.setAttribute("aria-expanded", "false");
-  }
+  const t = e.target.closest("button,a");
   if (t?.hasAttribute("data-close")) $("#modal").close();
   if (t?.dataset.copy)
     navigator.clipboard
       .writeText(t.dataset.copy)
       .then(() => toast("Copied"))
       .catch(() => toast("Clipboard unavailable"));
-});
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    $$(".navtoggle,#hamburger").forEach((n) =>
-      n.setAttribute("aria-expanded", "false"),
-    );
-    $("#nav")?.classList.remove("open");
-  }
 });

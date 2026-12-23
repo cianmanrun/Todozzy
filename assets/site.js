@@ -256,21 +256,9 @@ function navigation() {
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  const nav = menus
-    .map(
-      ([name, items]) =>
-        `<div class="menu"><button class="navtoggle ${items.some(([s]) => s === route) ? "current" : ""}" aria-expanded="false">${name} ${icon("chevron-down", 14)}</button><div class="drop">${items.map(([s, l]) => a(s, l)).join("")}</div></div>`,
-    )
-    .join("");
-  $("#header").innerHTML =
-    `<div class="wrap top">${brand()}<nav id="nav">${nav}</nav><div class="tools">${ca ? `<button class="ca" title="Copy ${ca}" data-copy="${ca}">CA • ${ca.slice(0, 4)}…${ca.slice(-4)} ${icon("copy", 14)}</button>` : '<span class="ca">CA: TBA</span>'}${social}<button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button><button id="hamburger" aria-label="Navigation" aria-expanded="false">${icon("menu", 25)}</button></div></div>`;
+  sidebar(ca, social);
   $("footer").innerHTML =
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p>${social} ${ext("https://github.com/cianmanrun/gitzec", "GitHub")}</div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
-  $("#hamburger").onclick = (e) =>
-    e.currentTarget.setAttribute(
-      "aria-expanded",
-      $("#nav").classList.toggle("open"),
-    );
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -336,18 +324,7 @@ function resetWallet() {
   $("#wallet span").textContent = "Connect wallet";
 }
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("button,a"),
-    toggle = t?.classList.contains("navtoggle");
-  $$(".navtoggle").forEach((n) =>
-    n.setAttribute(
-      "aria-expanded",
-      toggle && t === n && n.getAttribute("aria-expanded") !== "true",
-    ),
-  );
-  if (!e.target.closest("#header")) {
-    $("#nav")?.classList.remove("open");
-    $("#hamburger")?.setAttribute("aria-expanded", "false");
-  }
+  const t = e.target.closest("button,a");
   if (t?.hasAttribute("data-close")) $("#modal").close();
   if (t?.dataset.copy)
     navigator.clipboard
@@ -355,14 +332,80 @@ document.addEventListener("click", (e) => {
       .then(() => toast("Copied"))
       .catch(() => toast("Clipboard unavailable"));
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") {
-    $$(".navtoggle,#hamburger").forEach((n) =>
-      n.setAttribute("aria-expanded", "false"),
-    );
-    $("#nav")?.classList.remove("open");
+
+const sidebarIcons = ["search", "coins", "bot", "code-xml", "book-open"];
+function sidebar(ca, social) {
+  const current =
+    route === "project"
+      ? "explore"
+      : route === "agents/automatic"
+        ? "agents"
+        : route;
+  const menusHTML = menus
+    .map(([name, items], i) => {
+      const active = items.some(([s]) => s === current);
+      return `<div class="navSection"><button class="sectionBtn" aria-expanded="${active}" aria-controls="menu${i}">${icon(sidebarIcons[i], 20)}${name}${icon("chevron-down", 15)}</button>
+    <div id="menu${i}" class="subnav" ${active ? "" : "hidden"}>${items.map(([to, l]) => `<a href="${url(to)}" ${to === current ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</div></div>`;
+    })
+    .join("");
+  const address = ca
+    ? `<button class="ca" title="Copy ${ca}" data-copy="${ca}">CA · ${ca.slice(0, 4)}…${ca.slice(-4)} ${icon("copy", 14)}</button>`
+    : '<span class="ca">CA: TBA</span>';
+  $("#header").innerHTML =
+    `<div class="mobilebar"><button id="hamburger" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">${icon("menu", 24)}</button>${brand()}<div class="mobiletools">${address}${social}<button type="button" aria-label="Connect wallet" id="mobileWallet">${icon("wallet", 18)}</button></div></div>
+ <div id="scrim" hidden></div>
+ <nav id="nav" aria-label="Main navigation">
+ <div class="railHead"><div class="row">${brand()}<button id="hideNav" aria-label="Close navigation">${icon("x", 22)}</button></div>
+ ${a("developers", icon("plus") + " List your project", "btn addRepo")}</div>
+ <div class="railLinks">${menusHTML}</div>
+ <div class="railEnd"><div class="railSocial">${address}${social}</div><button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button></div></nav>`;
+  const narrow = matchMedia("(max-width: 980px)");
+  const nav = $("#nav"),
+    toggle = $("#hamburger");
+  function drawer(open, focus = true) {
+    const show = open && narrow.matches;
+    document.body.classList.toggle("drawer", show);
+    toggle.setAttribute("aria-expanded", String(show));
+    $("#scrim").hidden = !show;
+    nav.inert = narrow.matches && !show;
+    $$("#main,footer,.mobilebar,.skip").forEach((el) => (el.inert = show));
+    if (focus && narrow.matches)
+      (show ? $("#hideNav") : toggle).focus({ preventScroll: true });
   }
-});
+  drawer(false, false);
+  narrow.addEventListener("change", () => drawer(false, false));
+  toggle.onclick = () => drawer(true);
+  $("#scrim").onclick = $("#hideNav").onclick = () => drawer(false);
+  $("#mobileWallet").onclick = wallet;
+  nav.addEventListener("click", (e) => {
+    const section = e.target.closest(".sectionBtn");
+    if (section) {
+      const show = section.getAttribute("aria-expanded") !== "true";
+      $$(".sectionBtn").forEach((btn) => {
+        const active = btn === section && show;
+        btn.setAttribute("aria-expanded", String(active));
+        btn.nextElementSibling.hidden = !active;
+      });
+      if (show) section.parentElement.scrollIntoView({ block: "nearest" });
+    }
+    if (narrow.matches && e.target.closest("a,#wallet")) drawer(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("drawer"))
+      drawer(false);
+    if (e.key !== "Tab" || !document.body.classList.contains("drawer")) return;
+    const nodes = [...nav.querySelectorAll("a,button")].filter(
+      (n) => n.offsetWidth,
+    );
+    if (e.shiftKey && document.activeElement === nodes[0]) {
+      e.preventDefault();
+      nodes.at(-1).focus();
+    } else if (!e.shiftKey && document.activeElement === nodes.at(-1)) {
+      e.preventDefault();
+      nodes[0].focus();
+    }
+  });
+}
 
 const previewSrc = (p) =>
   root + "repo-media/cards/" + p.name.replace("/", "--") + ".png";
@@ -390,7 +433,7 @@ document.addEventListener(
 const gitLogo = `<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.56 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.61 4.61 0 0 1 1.24 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/></svg>`;
 function showcase() {
   return `<section class="wrap gallery" id="showcase" aria-label="GitHub showcase">
- <div class="row showcaseTitle"><h2>${gitLogo} GitHub showcase</h2><div class="actions">${a("requests", "Developer requests " + icon("arrow-right", 16), "inline")}${cta("developers", "List your project", "plus", "mini")}</div></div>
+ <div class="row showcaseTitle"><h2>${gitLogo} GitHub showcase</h2><div class="actions">${a("requests", "Developer requests " + icon("arrow-right", 16), "inline")}<a href="#projects" class="btn mini desktopDirectory">View projects ${icon("arrow-down", 15)}</a>${cta("developers", "List your project", "plus", "mini mobileDirectory")}</div></div>
  <div class="stage"><div class="spotlight"><div class="row spotlightBar"><div><button data-tab="repo" aria-pressed="true">Repository</button><button data-tab="commits" aria-pressed="false">Commits</button></div><button id="cycle" aria-label="Pause showcase">Pause</button></div><div id="spotlightBody"></div></div><aside class="upnext"><div class="row">${label("Keep exploring")}<div class="actions"><span id="position"></span><button aria-label="Previous repository" data-step="-1" class="square">${icon("chevron-left")}</button><button aria-label="Next repository" data-step="1" class="square">${icon("chevron-right")}</button></div></div><div id="nextTwo"></div><div class="researchLink">${a("agents/research", icon("bot", 22) + " Research with an agent " + icon("arrow-right"), "inline")}</div></aside></div>
  </section>`;
 }

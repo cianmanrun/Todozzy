@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  t.on('pageerror',lambda e:errors.append(str(e)[:140]))
  def go(path):
   t.goto(base+path,wait_until='domcontentloaded')
-  t.wait_for_selector('header .brand')
+  t.wait_for_selector('header .brand:visible')
  go('')
  t.click('[data-tab="commits"]')
  assert t.locator('#spotlightBody .commit').count()==5
@@ -24,6 +24,11 @@ with sync_playwright() as pw:
  t.select_option('#language',label='Go')
  assert t.locator('.project').count()>=1
  t.select_option('#language',index=0)
+ assert t.locator('#nav').is_visible() and not t.locator('#hamburger').is_visible()
+ for title in ['Coins','Agents','Developers','Docs','Discover']:
+  btn=t.locator('nav button:text-is("'+title+'")')
+  btn.click()
+  assert btn.get_attribute('aria-expanded')=='true'
  t.click('#wallet')
  expect(t.locator('#modal')).to_be_visible()
  t.keyboard.press('Escape')
@@ -104,6 +109,10 @@ with sync_playwright() as pw:
  go('docs/#fees')
  t.fill('#example','25');assert '20.000' in t.inner_text('#math')
  t.set_viewport_size({'width':375,'height':812})
+ t.click('#hamburger')
+ expect(t.locator('#nav')).to_be_visible()
+ t.keyboard.press('Escape')
+ expect(t.locator('#nav')).to_be_hidden()
  t.click('#hamburger')
  t.click('button:text-is("Discover")')
  t.click('nav a:text-is("Explore projects")')
