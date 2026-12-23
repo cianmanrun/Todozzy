@@ -1,0 +1,1 @@
+var e=`https://dellmodrun.github.io`,t=[];export{e as n,t};
