@@ -1,0 +1,305 @@
+const navDocs = [
+  ["start", "Getting started"],
+  ["discovery", "Project selection"],
+  ["roles", "AI team"],
+  ["missions", "Community missions"],
+  ["fees", "Project coin fees"],
+  ["treasury", "GitZec treasury"],
+  ["launch", "Launching on Solana"],
+  ["outreach", "Developer invitations"],
+  ["verify", "Verification"],
+  ["privacy", "Privacy & risk"],
+  ["questions", "FAQ"],
+];
+function documentation() {
+  const doc = (id, title, body) =>
+    `<section class="panel article" id="${id}">${label("Chapter " + String(navDocs.findIndex((n) => n[0] === id) + 1).padStart(2, "0"))}<h2>${title}</h2>${body}</section>`;
+  return (
+    intro(
+      "GitZec guide",
+      "From a GitHub issue to a release.",
+      "How a community coin can help fund open-source Zcash development, who controls the work and how to check the result.",
+      cta("explore", "Choose a project") +
+        cta("work", "Check work", "git-pull-request", "cream"),
+    ) +
+    wrap(`<div class="columns docs"><aside class="stick">${panel("Contents", '<div class="toc">' + navDocs.map(([id, title]) => `<a href="#${id}">${title}</a>`).join("") + "</div>")}</aside><div>
+ ${doc(
+   "start",
+   "What GitZec does",
+   `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
+ <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
+ <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, review public pull requests, plan a launch, save research and export a team brief. Live coin creation, fee routing, hosted AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
+ <p>Start with ${a("explore", "the directory")}, open an issue and check the discussion. A useful first milestone should fit into one reviewable pull request.</p>`,
+ )}
+ ${doc(
+   "discovery",
+   "How projects get listed",
+   `<p>The directory covers wallets, node infrastructure, development tools and research. It includes established repositories with open work as well as early projects. Stars are a discovery aid, never a measure of safety or developer consent.</p>
+ <p>The snapshot tool reads public repositories and recent GitHub activity. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
+ <p>Featured projects are editorial selections. Check the current state on GitHub before working on an issue. A recent comment, existing pull request or milestone may change the scope.</p>
+ <p>Developers can ${a("developers", "request a listing")} with a public issue, a description of the work and a specific acceptance test. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
+ )}
+ ${doc(
+   "roles",
+   "Four roles, one task",
+   `<p>Use these roles to divide responsibility in a project room. They form a brief that can be handed to a team or AI coding tool. A role in a brief does not establish that an agent ran.</p>${roles.map(([role, text]) => `<h3>${role}</h3><p>${text}</p>`).join("")}
+ <p>When reviewing a proposal, inspect the actual changes and test results. Ask permission before posting a draft pull request. An open draft can change or close without being merged. Only the original maintainers can accept the work.</p>${a("agents/research", "Prepare a research brief", "inline")}`,
+ )}
+ ${doc(
+   "missions",
+   "What happens after a merge?",
+   `<p>Record the merged pull request and identify the next user need. For example, after a wallet improves its sync progress display, a follow-up task might cover the first sync after a network interruption.</p>
+ <p>Explain how a reviewer can reproduce the problem, describe the expected behavior and list the tests that would establish success. Link the preceding pull request so reviewers can see what has already changed.</p><p>${a("rooms", "Project rooms")} keep personal notes and acceptance tests. A saved status is your own annotation. Use ${a("work", "the work tracker")} to verify the upstream result.</p>`,
+ )}
+ ${doc(
+   "fees",
+   "Where creator fees would go",
+   `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
+ <p>GitZec proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
+ <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
+ <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
+ )}
+ ${doc("treasury", "The separate GitZec token", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
+ ${doc(
+   "launch",
+   "Before a wallet signs",
+   `<p>Project coins are designed for Solana with SOL as the proposed trading pair. Research and planning need no wallet. A wallet connection only shares a public account. Signing and sending a transaction are separate decisions.</p>
+ <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>Where accounts need preparation, inspect that step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} exports an unsigned plan. It does not collect deposits or request a signature.</p>`,
+ )}
+ ${doc(
+   "outreach",
+   "An invitation, not an endorsement",
+   `<p>The intended onboarding process starts only after a launch and fee allocation have been verified. An invitation should name the source repository, exact mint, mission, developer share and a way to inspect the route through Pump. It should ask for corrections and include a clear opt-out.</p>
+ <p>Use a public business contact supplied by the developer. Never guess an address, publish personal contact information or send automated social messages. Limit introductions to one per developer per day and one per developer and project per 30 days. Do not retry an uncertain delivery automatically.</p>
+ <p>A developer can decline or ignore an invitation. Email provider acceptance does not prove that a message was read. See ${a("outreach", "developer emails")} for public records.</p>`,
+ )}
+ ${doc("verify", "Verify three separate records", `<h3>Work</h3><p>Inspect the source repository, issue, pull request, test logs and merge commit. Look for the change in a release if you need proof that it shipped.</p><h3>Allocation</h3><p>Compare the exact mint, fee accounts and percentages in the confirmed transaction with the published plan. A ticker alone cannot identify a coin.</p><h3>Receipt</h3><p>Use the account owner’s official claim process to check available rewards. A fee route shows an intended destination. Only a separate finalized payout proves funds moved. No developer needs to promote or buy a coin to inspect it.</p>${cta("claim", "Look up a GitHub account")}`)}
+ ${doc(
+   "privacy",
+   "Privacy and risk",
+   `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. GitZec does not currently convert rewards into ZEC.</p>
+ <p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local GitZec data</button>`,
+ )}
+ ${doc("questions", "Frequently asked questions", questions())}
+ </div></div>`)
+  );
+}
+const questions = () =>
+  [
+    [
+      "Do I need a wallet to contribute?",
+      "No. Choose an issue, check the contribution guide and join the discussion on GitHub.",
+    ],
+    [
+      "Can multiple coins reference one project?",
+      "Yes. Review the mint and funding route separately for each. The maintainer can choose whether to participate in any of them.",
+    ],
+    [
+      "Does the team receive money when I save a plan?",
+      "No. Only a real launch and subsequent eligible trading can produce creator fees.",
+    ],
+    [
+      "Will an AI merge code on its own?",
+      "No. This workspace prepares a review brief. Repository maintainers control merges.",
+    ],
+    [
+      "Can I remove my listing?",
+      "Open a correction request on the GitZec repository and include a public way to confirm your link to the project. Never include account secrets.",
+    ],
+  ]
+    .map((t) => faq(...t))
+    .join("");
+function funding() {
+  const history = route === "launches",
+    trend = route === "trending",
+    draft = get("launch", null);
+  const coins = config.coins.filter(
+    (c) => c.confirmed === true && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c.mint),
+  );
+  const count = new Set(coins.map((c) => c.repo)).size;
+  $("#main").innerHTML =
+    intro(
+      "Community coins",
+      history
+        ? "Launch history."
+        : trend
+          ? "Trending coins."
+          : "Coins with a purpose.",
+      history
+        ? "Keep personal plans separate from confirmed public launches."
+        : trend
+          ? "Rank confirmed project coins by observed trading volume over the chosen window."
+          : "Follow the mission, funding allocation and development record behind each confirmed community coin.",
+      cta("launch", "Launch studio", "rocket") +
+        cta(
+          trend ? "scope" : "trending",
+          trend ? "All coins" : "Trending",
+          "arrow-right",
+          "cream",
+        ),
+    ) +
+    wrap(`<div class="grid stats">${[
+      ["Confirmed launches", coins.length],
+      ["Repositories", count],
+      ["Active agents", coins.filter((c) => c.active).length],
+    ]
+      .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
+      .join("")}</div>
+ ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
+ <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Recent activity", "Name A–Z"], "", "Order")}</div>
+ <div id="coins"></div>${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+  const draw = () => {
+    const key = $("#order").value;
+    const rows = trend
+      ? coins
+          .filter(
+            (c) =>
+              c.volume?.[key] > 0 &&
+              Date.now() - Date.parse(c.observed) < 90000,
+          )
+          .sort((a, b) => b.volume[key] - a.volume[key])
+      : [...coins].sort((a, b) =>
+          key === "Name A–Z"
+            ? a.name.localeCompare(b.name)
+            : Date.parse(key === "Newest" ? b.created : b.updated) -
+              Date.parse(key === "Newest" ? a.created : a.updated),
+        );
+    $("#coins").innerHTML =
+      rows
+        .map((c) =>
+          panel(
+            esc(c.name),
+            esc(c.repo) +
+              " · " +
+              ext("https://solscan.io/token/" + c.mint, "Inspect mint") +
+              (trend ? " · $" + Number(c.volume[key]).toLocaleString() : "") +
+              "<p>" +
+              esc(c.mission) +
+              "</p>",
+          ),
+        )
+        .join("") ||
+      blank(
+        trend ? "No eligible markets for " + key : "No confirmed launches yet",
+        trend
+          ? "The catalogue has no fresh market records for this interval."
+          : "When a launch is confirmed, its project, mint and fee records belong here. Personal drafts stay private.",
+        cta("explore", "Explore projects"),
+      );
+  };
+  $("#order").onchange = draw;
+  draw();
+}
+const homeFunding = () =>
+  `<div class="actions jump">${a("launches", "Launch history", "inline")}${a("claim", "Creator claims", "inline")}${a("docs#fees", "Fee policy", "inline")}</div>`;
+function community() {
+  if (["scope", "trending", "launches"].includes(route)) return funding();
+  const main = $("#main");
+  if (route === "docs") {
+    main.innerHTML = documentation();
+    const compute = () => {
+      const v = $("#example").valueAsNumber;
+      $("#math").textContent =
+        Number.isFinite(v) && v >= 0
+          ? "Example only · " +
+            (v * 0.8).toFixed(3) +
+            " SOL to developers and " +
+            (v * 0.2).toFixed(3) +
+            " SOL for AI."
+          : "Enter a non-negative amount.";
+    };
+    $("#example").oninput = compute;
+    compute();
+    $("#clear").onclick = () => {
+      dialog(
+        "Clear this device?",
+        '<p>This removes your saved projects, notes, plans and settings from this browser. Downloaded exports remain.</p><div class="actions"><button class="btn black" id="confirmClear">Clear data</button><button class="btn cream" data-close>Cancel</button></div>',
+      );
+      $("#confirmClear").onclick = () => {
+        ["rooms", "launch", "agent", "stars", "search"].forEach((k) =>
+          localStorage.removeItem("gitzec:" + k),
+        );
+        $("#modal").close();
+        toast("Local GitZec data removed");
+      };
+    };
+    return;
+  }
+  if (route === "how-it-works") {
+    main.innerHTML =
+      intro(
+        "Field guide",
+        "How it works.",
+        "A community picks a task. Developers decide what makes it into the project.",
+        cta("docs", "Full documentation", "book-open"),
+      ) +
+      process() +
+      wrap(
+        `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
+      ) +
+      intro(
+        "The proposed split",
+        "80% developers. 20% AI.",
+        "Creator fees are shared only if a coin launches and generates fees. Project plans are unsigned and carry no promise of payment.",
+        cta("docs#fees", "Try the fee calculator"),
+      );
+    return;
+  }
+  if (route === "proposals") {
+    const p = projects.find((p) => p.name === "zcash/zips");
+    main.innerHTML =
+      intro(
+        "ZIP directory",
+        "Zcash improvement proposals.",
+        "Follow protocol discussions back to the source. An issue can suggest a change without being an accepted ZIP.",
+        ext("https://zips.z.cash/", "Official ZIP index", "btn black"),
+      ) +
+      wrap(
+        `<div class="columns">${panel("Open discussions", p.issues.map((i) => `<div class="record"><div>${ext(iLink(p, i), esc(i.title))}<p>Issue #${i.num} · ${day(i.updated)} · ${i.comments} comments</p></div>${cta(link("rooms", p, i.num), "Plan", "plus", "mini")}</div>`).join(""))}<aside>${panel("Read a proposal", "<p>Check the formal status, authors, dependencies and target network upgrade in the ZIP itself. An issue number is separate from a ZIP number.</p>" + ext("https://zips.z.cash/zip-0000", "Read the ZIP process")) + panel("Help with implementation", "<p>Find a concrete task in a wallet, node or testing repository. Agree on what can be reviewed and tested.</p>" + cta("explore", "Find a task"))}</aside></div>`,
+      );
+    return;
+  }
+  if (route === "claim") {
+    main.innerHTML =
+      intro(
+        "For GitHub developers",
+        "Found your work here?",
+        "Check the GitZec directory for confirmed creator-fee routes naming an individual GitHub account.",
+      ) +
+      wrap(
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. GitZec never asks for a key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+      );
+    $("#form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = $("#handle").value.trim().replace(/^@/, "").toLowerCase();
+      const list = config.coins.filter(
+        (c) =>
+          c.confirmed &&
+          c.recipients?.some((u) => u.user.toLowerCase() === name),
+      );
+      $("#routes").innerHTML = !login.test(name)
+        ? "<p>Check the username and retry.</p>"
+        : list
+            .map(
+              (c) =>
+                `<p>${esc(c.name)} · ${ext("https://solscan.io/token/" + enc(c.mint), "Check mint")}</p>`,
+            )
+            .join("") ||
+          `<p class="note">No confirmed GitZec routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
+    };
+    return;
+  }
+  if (route === "outreach") {
+    main.innerHTML =
+      intro(
+        "Developer outreach",
+        "Follow each invitation.",
+        "Review the connection between a project coin and its original contributors. Contact details are kept private.",
+        cta("developers", "Request support") +
+          cta("claim", "Creator claims", "search", "cream"),
+      ) +
+      wrap(
+        `<div class="columns"><div>${config.outreach.map((r) => panel(esc(r.repo), esc(r.status) + " · " + day(r.date))).join("") || blank("No recorded invitations", "No messages have been sent from this static edition. A draft or a developer listing cannot trigger an email.")}</div><aside>${panel("Delivery guide", faq("When is a developer contacted?", "Only after verification of the launch and fee route. The intended contact is a public business address.") + faq("What does sent mean?", "The mail service accepted a message. It does not establish a reply or endorsement.") + faq("What if no contact is listed?", "The invitation is skipped. Addresses are never guessed.")) + panel("Contact preferences", ext("https://github.com/cianmanrun/gitzec/issues/new", "Request a listing correction") + '<p class="fine">Public issue tracker. Do not include private contact information.</p>')}</aside></div>`,
+      );
+  }
+}
