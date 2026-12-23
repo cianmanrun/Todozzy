@@ -20,10 +20,11 @@ function sidebar(ca, social) {
     `<div class="mobilebar"><button id="hamburger" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">${icon("menu", 24)}</button>${brand()}<div class="mobiletools">${address}${social}<button type="button" aria-label="Connect wallet" id="mobileWallet">${icon("wallet", 18)}</button></div></div>
  <div id="scrim" hidden></div>
  <nav id="nav" aria-label="Main navigation">
- <div class="railHead"><div class="row">${brand()}<button id="hideNav" aria-label="Close navigation">${icon("x", 22)}</button></div>
- ${a("developers", icon("plus") + " List your project", "btn addRepo")}</div>
+ <div class="railHead"><div class="row">${brand()}<button id="hideNav" aria-label="Close navigation">${icon("x", 22)}</button></div></div>
  <div class="railLinks">${menusHTML}</div>
- <div class="railEnd"><div class="railSocial">${address}${social}</div><button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button></div></nav>`;
+ <div class="railEnd">
+ ${a("developers", icon("plus") + " List your project", "btn addRepo")}
+ <div class="railSocial">${address}${social}</div><button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button></div></nav>`;
   const narrow = matchMedia("(max-width: 980px)");
   const nav = $("#nav"),
     toggle = $("#hamburger");

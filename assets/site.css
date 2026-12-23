@@ -1909,8 +1909,8 @@ body {
 .railHead .brand {
   font-size: 32px;
 }
-.railHead .addRepo {
-  margin-top: 26px;
+.railEnd .addRepo {
+  margin-bottom: 17px;
   font-size: 15px;
   width: 100%;
   min-height: 45px;
@@ -2188,8 +2188,8 @@ body {
   .railHead {
     padding-block: 16px;
   }
-  .railHead .addRepo {
-    margin-top: 16px;
+  .railEnd .addRepo {
+    margin-bottom: 12px;
     min-height: 40px;
   }
   .railLinks {
