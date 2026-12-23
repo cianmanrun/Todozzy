@@ -168,7 +168,7 @@ function navigation() {
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
   sidebar(ca, social);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p>${social} ${ext("https://github.com/cianmanrun/gitzec", "GitHub")}</div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a></div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -242,3 +242,38 @@ document.addEventListener("click", (e) => {
       .then(() => toast("Copied"))
       .catch(() => toast("Clipboard unavailable"));
 });
+
+// Keep constraint feedback consistent across browser locales.
+let invalidBatch = false;
+document.addEventListener(
+  "invalid",
+  (e) => {
+    const field = e.target;
+    if (!field.form || !field.validity) return;
+    e.preventDefault();
+    if (invalidBatch) return;
+    invalidBatch = true;
+    setTimeout(() => {
+      invalidBatch = false;
+    });
+    const v = field.validity;
+    const message = v.valueMissing
+      ? field.type === "checkbox"
+        ? "Please confirm this option."
+        : "Please complete this field."
+      : v.tooShort
+        ? "Enter at least " + field.minLength + " characters."
+        : v.rangeUnderflow
+          ? "Enter a value of at least " + field.min + "."
+          : v.rangeOverflow
+            ? "Enter a value of at most " + field.max + "."
+            : v.typeMismatch && field.type === "url"
+              ? "Enter a complete URL, including https://."
+              : v.badInput || v.stepMismatch
+                ? "Enter a valid number."
+                : "Check the format of this field.";
+    field.focus();
+    toast(message);
+  },
+  true,
+);

@@ -2318,3 +2318,44 @@ body {
     display: none;
   }
 }
+
+.artField {
+  margin-top: 16px;
+  font-size: 15px;
+}
+.artPicker,
+.footerSocial {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.artPicker {
+  gap: 16px;
+  margin: 9px 0 12px;
+}
+#artStatus {
+  color: var(--muted);
+  font-size: 14px;
+}
+.footerSocial .social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 9px;
+}
+.footerSocial .social svg {
+  width: 20px;
+  height: 20px;
+}
+.footerSocial a:hover {
+  background: var(--gold);
+}
+.footerSocial {
+  gap: 4px;
+  margin-left: -7px;
+}

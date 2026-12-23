@@ -258,7 +258,7 @@ function navigation() {
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
   sidebar(ca, social);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p>${social} ${ext("https://github.com/cianmanrun/gitzec", "GitHub")}</div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a></div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -332,6 +332,41 @@ document.addEventListener("click", (e) => {
       .then(() => toast("Copied"))
       .catch(() => toast("Clipboard unavailable"));
 });
+
+// Keep constraint feedback consistent across browser locales.
+let invalidBatch = false;
+document.addEventListener(
+  "invalid",
+  (e) => {
+    const field = e.target;
+    if (!field.form || !field.validity) return;
+    e.preventDefault();
+    if (invalidBatch) return;
+    invalidBatch = true;
+    setTimeout(() => {
+      invalidBatch = false;
+    });
+    const v = field.validity;
+    const message = v.valueMissing
+      ? field.type === "checkbox"
+        ? "Please confirm this option."
+        : "Please complete this field."
+      : v.tooShort
+        ? "Enter at least " + field.minLength + " characters."
+        : v.rangeUnderflow
+          ? "Enter a value of at least " + field.min + "."
+          : v.rangeOverflow
+            ? "Enter a value of at most " + field.max + "."
+            : v.typeMismatch && field.type === "url"
+              ? "Enter a complete URL, including https://."
+              : v.badInput || v.stepMismatch
+                ? "Enter a valid number."
+                : "Check the format of this field.";
+    field.focus();
+    toast(message);
+  },
+  true,
+);
 
 const sidebarIcons = ["search", "coins", "bot", "code-xml", "book-open"];
 function sidebar(ca, social) {
@@ -1118,7 +1153,13 @@ function launch() {
  ${panel("01 · Choose the project", projectFields(params.get("repo") || d.repo, params.get("issue") || d.issue) + `<p>Missing a project? ${a("developers", "Suggest a public repository", "inline")}</p>`)}
  ${panel("02 · Set the first milestone", textArea("mission", "What should the team ship?", d.mission, 'required maxlength="750"') + input("test", "How will you check it?", "A repeatable test or a working example", d.test, 'required maxlength="300"') + '<p id="roomLink"></p>')}
  ${panel("03 · Plan creator fees", "<p>80% goes to individual developers and 20% supports project AI costs. This planner splits the developer pool evenly, down to a basis point.</p>" + input("users", "GitHub usernames", "Separate up to 8 users with commas", d.users, "required") + '<p id="people"></p><div id="shares"></div><small>Check each person’s contributions. A username alone does not prove identity or eligibility. Never assume endorsement.</small>')}
- ${panel("04 · Shape the token", `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<label>Token artwork · PNG, JPEG or WebP<input type="file" id="art" accept="image/png,image/jpeg,image/webp"></label><small>Use an image you own or have permission to use. Maximum 1 MB.</small><div id="artStatus"></div>`)}
+ ${panel(
+   "04 · Shape the token",
+   `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
+ <input hidden type="file" id="art" accept="image/png,image/jpeg,image/webp">
+ <div class="artPicker"><button type="button" id="pickArtwork" class="btn cream" aria-describedby="artHint artStatus">${icon("folder-git-2")} Choose file</button><span id="artStatus" role="status">${art ? "Saved artwork" : "No file selected"}</span></div>
+ <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB.</small></div>`,
+ )}
  ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Zero is allowed. A first buy would go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
  ${panel("06 · Review the plan", `<p class="note">Planning only. This site can export a launch brief. Pump creation, account checks, locked fee routing and signing require a connected execution service.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
  </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Launch planning only. No on-chain execution is connected.</p><p class="fine">Only the draft is saved on this device. Preparing a plan never requests a wallet signature.</p></aside></div>`);
@@ -1195,9 +1236,12 @@ function launch() {
   });
   $("#ticker").oninput = (e) => (e.target.value = e.target.value.toUpperCase());
   $("#form").oninput = preview;
+  $("#pickArtwork").onclick = () => $("#art").click();
+  let selection = 0;
   $("#art").onchange = async (e) => {
     const f = e.target.files[0];
     if (!f) return;
+    const request = ++selection;
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 1048576) {
       e.target.value = "";
       return toast("Choose a PNG, JPEG or WebP under 1 MB.");
@@ -1211,10 +1255,17 @@ function launch() {
     }
     const reader = new FileReader();
     reader.onload = () => {
+      if (request !== selection) return;
       art = reader.result;
       preview();
-      $("#artStatus").innerText = f.name;
+      $("#artStatus").textContent =
+        f.type.split("/")[1].toUpperCase() +
+        " \u00b7 " +
+        Math.ceil(f.size / 1024) +
+        " KB";
     };
+    reader.onerror = () =>
+      toast("Unable to read this file. Choose another image.");
     reader.readAsDataURL(f);
   };
   $("#save").onclick = () => {

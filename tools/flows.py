@@ -61,7 +61,13 @@ with sync_playwright() as pw:
  t.fill('#name','Sample')
  t.fill('#ticker','Test')
  t.fill('#description','Review workflow only')
- t.set_input_files('#art','assets/gitZec.png')
+ expect(t.locator('#art')).to_be_hidden()
+ expect(t.locator('#artStatus')).to_have_text('No file selected')
+ with t.expect_file_chooser() as pick:
+  t.click('#pickArtwork')
+ pick.value.set_files('assets/gitZec.png')
+ expect(t.locator('#artStatus')).to_contain_text('PNG')
+ assert t.locator('footer .footerSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
  t.wait_for_selector('#preview img')
  t.check('#pledge')
  t.click('#save')
