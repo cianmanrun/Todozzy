@@ -1513,3 +1513,356 @@ select {
 .footgrid strong {
   font-size: 15px;
 }
+
+/* GitHub showcase */
+.gallery {
+  padding-block: 48px 45px;
+  border-bottom: 2px solid var(--ink);
+}
+.showcaseTitle h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.showcaseTitle h2 svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+.showcaseTitle .btn {
+  font-size: 16px;
+  padding: 12px 17px;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  gap: 4%;
+  margin-top: 30px;
+}
+.spotlight {
+  border: var(--heavy);
+  background: white;
+  box-shadow: 4px 4px var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  align-self: start;
+}
+.spotlightBar {
+  background: var(--ink);
+  color: white;
+  padding: 10px 17px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.spotlightBar button {
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.spotlightBar button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+.spotlightBar button:hover {
+  text-decoration: underline;
+}
+.mainShot {
+  position: relative;
+  aspect-ratio: 2/1;
+  overflow: hidden;
+}
+.mainShot .repoLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mainShot .repoLink > svg {
+  display: none;
+}
+.mainShot img,
+.repoShot img {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+}
+.caption {
+  background: #fff1c8;
+  border-top: var(--heavy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+}
+.caption .eyebrow {
+  font-size: 11px;
+}
+.caption h3 {
+  font-size: 28px;
+  margin-top: 6px;
+}
+.caption p,
+.blurb {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+.caption .btn {
+  flex-shrink: 0;
+}
+.upnext {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.upnext .actions {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+#nextTwo {
+  flex: 1;
+  display: grid;
+}
+.peek {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 10px;
+  padding: 23px 0;
+  text-align: left;
+  border-bottom: 1.5px solid #bcb6a6;
+  width: 100%;
+  min-width: 0;
+}
+.peek:hover h3 {
+  text-decoration: underline;
+  text-decoration-color: #e83669;
+  text-underline-offset: 4px;
+}
+.blurb {
+  margin: 0;
+  min-height: 2.8em;
+  overflow-wrap: anywhere;
+}
+.researchLink {
+  padding-top: 20px;
+}
+.commitList {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: 20px 24px;
+}
+.commitList .eyebrow {
+  margin-bottom: 14px;
+}
+.commit {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.commit span {
+  font-size: 15px;
+  line-height: 1.35;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.commit:hover span {
+  text-decoration: underline;
+}
+.commit small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.commit code {
+  background: #fee297;
+  color: var(--ink);
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+.repoShot {
+  display: block;
+  aspect-ratio: 2;
+  background: white;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  border-bottom: var(--heavy);
+  margin: -24px -24px 0;
+}
+.project .repoShot + .row {
+  gap: 8px;
+}
+.gitFacts {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: #5a574e;
+  font-size: 13px;
+}
+.gitFacts .inline {
+  color: var(--ink);
+  margin-left: auto;
+}
+.sortTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#compact[aria-pressed="true"] {
+  background: var(--gold);
+}
+.compact .repoShot,
+.compact .gitFacts {
+  display: none;
+}
+.directory .filters {
+  flex-wrap: wrap;
+}
+@media (max-width: 1220px) {
+  .repoShot {
+    margin: -20px -20px 0;
+  }
+  .stage {
+    gap: 3%;
+  }
+  .caption {
+    padding: 18px;
+  }
+  .peek {
+    padding: 17px 0;
+  }
+  .sortTools {
+    gap: 8px;
+  }
+}
+@media (max-width: 960px) {
+  .stage {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+  .caption {
+    display: block;
+  }
+  .caption .btn {
+    margin-top: 14px;
+  }
+  .showcaseTitle {
+    flex-wrap: wrap;
+  }
+  .peek .avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .upnext > .row {
+    gap: 5px;
+  }
+  .peek .blurb {
+    font-size: 14px;
+  }
+  .caption h3 {
+    font-size: 23px;
+  }
+  .upnext .eyebrow {
+    font-size: 11px;
+  }
+  .peek .ident h3 {
+    font-size: 19px;
+  }
+  .peek {
+    padding: 14px 0;
+  }
+  .peek .tags {
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 100%;
+    gap: 25px;
+    margin-top: 20px;
+  }
+  .gallery {
+    padding-block: 34px;
+  }
+  .showcaseTitle {
+    align-items: start;
+    gap: 16px;
+  }
+  .showcaseTitle .actions {
+    gap: 12px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .showcaseTitle .actions .inline {
+    font-size: 14px;
+  }
+  .showcaseTitle h2 {
+    font-size: clamp(28px, 7.8vw, 38px);
+    gap: 10px;
+  }
+  .showcaseTitle .actions .btn {
+    padding: 9px 12px;
+    font-size: 14px;
+    min-height: 38px;
+  }
+  .spotlightBar {
+    gap: 6px;
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+  .spotlightBar button {
+    padding: 6px 8px;
+  }
+  .commitList {
+    padding: 13px;
+  }
+  .commit {
+    gap: 8px;
+    padding: 11px 0;
+    flex-wrap: wrap;
+  }
+  .commit span {
+    font-size: 14px;
+    flex-basis: 100%;
+    order: 3;
+  }
+  .commitList .eyebrow {
+    font-size: 11px;
+  }
+  .sortTools {
+    flex-wrap: wrap;
+  }
+  .sortTools select {
+    padding-inline: 6px;
+    font-size: 13px;
+    flex: 1;
+    min-width: 0;
+  }
+  .caption p {
+    font-size: 15px;
+  }
+  .peek {
+    padding: 20px 0;
+  }
+  .peek .blurb {
+    min-height: 0;
+  }
+  .researchLink {
+    padding-top: 16px;
+  }
+  .upnext .eyebrow {
+    font-size: 13px;
+  }
+}

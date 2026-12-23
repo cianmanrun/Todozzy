@@ -415,53 +415,6 @@ async function github(path) {
     );
   return r.json();
 }
-function developers() {
-  $("#main").innerHTML =
-    intro(
-      "Developer portal",
-      "What do you need to ship?",
-      "Suggest a public Zcash repository or ask for help on a specific issue. A listing request never creates a coin.",
-    ) +
-    wrap(
-      `<div class="columns"><form id="form">${panel("Submit a project", input("projectUrl", "Public repository", "https://github.com/owner/repo", "", "required") + `<label>What kind of help?${select("help", ["Code contribution", "Testing", "Documentation", "Funding", "Design", "Review"])}</label>` + input("num", "Issue number", "Example: 42", "", 'type="number" min="1" required') + textArea("need", "What is missing?", "", 'required minlength="20" maxlength="950"') + input("check", "How can a contributor demonstrate success?", "Add a repeatable outcome", "", 'required maxlength="300"') + '<button class="btn black">Check GitHub & preview</button><div id="result" aria-live="polite"></div>')}</form><aside>${panel("Before you submit", "<p>Use a public, original repository with an open task. Explain the connection to Zcash. Include a public maintainer comment if requesting a verified listing.</p><p>GitZec can check the repository and issue. A project maintainer must confirm ownership separately.</p><p>No private keys, contact lists or credentials. The issue you choose to submit on GitHub will be public.</p>") + panel("Already listed?", a("claim", "Inspect fee routes", "inline") + "<p>Listing is independent of developer acceptance. Request corrections or removal through the project tracker.</p>" + ext("https://github.com/cianmanrun/gitzec/issues", "Open tracker"))}</aside></div>`,
-    );
-  $("#form").oninput = () => ($("#result").innerHTML = "");
-  $("#form").onsubmit = async (e) => {
-    e.preventDefault();
-    const d = getForm(),
-      repo = d.projectUrl
-        .trim()
-        .replace(/^https:\/\/github\.com\//i, "")
-        .replace(/\/$/, "");
-    const result = $("#result");
-    if (
-      !validRepo.test(repo) ||
-      repo.split("/").some((n) => /^\.{1,2}$/.test(n))
-    )
-      return (result.innerText = "Enter a public GitHub repository.");
-    const token = JSON.stringify(d);
-    result.innerText = "Checking GitHub…";
-    try {
-      const [r, i] = await Promise.all([
-        github(repo),
-        github(repo + "/issues/" + d.num),
-      ]);
-      if (
-        r.archived ||
-        r.fork ||
-        !r.size ||
-        i.pull_request ||
-        i.state !== "open"
-      )
-        throw Error("Use an active, original repository and an open issue.");
-      if (token !== JSON.stringify(getForm())) return;
-      const body = `Repository: ${r.html_url}\nIssue: ${i.html_url}\nSupport: ${d.help}\n\n${d.need}\n\nAcceptance check: ${d.check}`;
-      result.innerHTML = `<p>${esc(i.title)}</p><p>Review the public request on GitHub. Nothing has been submitted yet.</p>${ext("https://github.com/cianmanrun/gitzec/issues/new?title=" + enc("Directory request: " + r.full_name) + "&body=" + enc(body), "Continue to GitHub", "btn cream")}`;
-    } catch (err) {
-      result.innerText = err.message;
-    }
-  };
-}
 function work() {
   const list = projects
     .flatMap((p) => p.prs.map((r) => ({ ...r, p })))

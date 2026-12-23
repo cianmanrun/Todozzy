@@ -15,15 +15,15 @@ def fetch(path):
     if out.returncode:
         raise ValueError(str(out.stderr[:90]))
     return json.loads(out.stdout)
-def gather(pair):
+def gather(pair,allow_empty=False):
     name, group = pair
     try:
         repo = fetch(name)
-        if repo['archived'] or repo['fork'] or repo['private'] or repo['size']==0: return
+        if repo.get("disabled") or repo['archived'] or repo['fork'] or repo['private'] or repo['size']==0: return
         name=repo['full_name']
         records=fetch(name+'/issues?per_page=50&state=open&sort=updated&direction=desc')
         issues=[dict(num=r['number'],title=r['title'],updated=r['updated_at'],comments=r['comments'],labels=[l['name'] for l in r['labels']][:5]) for r in records if 'pull_request' not in r and not r['locked'] and not r.get('draft')][:8]
-        if not issues:return
+        if not issues and not allow_empty:return
         prs=[dict(num=r['number'],title=r['title'],updated=r['updated_at']) for r in records if 'pull_request' in r][:5]
         print(name,len(issues),flush=True)
         return dict(name=name,group=group,owner=repo['owner']['id'],desc=repo['description'] or '',stars=repo['stargazers_count'],forks=repo['forks_count'],lang=repo['language'],license=(repo['license'] or {}).get('spdx_id'),updated=repo['pushed_at'],issues=issues,prs=prs)

@@ -1,0 +1,1265 @@
+{
+  "checked": "2026-12-23T23:14:40.647671+00:00",
+  "repos": {
+    "zingolabs/zingo-pc": [
+      {
+        "sha": "2417a01d328dc5a183514f7c08234eae36b3cc2e",
+        "title": "fix: new release 3.1.2 (211)",
+        "date": "2026-12-22T21:57:30Z"
+      },
+      {
+        "sha": "475555153f2e0f2b1ec74d9a461f25f75a83357d",
+        "title": "Merge pull request #546 from 0xOucan/zns-recheck-hardening",
+        "date": "2026-12-22T21:28:38Z"
+      },
+      {
+        "sha": "18273f32157daf6334d28d329efc4d1f861aa3e3",
+        "title": "Document the history check and the review without a checkbox",
+        "date": "2026-12-22T19:54:15Z"
+      },
+      {
+        "sha": "4475f44fa8a4098d4f43c3708a9d768d9d928a26",
+        "title": "Answer review of the ZNS recheck hardening",
+        "date": "2026-12-22T19:54:15Z"
+      },
+      {
+        "sha": "5350ff7504c85de181d37fea392bcf0b87101958",
+        "title": "Merge pull request #536 from aphelionz/zcash-zero-indexer-nodes",
+        "date": "2026-12-22T18:38:50Z"
+      },
+      {
+        "sha": "0c3bec50ed6569b14c0d6b714320285b88c1419c",
+        "title": "Merge pull request #548 from zingolabs/fix/i18n-lengths",
+        "date": "2026-12-22T17:43:05Z"
+      },
+      {
+        "sha": "44f7429ea4b70494f16ebd161c9892d12aaa86a1",
+        "title": "Keep the scrollbar off the rounded corners of modals and the Add wallet card",
+        "date": "2026-12-22T16:54:00Z"
+      },
+      {
+        "sha": "62b2615e6b3c892093a9e905b17c6c51ad4a8f62",
+        "title": "Fit long translations and unify the shield verb with mobile",
+        "date": "2026-12-22T16:28:30Z"
+      }
+    ],
+    "zcash/zcash-android-wallet-sdk": [
+      {
+        "sha": "a95780ac00e0198c111c6e701126e6688f64a12a",
+        "title": "Merge pull request #2222 from zcash/end-of-support",
+        "date": "2026-10-19T14:39:59Z"
+      },
+      {
+        "sha": "a129f87182a44e3a3fe8facede840d557d37e42b",
+        "title": "[#2221] Add End of Support Notice",
+        "date": "2026-10-16T23:33:07Z"
+      },
+      {
+        "sha": "e80bb5a8ce4991299af3962601c7b3e2e09ea352",
+        "title": "Merge pull request #2140 from zcash/dependabot/github_actions/actions/checkout-7.0.1",
+        "date": "2026-08-28T14:56:23Z"
+      },
+      {
+        "sha": "13d9387093e66ba9d3fbe1bc7a66d177d52f36e4",
+        "title": "Merge pull request #2209 from zcash/merge/v3.0.0",
+        "date": "2026-08-27T08:16:47Z"
+      },
+      {
+        "sha": "d4f1ab4c2b162de0fdfb4b874ce14709f1c55dd5",
+        "title": "Merge remote-tracking branch 'zcash/maint/v3.0.x' into merge/v3.0.0",
+        "date": "2026-08-26T00:17:57Z"
+      },
+      {
+        "sha": "dbaaedbcf4bf51d7acd6cc1b66d352523f7d62ce",
+        "title": "Merge remote-tracking branch 'upstream/release/v3.0.0' into maint/v3.0.x",
+        "date": "2026-08-25T23:51:21Z"
+      },
+      {
+        "sha": "6199f07dc7c2aa557cbdae223f75f979ceec5faf",
+        "title": "Merge pull request #2208 from zcash/candidate/v3.0.0",
+        "date": "2026-08-25T22:40:44Z"
+      },
+      {
+        "sha": "3819943dc64878beb60bd2cb92d1a8547a558f94",
+        "title": "Generate checkpoints for 3.0.0",
+        "date": "2026-08-25T21:14:06Z"
+      }
+    ],
+    "zcash/zcash-swift-wallet-sdk": [
+      {
+        "sha": "ebd0adda8e7328f4ca2c988fb615a222f54f14f3",
+        "title": "Merge pull request #2011 from zcash/release-review-fixes",
+        "date": "2026-10-25T18:35:12Z"
+      },
+      {
+        "sha": "56d56ae46a72c05b4d02cf74fbd4f9efab2270d6",
+        "title": "[#1992] Correct the 4.0.0 release notes and migration guide",
+        "date": "2026-10-21T01:44:36Z"
+      },
+      {
+        "sha": "93785559ed48dddf9dec953da406e2a0479c5076",
+        "title": "[#1992] Correct doc comments the 4.0.0 review found inaccurate or missing",
+        "date": "2026-10-21T01:41:05Z"
+      },
+      {
+        "sha": "eefd0a914aae40e22cfc42c4d023f4275523d98e",
+        "title": "[#1992] Tighten the voting and error API before 4.0.0 freezes it",
+        "date": "2026-10-21T01:35:36Z"
+      },
+      {
+        "sha": "566f5ae3d2337475c601817cb0d12cdb28e9792c",
+        "title": "[#1992] Restore 3.0.0's time, serde_with and darling in Cargo.lock",
+        "date": "2026-10-21T01:30:56Z"
+      },
+      {
+        "sha": "ea9358c112d1bbb6756afb63464e270ce55953f0",
+        "title": "[#1992] Fix three release-script bugs found in the 4.0.0 review",
+        "date": "2026-10-21T01:28:45Z"
+      },
+      {
+        "sha": "4895ee058da99971057cceb80f36b8909656a8a9",
+        "title": "Merge pull request #2010 from zcash/webpki-emudhra",
+        "date": "2026-10-20T20:57:00Z"
+      },
+      {
+        "sha": "ddd4a56ad6ace668679ad2dfbda712948fc036c4",
+        "title": "[#1992] Keep tempfile on getrandom 0.4.3",
+        "date": "2026-10-20T19:54:18Z"
+      }
+    ],
+    "hhanh00/zwallet": [
+      {
+        "sha": "865dc0e533276d3426c3778f82082cefc1612fec",
+        "title": "Update README to reflect Zcash deprecation (#274)",
+        "date": "2026-08-23T06:47:28Z"
+      },
+      {
+        "sha": "e4a3ed6f7596b1266c8f032865b9d5fc58a0c9cc",
+        "title": "chore(main): release 1.15.3 (#265)",
+        "date": "2026-06-04T06:21:35Z"
+      },
+      {
+        "sha": "4cabaad2d6b49f2208415633222b18ebd246588f",
+        "title": "fix: update zcash-sync submodule (fix NU6.2 circuit version detection)",
+        "date": "2026-06-04T06:17:09Z"
+      },
+      {
+        "sha": "7297f3ab614fa97fc73f5e4d0085ba25b9aba3fb",
+        "title": "chore(main): release 1.15.2 (#264)",
+        "date": "2026-06-03T17:03:20Z"
+      },
+      {
+        "sha": "e2b7bdc37a43fd089d79a6bc80c69039d9b5d452",
+        "title": "fix: update zcash-sync submodule and Cargo.lock deps (halo2 0.5 alignment)",
+        "date": "2026-06-03T17:02:06Z"
+      },
+      {
+        "sha": "b5e714c07870675b3f3882bc1bd2d5824cfd315e",
+        "title": "chore(main): release 1.15.1 (#263)",
+        "date": "2026-06-03T16:16:32Z"
+      },
+      {
+        "sha": "7f2c976934d7b0ecf0ec8615c6d17e9397e9c9c7",
+        "title": "fix: update orchard to rev 9862176 (has new_for_version) for CI build",
+        "date": "2026-06-03T16:15:31Z"
+      },
+      {
+        "sha": "63d74e0fa3ece8fea4fee1a440c8f3e73225a8ea",
+        "title": "chore(main): release 1.15.0 (#262)",
+        "date": "2026-06-03T15:53:49Z"
+      }
+    ],
+    "zcash/librustzcash": [
+      {
+        "sha": "3d45a60930c4c59b28ad95ea2a92d4cb6437928f",
+        "title": "Merge pull request #3777 from zcash/zip48/pq-policy-ranges",
+        "date": "2026-12-23T18:39:42Z"
+      },
+      {
+        "sha": "f091a4096cfff5d997a7bdea499980030cbf10e1",
+        "title": "Merge pull request #3835 from zcash/dw/pool-migration-generic-engine",
+        "date": "2026-12-23T15:14:45Z"
+      },
+      {
+        "sha": "2db1a6a4afea78ede04ceed8f8f5ecd05d2423da",
+        "title": "Merge pull request #3838 from zcash/dw/test-harness-internal-sapling-nullifier",
+        "date": "2026-12-23T15:04:09Z"
+      },
+      {
+        "sha": "93a9ab24be6b81e9e1d24d183302795806503a47",
+        "title": "zcash_client_backend: Fix the nullifier of generated internal Sapling notes",
+        "date": "2026-12-23T11:40:26Z"
+      },
+      {
+        "sha": "b1b6d55f9c8d8445f3dba60fbe4ecd370990b2ff",
+        "title": "zcash_pool_migration: Take the crossing from the backend in the engine",
+        "date": "2026-12-23T11:33:28Z"
+      },
+      {
+        "sha": "d1b60ab73de11a8d3ae8302d9f818974c961d55f",
+        "title": "Merge pull request #3818 from zcash/dw/pool-migration-sapling-source",
+        "date": "2026-12-23T11:06:55Z"
+      },
+      {
+        "sha": "4cd82cec0d77f79ab38bc565d817bd2851051d1f",
+        "title": "zcash_pool_migration: Test derivations and pre-ZIP 212 Sapling notes",
+        "date": "2026-12-23T10:28:11Z"
+      },
+      {
+        "sha": "9bc08581d9383c97ceeed20161e62fad02771a2a",
+        "title": "zcash_pool_migration: Add the Sapling to Ironwood transfer",
+        "date": "2026-12-23T10:28:11Z"
+      }
+    ],
+    "zingolabs/zingolib": [
+      {
+        "sha": "7283329cbd412d4dd02f4e1a229f176c5f31e2da",
+        "title": "Merge pull request #3461 from zingolabs/ci/nightly-mutants",
+        "date": "2026-12-22T21:09:41Z"
+      },
+      {
+        "sha": "b256eadd4c8d284b04cfcda6bec02ece037e077f",
+        "title": "ci: run cargo-mutants each night on the day's change",
+        "date": "2026-12-22T19:28:13Z"
+      },
+      {
+        "sha": "147c44a6fafac88ba757281604497b271cc78004",
+        "title": "Merge pull request #3454 from zingolabs/chore/remove-unused-features",
+        "date": "2026-12-22T05:53:58Z"
+      },
+      {
+        "sha": "98a94e1db2de660ab8ff834a57021c0f6eda9f74",
+        "title": "chore(netutils)!: remove the ping-very-insecure feature",
+        "date": "2026-12-22T04:35:09Z"
+      },
+      {
+        "sha": "9bbeaedf51f2655d240ce35459bea5aac4ccd5ad",
+        "title": "chore(zingolib): drop the implicit portpicker and tempfile features",
+        "date": "2026-12-22T04:31:52Z"
+      },
+      {
+        "sha": "e84105ddbe7097717fe696f6bb82176ab4cda7e2",
+        "title": "Merge pull request #3453 from zingolabs/chore/remove-obsolete-makers-tasks",
+        "date": "2026-12-22T02:06:08Z"
+      },
+      {
+        "sha": "860c86c590a0c1d2307cd3977c2b344ad2c66de1",
+        "title": "chore: remove three makers tasks that nothing references",
+        "date": "2026-12-22T01:52:59Z"
+      },
+      {
+        "sha": "5f9b89a39d7ce4fddddb9191b84656b3b0e166a3",
+        "title": "Merge pull request #3361 from 0xOucan/feat/unrecognized-v7-bundles",
+        "date": "2026-12-21T17:33:55Z"
+      }
+    ],
+    "ZcashFoundation/frost-tools": [
+      {
+        "sha": "53df99c2bd61f7cb60a0d1f634822a76be3799cf",
+        "title": "frost-client: refactor participant to make it easier to use as library (#579)",
+        "date": "2026-10-14T19:36:17Z"
+      },
+      {
+        "sha": "3e1323238298efbde585d015517ec2dbcc5afbe0",
+        "title": "frost-client: add support for multiple messages (#577)",
+        "date": "2026-10-14T19:08:26Z"
+      },
+      {
+        "sha": "06c0dbdbb1bac9b99cd255e74ba2f387c295e660",
+        "title": "feat(zcash-sign): support Ironwood (v6) external signing (#593)",
+        "date": "2026-08-12T16:46:43Z"
+      },
+      {
+        "sha": "0dc6fe13599e47d2c4bca1fb392e86e56433cb1f",
+        "title": "chore: clippy fixes (#596)",
+        "date": "2026-08-12T13:59:34Z"
+      },
+      {
+        "sha": "0cfaa75d6b33178d2e0f600a869da20d75efb918",
+        "title": "chore(deps): bump zcash-sign to the Ironwood-capable ECC stack (#592)",
+        "date": "2026-08-12T13:59:06Z"
+      },
+      {
+        "sha": "1ab50e0f5d0d8682cf6be09da6d7886466b8c826",
+        "title": "build(deps): bump actions/checkout from 6.0.0 to 7.0.1 (#582)",
+        "date": "2026-08-12T13:16:15Z"
+      },
+      {
+        "sha": "602a21b30f057f41ea96d67627b86e41ef321fef",
+        "title": "build(deps): bump codecov/codecov-action from 5.5.1 to 5.5.2 (#571)",
+        "date": "2026-08-11T21:22:00Z"
+      },
+      {
+        "sha": "ca4c1ead6873f665fea34fb237e8017204170dcc",
+        "title": "build(deps): bump reviewdog/action-actionlint from 1.68.0 to 1.71.0 (#585)",
+        "date": "2026-08-11T21:21:45Z"
+      }
+    ],
+    "zingolabs/zexcavator": [
+      {
+        "sha": "9912ac9ffe76961b922e923b690ba3cd17d139a9",
+        "title": "Merge pull request #57 from echatav/remove-cli",
+        "date": "2025-10-10T21:56:26Z"
+      },
+      {
+        "sha": "4f64d9ff05aac0781ddf03f828d7c649c0d04137",
+        "title": "Remove CLI",
+        "date": "2025-10-10T21:01:10Z"
+      },
+      {
+        "sha": "bc7e3bb3ebba792a770b7d945713882fb17951f0",
+        "title": "Merge pull request #54 from zingolabs/debug-segfault",
+        "date": "2025-06-05T17:56:36Z"
+      },
+      {
+        "sha": "a7722059f17d0462d87cb57391032babc6e56195",
+        "title": "chore: bump versions and show wallet version",
+        "date": "2025-06-05T17:30:32Z"
+      },
+      {
+        "sha": "d46f5a5221f582b17d06752696e2c58289c0911a",
+        "title": "Merge pull request #53 from zingolabs/dependabot-updates",
+        "date": "2025-06-01T01:41:58Z"
+      },
+      {
+        "sha": "5399a1abf5d5ec5538d6d9d321462c17e993c320",
+        "title": "Create dependabot.yml",
+        "date": "2025-06-01T01:41:45Z"
+      },
+      {
+        "sha": "2483548a343a78afecef3858c4ffc7c13ad6eade",
+        "title": "release `zexcavator-v0.0.3`",
+        "date": "2025-05-26T06:00:26Z"
+      },
+      {
+        "sha": "59f28c2535cffec4cb02de5f4bc25e09f41b0102",
+        "title": "chore: release `0.0.2`",
+        "date": "2025-05-25T00:23:32Z"
+      }
+    ],
+    "ZcashFoundation/zebra": [
+      {
+        "sha": "42a0218c6989c665aa28cce9c634e9777cbb8bc8",
+        "title": "test(fuzz): add NU8 post-quantum lookup string and spend fuzz targets (#12954)",
+        "date": "2026-12-22T22:44:06Z"
+      },
+      {
+        "sha": "e654d548876367c3dbb0b570c00058b462835035",
+        "title": "docs: put unprotected RPC out of security scope and document RPC auth (#12959)",
+        "date": "2026-12-22T21:56:56Z"
+      },
+      {
+        "sha": "8f45d839ad03092c9f888d42d70fae8be2dd42e9",
+        "title": "test(fuzz): address review feedback on NU8 PQ targets",
+        "date": "2026-12-21T23:18:52Z"
+      },
+      {
+        "sha": "8a387ee650deb67039c974faace041256b6f787c",
+        "title": "docs: put unprotected RPC out of security scope and document RPC auth",
+        "date": "2026-12-21T22:24:41Z"
+      },
+      {
+        "sha": "5857b3279fab492e8db833be199c7582498359c6",
+        "title": "ci: format complex workflow expressions with folded block scalars (#12920)",
+        "date": "2026-12-21T21:41:58Z"
+      },
+      {
+        "sha": "bda9d81154fa57ed0cdd09eb3a8a21098d6f7188",
+        "title": "test(fuzz): add NU8 post-quantum lookup string and spend fuzz targets",
+        "date": "2026-12-19T08:43:10Z"
+      },
+      {
+        "sha": "14f7cd7bb176b89594dc5903b8fd1bbc3b97469f",
+        "title": "docs(rpc): document the indexer server limits in the proto and correct the guide (#12951)",
+        "date": "2026-12-19T06:15:37Z"
+      },
+      {
+        "sha": "6fc6c8daf8d99b2d46aef3ec241b7164b490ac02",
+        "title": "fix(rpc): correct GetBlock's status for unreadable blocks and add an indexer client guide (#12953)",
+        "date": "2026-12-19T06:15:09Z"
+      }
+    ],
+    "zcash/lightwalletd": [
+      {
+        "sha": "f8914be9e49b19616eeec0be2099f569891ec44d",
+        "title": "Merge pull request #667 from acxxcxx/fix/hash32-fromslice-error",
+        "date": "2026-12-23T06:13:56Z"
+      },
+      {
+        "sha": "148e265d2fa2c9b0cc79ad0065eaeffbf3489098",
+        "title": "cache: drop the extra colon in the bad block hash warning",
+        "date": "2026-12-23T02:01:32Z"
+      },
+      {
+        "sha": "326c90ff4f0c19c271260cf9461ad7c72e47c99d",
+        "title": "hash32: return an error for a slice that isn't 32 bytes",
+        "date": "2026-12-22T23:47:19Z"
+      },
+      {
+        "sha": "6ac356dd0bce40e7eef4892149bac5ec5a39236f",
+        "title": "Merge pull request #666 from siddhant-k08/fix/example-config-keys",
+        "date": "2026-12-22T17:14:32Z"
+      },
+      {
+        "sha": "6ab93beb6b100808c7e3b86fdd7145b8e856ccdf",
+        "title": "Use current config keys in the example config",
+        "date": "2026-12-22T10:31:01Z"
+      },
+      {
+        "sha": "c8085e553c282ce916f90516f5459a9d5e90fabe",
+        "title": "Merge pull request #665 from ridloabelian/fix/bytestring-negative-length",
+        "date": "2026-12-22T06:34:29Z"
+      },
+      {
+        "sha": "3b9c0de5b066c6a51d7745f73f8b63268e2acfe0",
+        "title": "parser/bytestring: guard against negative length in read and Skip",
+        "date": "2026-12-21T22:31:59Z"
+      },
+      {
+        "sha": "dbb06fbb66a2b17bfdddc87edd7357415a9d6ff2",
+        "title": "Merge pull request #661 from Kenbak/zakura-readme",
+        "date": "2026-12-21T18:28:13Z"
+      }
+    ],
+    "zingolabs/zaino": [
+      {
+        "sha": "84e115affdac40808bc141fa56c8014f4705fd95",
+        "title": "Merge pull request #1684 from zingolabs/revert-pr-1678",
+        "date": "2026-10-28T16:50:42Z"
+      },
+      {
+        "sha": "8ec314ebefd701bc2f102f2fed52b45fd09d1edc",
+        "title": "Revert \"Merge pull request #1678 from zingolabs/zainod_migration\"",
+        "date": "2026-10-28T16:44:36Z"
+      },
+      {
+        "sha": "4ad10911e1c7a3b6b33357ccb10d0f769c5b533b",
+        "title": "Merge pull request #1678 from zingolabs/zainod_migration",
+        "date": "2026-10-28T16:23:42Z"
+      },
+      {
+        "sha": "5176e4f78672282bd34c9099cb192a21e3fca0ed",
+        "title": "docs: architecture, running, RPC API, testing and the changesets",
+        "date": "2026-10-23T21:23:25Z"
+      },
+      {
+        "sha": "91db2c6890c31f02abba92e21f15b269a640dc14",
+        "title": "ci + release: pre-commit in the nix devshell, Knope releases",
+        "date": "2026-10-23T21:23:25Z"
+      },
+      {
+        "sha": "64df4b3b659aa8e2ae88a35f38e9b79079b913d9",
+        "title": "image: nix-built static musl zainod on Alpine",
+        "date": "2026-10-23T21:23:24Z"
+      },
+      {
+        "sha": "a06ee1e45f053638064c67bc793b9c1a93283e81",
+        "title": "live-tests: the e2e suite on the new stack",
+        "date": "2026-10-23T21:23:24Z"
+      },
+      {
+        "sha": "6bafbb80def6319e9910d13b67793ffec3bafd72",
+        "title": "zainod: the daemon pipeline and start",
+        "date": "2026-10-23T21:23:24Z"
+      }
+    ],
+    "ZcashFoundation/zeeder": [
+      {
+        "sha": "b17dcfa1b8787fd8b437f6fc2c67833de406ebf8",
+        "title": "deploy: pin fleet to zeeder 1.11.1 (#143)",
+        "date": "2026-12-17T08:30:25Z"
+      },
+      {
+        "sha": "b6b808823539500243460ef156fc0b14ac7b8d37",
+        "title": "chore: release v1.11.1 (#142)",
+        "date": "2026-12-17T08:11:00Z"
+      },
+      {
+        "sha": "9f0fad32a353b23f5108b5fd9a835358eb86de2b",
+        "title": "deploy: pin fleet to zeeder 1.11.0 (#141)",
+        "date": "2026-12-15T13:27:57Z"
+      },
+      {
+        "sha": "3be1677e7470e776acb33c04fcd85096b7a2a7ea",
+        "title": "chore: release v1.11.0 (#139)",
+        "date": "2026-12-15T13:13:52Z"
+      },
+      {
+        "sha": "0a0e7cd90cbeee8841be0d0e081ea380f784c8ef",
+        "title": "deploy: pin fleet to zeeder 1.10.0 (#136)",
+        "date": "2026-12-11T14:58:06Z"
+      },
+      {
+        "sha": "7cc3d5ced473244b68a6ec93c7965ac54d855f4e",
+        "title": "chore: release v1.10.0 (#135)",
+        "date": "2026-12-11T14:43:52Z"
+      },
+      {
+        "sha": "07e5759869ebdcf9ff2555a766ac0f6cbe8909f3",
+        "title": "chore(deps): update Zebra to 8.0.0-rc.1 for Testnet NU8 (#134)",
+        "date": "2026-12-11T14:41:21Z"
+      },
+      {
+        "sha": "fd980a804e1b5d560e9903d55d9eb4f5994a3410",
+        "title": "deploy: pin fleet to zeeder 1.9.1 (#129)",
+        "date": "2026-12-02T10:24:57Z"
+      }
+    ],
+    "ShieldedLabs/crosslink_monolith": [
+      {
+        "sha": "21782f00fcc8304b5f2e45c630a60831c40164e2",
+        "title": "Docs: Describe the fat pointer by where it is",
+        "date": "2026-12-21T20:03:31Z"
+      },
+      {
+        "sha": "300c0023f4a27a1681ffffebd29fa000837ccf17",
+        "title": "Merge branch 'main' of https://github.com/ShieldedLabs/crosslink_monolith",
+        "date": "2026-12-21T18:52:46Z"
+      },
+      {
+        "sha": "96f34f7487533b01daed639d9fc15e2d6fde13f2",
+        "title": "Docs: Make only a finding of valid final in the Bounded Tendermint ZIP (#521)",
+        "date": "2026-12-21T18:51:51Z"
+      },
+      {
+        "sha": "72a7d7300edee1174d61927b0139318d74097dab",
+        "title": "Docs: Carry the fat pointer outside the block header, so a TFC holds plain Zcash headers (#540, #550)",
+        "date": "2026-12-21T18:22:01Z"
+      },
+      {
+        "sha": "813877b6bb20d93ff07d07fb2fe217bb49aad466",
+        "title": "Dev: Have agents write a rule into a ZIP only when the code does it or a designer decided it",
+        "date": "2026-12-21T17:59:33Z"
+      },
+      {
+        "sha": "76f195b9204cab4034cd65ef7b05965ec2c88d8a",
+        "title": "Mempool: Hold the relaying peer to a transaction whose transparent script fails",
+        "date": "2026-12-21T14:06:30Z"
+      },
+      {
+        "sha": "deb6a0ed1cfef7c9f84bc7a1ae0384f71c4cae80",
+        "title": "Merge commit 'a3a4061b2e4eb2e162f6c23e43b814ce18c90901'",
+        "date": "2026-12-21T14:01:59Z"
+      },
+      {
+        "sha": "a3a4061b2e4eb2e162f6c23e43b814ce18c90901",
+        "title": "Squashed 'crosslink_book/' changes from 282a8f122..66ce3412f",
+        "date": "2026-12-21T14:01:59Z"
+      }
+    ],
+    "zcash/zcash-devtool": [
+      {
+        "sha": "952200c305d68a05402a2ae5b5c628ee76e63194",
+        "title": "Merge pull request #301 from zcash/expose-sapling-extsk",
+        "date": "2026-12-23T02:22:38Z"
+      },
+      {
+        "sha": "7018ea1ef139b02b254279f66849cbcf61ccc6f8",
+        "title": "Merge pull request #299 from zcash/send-manual",
+        "date": "2026-12-23T02:21:54Z"
+      },
+      {
+        "sha": "160b5b5c7127249bcea40d55716359db050bc3ff",
+        "title": "display-mnemonic: add --expose-sapling-extsk",
+        "date": "2026-12-22T18:36:40Z"
+      },
+      {
+        "sha": "fa78b80a622f9059bee28fa00fec61be501891a8",
+        "title": "send-manual: document the input spelling and the change account",
+        "date": "2026-12-22T05:17:37Z"
+      },
+      {
+        "sha": "806f1601edc323082509840e70c3c84fea5c5506",
+        "title": "send-manual: add a regtest round trip",
+        "date": "2026-12-22T05:17:37Z"
+      },
+      {
+        "sha": "6b85106a67c52ee946c2dafad7b74a800066dd70",
+        "title": "bonsai regtest: extract the service start-up",
+        "date": "2026-12-22T05:04:46Z"
+      },
+      {
+        "sha": "783d0b8aafc9fd7cb6d65bab3691e561291b90fc",
+        "title": "list-unspent: list every pool in the send-manual input spelling",
+        "date": "2026-12-22T05:04:46Z"
+      },
+      {
+        "sha": "d27eb829b7e99c141de3b46fe4e2386bb85b1b08",
+        "title": "send-manual: test more input pools and refusals",
+        "date": "2026-12-22T05:04:46Z"
+      }
+    ],
+    "zcash/zcash-test-vectors": [
+      {
+        "sha": "6a879331667069e13b206aef42d8713fc9011ecf",
+        "title": "Merge pull request #169 from nullcopy/issue-149-v7-parser-vectors",
+        "date": "2026-12-15T04:11:45Z"
+      },
+      {
+        "sha": "8e35191f7bf69698b14354d2719e362edad89349",
+        "title": "Add ZIP 248 opaque bundle parser vectors",
+        "date": "2026-12-15T04:02:26Z"
+      },
+      {
+        "sha": "935b1c5093c651bda5670ce79849d5268f5d6c37",
+        "title": "Merge pull request #164 from nullcopy/prep/zip333-derivation",
+        "date": "2026-12-14T17:44:48Z"
+      },
+      {
+        "sha": "7a0be9cbb069ce81300647713b55138893d99bc8",
+        "title": "Clarify ZIP 333 vector case independence",
+        "date": "2026-12-14T16:52:42Z"
+      },
+      {
+        "sha": "e761e60a78099188109eb0cddfc9d804b44c7e47",
+        "title": "Generate ZIP 333 Bonsai keys and receivers",
+        "date": "2026-12-14T16:51:01Z"
+      },
+      {
+        "sha": "85b53c654b74a460148a1ab2e0d145ddbe3b6479",
+        "title": "Use the specified ZIP 333 context and allow Mainnet derivation",
+        "date": "2026-12-14T15:56:24Z"
+      },
+      {
+        "sha": "3347269c68d3b7ed3f421ec3b010b37c1031f911",
+        "title": "Prepare ZIP 333 registered path derivation without draft vectors",
+        "date": "2026-12-12T16:19:46Z"
+      },
+      {
+        "sha": "9f2fb4a2b94543a1ba4b3147f1a6d2d385f41eb9",
+        "title": "Add shared ZIP 273 single-key receiver helpers",
+        "date": "2026-12-12T16:19:43Z"
+      }
+    ],
+    "ZcashFoundation/zcash-grant-system": [
+      {
+        "sha": "38c268f5407bea4909982af3460f17104c14353e",
+        "title": "Update README.md",
+        "date": "2023-10-31T13:46:12Z"
+      },
+      {
+        "sha": "2f87d9617115f24f8e0a0271f9fd130df126e913",
+        "title": "Merge pull request #505 from ZcashFoundation/master",
+        "date": "2021-07-13T01:20:19Z"
+      },
+      {
+        "sha": "206ed2e63a0cd2cab9074a259f3c0d7e63a86d31",
+        "title": "adjust default proposal content",
+        "date": "2021-04-14T06:55:08Z"
+      },
+      {
+        "sha": "819c15ba9c287633cbfde2ff6e9a84029cf81a20",
+        "title": "funded by zomg true by default",
+        "date": "2021-03-19T06:04:26Z"
+      },
+      {
+        "sha": "c0e05a86e61123c5224f7f54e3ad14908fb161d3",
+        "title": "fix 2fa",
+        "date": "2021-02-02T07:55:18Z"
+      },
+      {
+        "sha": "b92a89d8ea6ca4735017e045600d5aa73a73303c",
+        "title": "tsc",
+        "date": "2021-02-02T07:49:06Z"
+      },
+      {
+        "sha": "424ca4d283f308f43b40feb5816ad0aa76d5a5cf",
+        "title": "fix story",
+        "date": "2021-02-02T07:42:07Z"
+      },
+      {
+        "sha": "e12b4e11626ba4b858463e2b3e56c90f4464412f",
+        "title": "fix ci",
+        "date": "2021-02-02T07:40:44Z"
+      }
+    ],
+    "zcash/zcash-docs": [
+      {
+        "sha": "ed12edc0de22e7a82c48f4d8e3a7c4142e01f0e9",
+        "title": "Add es README",
+        "date": "2018-01-18T22:19:12Z"
+      },
+      {
+        "sha": "a05a88e19243f5e2eccf59989915b95b19776915",
+        "title": "Merge pull request #10 from ioptio/master",
+        "date": "2017-09-07T18:08:14Z"
+      },
+      {
+        "sha": "91a22cf4ab9f1c5bbc130dfbaaa7204e2b38dfce",
+        "title": "wallet backup ES",
+        "date": "2017-09-07T18:06:43Z"
+      },
+      {
+        "sha": "ee063fc8beeb6729252cef1ce870f966817baa54",
+        "title": "Merge pull request #6 from ziruinyc/master",
+        "date": "2017-07-05T19:39:02Z"
+      },
+      {
+        "sha": "94938a20e4d1e498a33fbe686a9081175c61c974",
+        "title": "minor changes",
+        "date": "2017-07-05T19:21:50Z"
+      },
+      {
+        "sha": "f3cf62772d9e43fa35780927852d836adbee191d",
+        "title": "Merge remote-tracking branch 'quentin/master'",
+        "date": "2017-07-05T19:17:06Z"
+      },
+      {
+        "sha": "4c4b772f2f52a9be4fea22041805d3e25bb23daf",
+        "title": "Update README for pt_BR",
+        "date": "2017-05-08T23:44:28Z"
+      },
+      {
+        "sha": "1210ef234da3db61bc41b4620cb0d1b35325966c",
+        "title": "Update 1.0 user guide",
+        "date": "2017-05-08T23:42:09Z"
+      }
+    ],
+    "ZecHub/zechub": [
+      {
+        "sha": "3c0a4e905329a47c25750be94954d7caa0d28bcd",
+        "title": "Merge pull request #3186 from bloxster/i18n/maintenance-20261223T091730Z-61089403",
+        "date": "2026-12-23T10:04:54Z"
+      },
+      {
+        "sha": "cf3649d5dbe3296c96afd00149d320a4ade9e3e8",
+        "title": "repair: regen ja menu title (Shielded Pools) to match reverted tree",
+        "date": "2026-12-23T09:59:46Z"
+      },
+      {
+        "sha": "059834deddb9e59cfe947329e550e02cabaf4f38",
+        "title": "repair: revert truncated ja Top_10 page + bogus ko Custodial_Exchanges stamp to base",
+        "date": "2026-12-23T09:59:11Z"
+      },
+      {
+        "sha": "3fe5e362ff0309d14839f9a097a2b5d2362a3e0c",
+        "title": "i18n sync 2b75b925 — 23 units: 1 page complete, 3 partial",
+        "date": "2026-12-23T09:54:21Z"
+      },
+      {
+        "sha": "2b75b925224ff4b0c3e18d4ba1911e06308d4dd6",
+        "title": "i18n sync c1bdbdce — 21 units: 0 pages complete, 3 partial",
+        "date": "2026-12-23T09:35:58Z"
+      },
+      {
+        "sha": "c1bdbdceec8d330d6888689ac96b2e3b0857f651",
+        "title": "Merge pull request #3185 from bloxster/i18n/maintenance-20261223T083000Z-9b69d42b",
+        "date": "2026-12-23T09:10:55Z"
+      },
+      {
+        "sha": "0b8bdad9a64a96127ca2b4b1159ae8f271dc0c05",
+        "title": "i18n sync 4b203338 — 10 units: 0 pages complete, 2 partial",
+        "date": "2026-12-23T09:07:47Z"
+      },
+      {
+        "sha": "4b20333827c1746be92b990ae2f824fb449b0f64",
+        "title": "i18n sync 1fd1f528 — 9 units: 1 page complete, 2 partial",
+        "date": "2026-12-23T08:49:27Z"
+      }
+    ],
+    "zcash/zips": [
+      {
+        "sha": "f6b052c5ce755ad1d37e3b192c42c1e302b39a09",
+        "title": "Merge pull request #1590 from nuttycom/zip-316-pq-viewing-keys",
+        "date": "2026-12-22T23:29:06Z"
+      },
+      {
+        "sha": "0f9c3619d78b188eedc97ac80ed9984b3cda3a1d",
+        "title": "Merge pull request #1586 from valargroup/roman/mac/codex/shared-pq-authorization",
+        "date": "2026-12-22T22:01:36Z"
+      },
+      {
+        "sha": "e579a70813331c451cd31e177a5cc3f1fa6c03cc",
+        "title": "Merge pull request #1609 from Kenbak/zecblock-zip219-links",
+        "date": "2026-12-22T21:37:39Z"
+      },
+      {
+        "sha": "a978e911f07ff6c7b016fc77abc1b12387056bfb",
+        "title": "Merge pull request #1612 from zcash/dependabot/github_actions/actions/create-github-app-token-3.5.0",
+        "date": "2026-12-22T21:16:09Z"
+      },
+      {
+        "sha": "8272a5e979689faf14008a6731241bbea5cbc759",
+        "title": "Merge pull request #1611 from zcash/dependabot/github_actions/actions/upload-pages-artifact-5.0.1",
+        "date": "2026-12-22T21:15:38Z"
+      },
+      {
+        "sha": "813a05cdd4e9a513f30ad4342dfd7ae5e235a69c",
+        "title": "Bump actions/create-github-app-token from 3.4.0 to 3.5.0",
+        "date": "2026-12-21T16:21:49Z"
+      },
+      {
+        "sha": "9d315e88d5852fb223cbc1081035f37c7e45876e",
+        "title": "Bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
+        "date": "2026-12-21T16:21:42Z"
+      },
+      {
+        "sha": "8d803fcc0757fe7f73d0b4a5541a5402ecc465a4",
+        "title": "ZIP 219: Update CipherScan API reference links to api.zecblock.com",
+        "date": "2026-12-21T06:25:57Z"
+      }
+    ],
+    "zcash/zcash_script": [
+      {
+        "sha": "79b880a2c3604fb16fff9d3e1b3fd8425d313519",
+        "title": "Merge pull request #343 from zcash/test/high-s-verification",
+        "date": "2026-12-18T12:47:16Z"
+      },
+      {
+        "sha": "6468056a6148bce673d934e8ef243d2c30f99d0b",
+        "title": "Test high-S multisig verification with and without LowS",
+        "date": "2026-12-18T01:01:00Z"
+      },
+      {
+        "sha": "1ac692679f521424b92a90faf5cfc4497ea52b0c",
+        "title": "Merge pull request #341 from zcash/release/zcash_script-0.7.1",
+        "date": "2026-12-15T18:56:33Z"
+      },
+      {
+        "sha": "ba43fbb093851e7ffdb60f8eafb0cf4cf447630e",
+        "title": "Release zcash_script 0.7.1",
+        "date": "2026-12-15T18:49:04Z"
+      },
+      {
+        "sha": "f1771f5c286f6965dfa68b643d761badf58960f0",
+        "title": "Merge pull request #331 from sellout/pq-public-api",
+        "date": "2026-12-15T18:28:09Z"
+      },
+      {
+        "sha": "145b33f18e29bff0b302e2e1464b62fdfc504e6d",
+        "title": "pq: shorten the changelog entries for the PQ API",
+        "date": "2026-12-15T17:41:30Z"
+      },
+      {
+        "sha": "54787cf5ce427dcbf323acec393486d57bc8cec5",
+        "title": "pq: take a threshold body's keys as a slice",
+        "date": "2026-12-15T17:40:52Z"
+      },
+      {
+        "sha": "ed26be752ec130db4d27283b5286ef4c2fe54615",
+        "title": "pq: take pushes in `InputScript::new`, and decode a push by its role",
+        "date": "2026-12-15T17:40:12Z"
+      }
+    ],
+    "zcash/lightwallet-protocol": [
+      {
+        "sha": "d55cc63862997b30783f5c668c4de3225c0119d9",
+        "title": "Merge pull request #42 from zcash/release/v0.7.0",
+        "date": "2026-12-15T02:07:00Z"
+      },
+      {
+        "sha": "f32801f231d57228546f4b237b5fdb10cbb7854b",
+        "title": "Release lightwallet-protocol v0.7.0",
+        "date": "2026-12-14T20:20:55Z"
+      },
+      {
+        "sha": "04ebce126dfebf1e2faaabb7fd98822194d450f2",
+        "title": "Merge pull request #39 from zcashlabs/feat/pq-transparent",
+        "date": "2026-12-14T17:07:51Z"
+      },
+      {
+        "sha": "c0be849ec731558e509fccd04f8404d3a88a41b0",
+        "title": "Address feedback",
+        "date": "2026-12-12T19:59:52Z"
+      },
+      {
+        "sha": "eaa9b6df5c3d4bd21920c6945d77741c6ddc14d8",
+        "title": "docs(proto): tighten PQ comments to concise ASD-STE100 English",
+        "date": "2026-12-09T18:11:54Z"
+      },
+      {
+        "sha": "a6adce61fc0f7e5dcd1c0cf01ca56e5b361436fb",
+        "title": "feat(proto): add LightdInfo.pqCompactSupport (field 20) and release v0.7.0-pq.1",
+        "date": "2026-12-09T15:54:53Z"
+      },
+      {
+        "sha": "ea21621a3de34a8980cf9be4a9fcc5417a00e1ce",
+        "title": "Merge pull request #2 from zcashlabs/docs/fix-stale-pq-comments",
+        "date": "2026-12-09T14:57:24Z"
+      },
+      {
+        "sha": "b429fae93d3f2985c96f5a3dcc54b2bf81d830b2",
+        "title": "docs(proto): update PQ receiver, commitment, and scheme comments",
+        "date": "2026-12-09T14:32:44Z"
+      }
+    ],
+    "zcash/zcash_spec": [
+      {
+        "sha": "bd63d74796e9f28683c644d9e58411118694165d",
+        "title": "Merge pull request #9 from zcash/release-0.2.1",
+        "date": "2025-02-20T02:57:04Z"
+      },
+      {
+        "sha": "b5567ecd9b22308256d6c39039f7a8db46e2ae8b",
+        "title": "The tag for v0.2.0 was incorrectly pushed. This v0.2.1 release has no",
+        "date": "2025-02-20T02:35:52Z"
+      },
+      {
+        "sha": "03938c8c9e48cca62b3837348e68356cdcbb6e04",
+        "title": "Merge pull request #8 from zcash/release/v0.2.0",
+        "date": "2025-02-20T01:20:31Z"
+      },
+      {
+        "sha": "24f6154c37f63fde989bc8cce88132d3eee5fd40",
+        "title": "Merge pull request #4 from zcash/dependabot/github_actions/auguwu/clippy-action-1.4.0",
+        "date": "2025-02-20T01:19:30Z"
+      },
+      {
+        "sha": "e1451898f48af8a5da24ad09dfc7d496a27ade54",
+        "title": "v0.2.0",
+        "date": "2025-02-20T00:04:01Z"
+      },
+      {
+        "sha": "a1b6c2591ed03bbd1e8a8d865859a0e9b1c42bcb",
+        "title": "Merge pull request #7 from daira/add-prfexpand-with-tag",
+        "date": "2025-02-20T00:01:58Z"
+      },
+      {
+        "sha": "997bf72bd2c35086fc367c0536d523345fea49db",
+        "title": "Cleaner API.",
+        "date": "2025-02-19T21:54:26Z"
+      },
+      {
+        "sha": "295ed474426a8c2954a534b0bd72b4f4bf0696d9",
+        "title": "Add `VariableLengthSlice` to work around a lifetime problem in users",
+        "date": "2025-02-18T00:16:58Z"
+      }
+    ],
+    "zcash/orchard": [
+      {
+        "sha": "a8a1880230faa6c4ce45b6149fe7f9fa0085aced",
+        "title": "Merge pull request #547 from mitschabaude-bot/ironwood-fixture-dump",
+        "date": "2026-12-17T05:16:37Z"
+      },
+      {
+        "sha": "385d415614f859b6ec1c651d65f4add7a4ee7a51",
+        "title": "Add a changelog entry for the `circuit-fixtures` feature",
+        "date": "2026-12-17T01:52:57Z"
+      },
+      {
+        "sha": "ca178e87a6e61b916f22e4bc986683739c791b7c",
+        "title": "Add reproducible Ironwood Action fixture dumps",
+        "date": "2026-12-17T01:52:35Z"
+      },
+      {
+        "sha": "d89ecd879fbd5984e126257cc39564fba8a38bc1",
+        "title": "Merge pull request #613 from zcash/release/orchard-0.17.0",
+        "date": "2026-12-14T14:54:49Z"
+      },
+      {
+        "sha": "5fa324e3bd31ca7c6b63edc3f6f9574af589b9b8",
+        "title": "Release orchard version 0.17.0",
+        "date": "2026-12-14T06:42:31Z"
+      },
+      {
+        "sha": "e6438266aae4ea2583cec9f06d6327579dc4da7a",
+        "title": "Merge pull request #611 from zcash/dw/deferred-anchor-hardening",
+        "date": "2026-12-14T06:41:49Z"
+      },
+      {
+        "sha": "22bc9f3e3f0270e49a61b24161b58c203c494da9",
+        "title": "Represent a deferred PCZT anchor as an absent one",
+        "date": "2026-12-14T05:42:36Z"
+      },
+      {
+        "sha": "de2359cfdf92701e04a4cf700021229b70f40a1c",
+        "title": "Name the arguments of the deferred-anchor test helpers' calls",
+        "date": "2026-12-14T05:31:34Z"
+      }
+    ],
+    "zcash/halo2": [
+      {
+        "sha": "c37a62391559cbc746b84460570c99a6ad6ddcaa",
+        "title": "Merge pull request #1046 from zcash/mockprover-harden-circuit-layouts",
+        "date": "2026-12-23T01:05:46Z"
+      },
+      {
+        "sha": "76dd832d838ff1894b2614b2ef77d56449d5979a",
+        "title": "MockProver: report a region offset that no row can have",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "2c4c39981166273ac6ccf3568ad747b91a14aba3",
+        "title": "MockProver: report inconsistent lookup table assignments",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "112f8446b710a678b472d29308cc892619dff921",
+        "title": "MockProver: compare region shapes without and with computed values",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "0ff57901117f1d864948092ec2788bfd4195fc03",
+        "title": "MockProver: give the fixed cells assigned outside regions an owner",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "8d8e792978f6a918d980a17239c32d19866ee081",
+        "title": "MockProver: report a region that the circuit abandoned",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "29446633819eb4aa441c6906f09d44deb74f70c0",
+        "title": "MockProver: reject a `k` whose rows it cannot index",
+        "date": "2026-12-23T00:47:11Z"
+      },
+      {
+        "sha": "f375ea49c952e3f4a5aba90a55d977a83f5efa2f",
+        "title": "MockProver: test two regions writing one fixed cell",
+        "date": "2026-12-23T00:47:11Z"
+      }
+    ],
+    "zcash/pasta_curves": [
+      {
+        "sha": "a9460f85ea61aa93848740f023bf102494bc325d",
+        "title": "Merge pull request #246 from zcash/release-0.6.4",
+        "date": "2026-11-25T00:44:35Z"
+      },
+      {
+        "sha": "9fc259b1925e665c12dc628e662810b1c70e53f6",
+        "title": "Release 0.6.4",
+        "date": "2026-11-25T00:29:18Z"
+      },
+      {
+        "sha": "f85ff97979aa53ddeab3843e14eba1303c879d6d",
+        "title": "Clean up changelog",
+        "date": "2026-11-25T00:28:55Z"
+      },
+      {
+        "sha": "dd3f1c1343973ca13b8d0976d28bf04dcfe4f082",
+        "title": "Don't bind `multicore` feature flag to `glv`",
+        "date": "2026-11-25T00:10:41Z"
+      },
+      {
+        "sha": "c4e5dc1208e6eebc134bf2780c35b8a25237ec3d",
+        "title": "Merge pull request #244 from zcash/arm-scalar-mul",
+        "date": "2026-11-24T14:12:10Z"
+      },
+      {
+        "sha": "401f6f7cc664cd6cd8022455f5add9b50aa811fc",
+        "title": "perf(arm): re-enable scalar mul optimisations on 32-bit ARM",
+        "date": "2026-11-24T05:10:39Z"
+      },
+      {
+        "sha": "c8dd3c6e6f8b08a8fb722c0679201f32c19a03cf",
+        "title": "Merge pull request #243 from zcash/scalar-mul-cleanups",
+        "date": "2026-11-24T04:58:08Z"
+      },
+      {
+        "sha": "2d4223ee4277d9826f2b81a17cda2fecc02584a8",
+        "title": "Address review comments from prior reviews",
+        "date": "2026-11-24T04:35:46Z"
+      }
+    ],
+    "zcash/sapling-crypto": [
+      {
+        "sha": "27aceb6d5461b6bea1a8514fedc2ab96d1251153",
+        "title": "Merge pull request #259 from zcash/release/sapling-crypto-0.10.1",
+        "date": "2026-12-23T17:33:04Z"
+      },
+      {
+        "sha": "f1314d4322a77a5665fbbba3ed36d0ccd3d78e6e",
+        "title": "Release sapling-crypto version 0.10.1",
+        "date": "2026-12-23T16:37:48Z"
+      },
+      {
+        "sha": "c0c78e5b3d787ce8228b35da16810f9d5bf0cdb3",
+        "title": "tree: Remove `Node::inner`",
+        "date": "2026-12-23T16:37:48Z"
+      },
+      {
+        "sha": "87a81bfa6e2ca44ebf13f0d02f990d6d39d1e212",
+        "title": "Merge pull request #258 from zcash/dw/bundle-padding",
+        "date": "2026-12-23T16:24:00Z"
+      },
+      {
+        "sha": "227e691c899d834d4cbb916a5c286f8ff509bc9b",
+        "title": "CHANGELOG: Add arb_anchor",
+        "date": "2026-12-23T16:04:21Z"
+      },
+      {
+        "sha": "41afb8b8fd4c2bfb4745127064aaf56535b88100",
+        "title": "builder: Test the witness check with random spends and anchors",
+        "date": "2026-12-23T16:04:21Z"
+      },
+      {
+        "sha": "a1e265575352c6fcb1e6cff76fe4df2d553ba25e",
+        "title": "testing: Add a strategy for arbitrary anchors",
+        "date": "2026-12-23T16:04:21Z"
+      },
+      {
+        "sha": "c954f29a17d5fabe3fec014a4050d834914e4f33",
+        "title": "builder: Check the witness of a spend against the anchor when building it",
+        "date": "2026-12-23T15:46:10Z"
+      }
+    ],
+    "zcash/incrementalmerkletree": [
+      {
+        "sha": "9330551f49e416564e8f1e854bba13caac144bc9",
+        "title": "Merge pull request #247 from zcash/release/shardtree-0.8.2",
+        "date": "2026-12-08T04:05:55Z"
+      },
+      {
+        "sha": "cbd26429f6f46904c73a8bf7fb226a35ac0fd9f7",
+        "title": "Release shardtree version 0.8.2",
+        "date": "2026-12-08T03:43:58Z"
+      },
+      {
+        "sha": "e89696c678882c67d6869a8bfb434ce847eaa26a",
+        "title": "Release incrementalmerkletree version 0.9.2",
+        "date": "2026-12-08T03:43:58Z"
+      },
+      {
+        "sha": "95b9be7c9cdd568c37ca08ea53803b48b1ccb77e",
+        "title": "Update `pin-project-lite` to 0.2.19",
+        "date": "2026-12-08T03:43:58Z"
+      },
+      {
+        "sha": "b7631f3298eee399146cf9904b5a4d40c1cd9a08",
+        "title": "Merge pull request #225 from zcash/fix/frontier-helper-and-doc",
+        "date": "2026-12-08T02:51:27Z"
+      },
+      {
+        "sha": "e187f81fc544fcf687ab2fe1ab32583a760a2501",
+        "title": "Merge pull request #242 from zcash/from-iter-contains-marked",
+        "date": "2026-12-08T01:40:49Z"
+      },
+      {
+        "sha": "9cf53d0097969c24f4a26c8bc89717718160d127",
+        "title": "shardtree: Correct the error documentation of `ShardTree::frontier`",
+        "date": "2026-12-08T01:09:11Z"
+      },
+      {
+        "sha": "ffc3bf97ffb06bbae27fa19651d8d58af7f412c0",
+        "title": "incrementalmerkletree: Fix `random_with_prior_subtree_roots` for full subtrees",
+        "date": "2026-12-08T01:09:11Z"
+      }
+    ],
+    "zcash/zcash_note_encryption": [
+      {
+        "sha": "ad36d8a7ebc7ff7dac2c8b570b300beecf300e31",
+        "title": "Merge pull request #27 from y4ssi/batch-ka-agree-dec-multi",
+        "date": "2026-11-16T16:08:36Z"
+      },
+      {
+        "sha": "a55de152a20b2a378cdf51406ffce004e8be120a",
+        "title": "Add BatchDomain::batch_ka_agree_dec_multi",
+        "date": "2026-11-16T15:40:51Z"
+      },
+      {
+        "sha": "564443200c45caeb2732c3935f36004460e930f0",
+        "title": "Merge pull request #21 from zcash/release/0.5.1",
+        "date": "2026-09-30T19:32:41Z"
+      },
+      {
+        "sha": "82225db11a0c3fd7067ee7cb487e8980bcd6e4b1",
+        "title": "Merge pull request #20 from zcash/chacha20-0.10",
+        "date": "2026-09-30T19:06:09Z"
+      },
+      {
+        "sha": "b646773328bf97cbbeeb92f7affaeb91541119ea",
+        "title": "Release zcash_note_encryption version 0.5.1",
+        "date": "2026-09-30T18:17:56Z"
+      },
+      {
+        "sha": "97321bdac9630d7a888602dee19ab0c677c16e36",
+        "title": "Migrate to chacha20 0.10, chacha20poly1305 0.11, and cipher 0.5",
+        "date": "2026-09-30T16:31:40Z"
+      },
+      {
+        "sha": "9fa664e082e57d5a5e2eac3139c8722cac77dd40",
+        "title": "Merge pull request #17 from zcash/dependabot/github_actions/zizmorcore/zizmor-action-0.6.4",
+        "date": "2026-09-25T22:20:56Z"
+      },
+      {
+        "sha": "93b9835dbb4ef0b5738a95d146b817b591c6887b",
+        "title": "build(deps): bump zizmorcore/zizmor-action from 0.6.3 to 0.6.4",
+        "date": "2026-09-16T16:32:43Z"
+      }
+    ],
+    "zcash/sinsemilla": [
+      {
+        "sha": "4ee18b53d7ae37fc97655c329f0c0532301375aa",
+        "title": "Merge pull request #26 from zcash/release-0.2.1",
+        "date": "2026-11-26T05:55:53Z"
+      },
+      {
+        "sha": "24a7c5ab7cbbbd644fc99a9b21e571d9fdfe169e",
+        "title": "Release 0.2.1",
+        "date": "2026-11-26T05:51:42Z"
+      },
+      {
+        "sha": "efb15682d3469c13ba6b415dec93579b15d46152",
+        "title": "Clean up changelog",
+        "date": "2026-11-26T05:51:25Z"
+      },
+      {
+        "sha": "e47492448e063737e31c9f7cf8311decf51743ec",
+        "title": "Rename `runtime-precomputation` to `precompute-tables`",
+        "date": "2026-11-26T05:39:13Z"
+      },
+      {
+        "sha": "f516ffd7f01862e2cbde30053d8a00dbb60419a4",
+        "title": "Fix compilation with `--all-features` on bare-metal ARM",
+        "date": "2026-11-26T05:21:42Z"
+      },
+      {
+        "sha": "bdcb4ae12f1eb7ccc4ce6caf672d12d3dda41c36",
+        "title": "Merge pull request #23 from zcash/nc/perf/precompute-checked-tables",
+        "date": "2026-11-26T04:55:05Z"
+      },
+      {
+        "sha": "84113641a189c6bb0dce5db770072cc18305f121",
+        "title": "CI: test std-only builds on 32-bit targets",
+        "date": "2026-11-26T03:56:32Z"
+      },
+      {
+        "sha": "a18cfe5af451864bfcc0ee0cc6fddc0dae27f767",
+        "title": "test: explicitly assert bottom for exceptional table inputs",
+        "date": "2026-11-26T03:56:31Z"
+      }
+    ],
+    "ZcashFoundation/frost": [
+      {
+        "sha": "0966bd1529aa062ad3b621af99e277f976b1c0f0",
+        "title": "chore: migrate to 2024 edition (#1076)",
+        "date": "2026-07-21T11:22:07Z"
+      },
+      {
+        "sha": "9ee31f5e57ecfacb0fa945227157445b1e59ca7b",
+        "title": "build(deps): bump actions/upload-pages-artifact from 4 to 5 (#1063)",
+        "date": "2026-07-20T22:59:46Z"
+      },
+      {
+        "sha": "b4944a7c716ddf3e74526edfe0980601f2bd759c",
+        "title": "build(deps): bump serde_json from 1.0.149 to 1.0.150 (#1069)",
+        "date": "2026-07-20T22:56:30Z"
+      },
+      {
+        "sha": "30153af6d47b254e663a1aadca63b2447a4026a5",
+        "title": "build(deps): bump tokio from 1.50.0 to 1.52.3 (#1070)",
+        "date": "2026-07-20T22:56:27Z"
+      },
+      {
+        "sha": "f1dc68200f60018615eae13547bc1e6acaacdfd2",
+        "title": "build(deps): bump actions/checkout from 6.0.2 to 7.0.0 (#1071)",
+        "date": "2026-07-20T22:56:01Z"
+      },
+      {
+        "sha": "08201346037a651613d8ec277433df763e568e41",
+        "title": "build(deps): bump codecov/codecov-action from 6.0.0 to 7.0.0 (#1072)",
+        "date": "2026-07-20T22:55:56Z"
+      },
+      {
+        "sha": "c78dbd362bf5f4bdb97eb4013cc31727a68afc75",
+        "title": "feat: bump MSRV to Rust 1.86 & update RustCrypto crates + dependencies (#903)",
+        "date": "2026-07-15T18:09:58Z"
+      },
+      {
+        "sha": "2016e44ba4a4757a996300350063b937a2ad33e8",
+        "title": "Add explicit release-drafter permissions (#1061)",
+        "date": "2026-04-23T13:53:04Z"
+      }
+    ]
+  }
+}

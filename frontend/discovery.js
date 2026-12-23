@@ -23,7 +23,10 @@ const star = (p) =>
   `<span class="stars">${icon("star", 16)} ${p.stars ?? "—"}</span>`;
 const repoID = (p) =>
   `<div class="ident">${avatar(p)}<div><small>${esc(p.name.split("/")[0])}</small><h3>${esc(p.name.split("/")[1])}</h3></div></div>`;
-const iLink = (p, i) => gh(p) + "/issues/" + i.num;
+const iLink = (p, i) =>
+  i.listing
+    ? "https://github.com/cianmanrun/gitzec/issues/" + i.num
+    : gh(p) + "/issues/" + i.num;
 const pick = (p, q) =>
   p.issues.find((i) => String(i.num) === String(q)) || p.issues[0];
 const card = (p, q = "") => {
@@ -31,17 +34,17 @@ const card = (p, q = "") => {
     p.issues.find(
       (i) => i.title.toLowerCase().includes(q) || String(i.num) === q,
     ) || p.issues[0];
-  return `<article class="project"><div class="row">${a(detail(p), repoID(p), "repo")}${fav(p)}</div><div class="tags"><span class="tag ${p.group}">${p.group}</span>${p.lang ? "<small>" + esc(p.lang) + "</small>" : ""}${star(p)}</div>
- ${i ? `<div class="issue">${ext(iLink(p, i), icon("circle-dot", 15) + " Issue #" + i.num)}<p>${esc(i.title)}</p></div>` : `<p>${esc(p.desc)}</p>`}
- <div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
+  return `<article class="project">${repoPreview(p)}<div class="row">${a(detail(p), repoID(p), "repo")}${fav(p)}</div><div class="tags"><span class="tag ${p.group}">${p.group}</span>${p.lang ? "<small>" + esc(p.lang) + "</small>" : ""}${star(p)}</div>
+ ${i ? `<div class="issue">${ext(iLink(p, i), icon("circle-dot", 15) + (i.listing ? " Request #" : " Issue #") + i.num)}<p>${esc(i.title)}</p></div>` : `<p>${esc(p.desc)}</p>`}
+ <div class="gitFacts">${icon("git-fork", 14)} ${p.forks} forks &middot; ${esc(p.license && p.license !== "NOASSERTION" ? p.license : "Check license")} &middot; ${ext(gh(p), "Source")}</div><div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
 };
-function directory(rows, home = false, arch = false) {
-  const title = arch ? "Repository archive" : "Explore projects";
+function directory(rows) {
+  const title = "Explore projects";
   return `<section class="wrap section directory" id="projects"><div class="row searchrow"><h2>${title}<sup>${rows.length}</sup></h2><div class="search">${icon("search", 20)}<input type="search" placeholder="Search projects or issues" aria-label="Search projects or issues" id="query"></div></div>
- <div class="row filters"><div class="pills">${(arch ? ["All projects", "Saved"] : groups).map((g, i) => `<button data-filter="${g}" aria-pressed="${i === 0}">${g === "Saved" ? icon("bookmark", 15) : ""}${g}</button>`).join("")}</div>
- ${select("sort", ["Featured", "Most stars", "Recently pushed", "Name A–Z"], "", "Sort projects")}</div>
+ <div class="row filters"><div class="pills">${groups.map((g, i) => `<button data-filter="${g}" aria-pressed="${i === 0}">${g === "Saved" ? icon("bookmark", 15) : ""}${g}</button>`).join("")}</div>
+ <div class="sortTools">${select("language", ["All languages", ...[...new Set(rows.map((p) => p.lang).filter(Boolean))].sort()], "", "Filter by language")} ${select("sort", ["Featured", "Most stars", "Recently pushed", "Name A–Z"], "", "Sort projects")}<button id="compact" class="square" aria-label="Compact view" title="Compact view" aria-pressed="false">${icon("list-filter")}</button></div></div>
  <div id="results" class="grid"></div><div class="row paging" id="pager"></div>
- <p class="fine">${arch ? "Historical GitHub snapshots. These projects are outside the Zcash launch directory." : "GitHub snapshot · " + day(catalog.checked) + " UTC. Open an issue on GitHub to check its current status. A listing does not imply endorsement."}</p></section>`;
+ <p class="fine">${"GitHub snapshot · " + day(catalog.checked) + " UTC. Open an issue on GitHub to check its current status. A listing does not imply endorsement."}</p></section>`;
 }
 function bindDirectory(rows, home = false) {
   let group = groups.includes(params.get("group"))
@@ -49,11 +52,26 @@ function bindDirectory(rows, home = false) {
       : groups[0],
     page = 0;
   const pageSize = home ? 6 : 12;
+  const compact = () => {
+    const mode = get("compact", false);
+    $("#results").classList.toggle("compact", mode);
+    $("#compact").setAttribute("aria-pressed", mode);
+  };
+  compact();
+  $("#compact").onclick = () => {
+    save("compact", !get("compact", false));
+    compact();
+  };
+  $("#language").onchange = () => {
+    page = 0;
+    update();
+  };
   $("#query").value = params.get("q") || "";
   function update() {
     const q = $("#query").value.toLowerCase().trim().replace(/^#/, "");
     const list = rows.filter(
       (p) =>
+        (!$("#language").selectedIndex || p.lang === $("#language").value) &&
         (group === groups[0] ||
           group === p.group ||
           (group === "Saved" && get("stars").includes(p.name))) &&
@@ -103,6 +121,7 @@ function bindDirectory(rows, home = false) {
     if ($("#reset"))
       $("#reset").onclick = () => {
         $("#query").value = "";
+        $("#language").selectedIndex = 0;
         group = groups[0];
         update();
       };
@@ -189,7 +208,7 @@ function homeEnd() {
   );
 }
 function showProject() {
-  const p = [...projects, ...archive].find((p) => p.name === project);
+  const p = projects.find((p) => p.name === project);
   if (!p)
     return blank(
       "Unknown repository",
@@ -200,14 +219,7 @@ function showProject() {
   const records = p.issues
     .map(
       (r) =>
-        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("rooms", p, r.num), "Plan", "plus", "mini")}</div>`,
-    )
-    .join("");
-  const media = (p.previews || [])
-    .map((m) =>
-      m.type === "video"
-        ? `<video controls preload="none" src="${esc(m.src.startsWith("https://") ? m.src : root + m.src.slice(1))}"></video>`
-        : `<img loading="lazy" src="${esc(m.src.startsWith("https://") ? m.src : root + m.src.slice(1))}" alt="${esc(m.label)}">`,
+        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-listing="${!!r.listing}" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("rooms", p, r.num), "Plan", "plus", "mini")}</div>`,
     )
     .join("");
   return (
@@ -220,7 +232,7 @@ function showProject() {
         fav(p),
     ) +
     wrap(`<div class="columns"><div>
- ${i ? panel("Open issues", `<p>Selected at the last GitHub sync. Check the issue thread before taking ownership.</p>${records}`) + panel("Pull requests", p.prs.map((r) => `<div class="record">${ext(gh(p) + "/pull/" + r.num, "#" + r.num + " " + esc(r.title))}${a("work?pr=" + enc(gh(p) + "/pull/" + r.num), "Check", "inline")}</div>`).join("") || ext(gh(p) + "/pulls", "View all on GitHub")) : panel("Repository notes", (p.evidence || []).map((t) => `<p>${esc(t)}</p>`).join("") + media)}
+ ${p.requests.map(requestPanel).join("")}${panel("Recent commits", "<p>GitHub snapshot &middot; " + day(activity.checked) + " UTC</p>" + commitsFor(p))}${i ? panel(i.listing ? "Community request" : "Open issues", `<p>Selected at the last GitHub sync. Check the issue thread before taking ownership.</p>${records}`) + panel("Pull requests", p.prs.map((r) => `<div class="record">${ext(gh(p) + "/pull/" + r.num, "#" + r.num + " " + esc(r.title))}${a("work?pr=" + enc(gh(p) + "/pull/" + r.num), "Check", "inline")}</div>`).join("") || ext(gh(p) + "/pulls", "View all on GitHub")) : ""}
  </div><aside>${panel(
    "Repository",
    `<div class="row">${repoID(p)}${star(p)}</div>${[
@@ -235,7 +247,7 @@ function showProject() {
      )
      .join("")}${ext(gh(p) + "/graphs/contributors", "Contributor history")}`,
  )}
- ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : panel("Archived project", "<p>Preserved from the earlier public directory. This repository is outside the Zcash catalogue.</p>" + a("archive", "See archive", "inline"))}
+ ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
  </aside></div>`)
   );
 }
@@ -247,7 +259,11 @@ function bindIssues() {
         el.disabled = true;
         el.textContent = "Reading GitHub…";
         try {
-          const r = await github(project + "/issues/" + el.dataset.issue);
+          const r = await github(
+            (el.dataset.listing === "true" ? "cianmanrun/gitzec" : project) +
+              "/issues/" +
+              el.dataset.issue,
+          );
           el.textContent =
             (r.state === "open" ? "Open" : "Closed") +
             " on GitHub · " +

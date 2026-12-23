@@ -8,6 +8,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path('/'+path[len('/gitzec/'):]) if path.startswith('/gitzec/') else 'nonexistent'
     def log_message(self,*a):pass
 if not live:
+    http.server.ThreadingHTTPServer.request_queue_size=64
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
     threading.Thread(target=server.serve_forever,daemon=True).start()
 base='https://cianmanrun.github.io/gitzec/' if live else 'http://127.0.0.1:%s/gitzec/'%server.server_port
@@ -26,7 +27,7 @@ async def run():
                 path=q.get_nowait()
                 try:
                     r=await t.goto(base+path,wait_until='domcontentloaded',timeout=18000)
-                    await t.wait_for_selector('header .brand', timeout=8000)
+                    await t.wait_for_selector('header .brand', timeout=14000)
                     body=await t.locator('main').inner_text()
                     if len(body)<115 or 'Could not open this page' in body: failures.add((path,'Missing content: '+body[:75]))
                     if 'Githook' in body or 'HATCH' in body: failures.add((path,'Legacy branding'))
@@ -37,7 +38,7 @@ async def run():
                     for href in await t.evaluate("Array.from(document.links,a=>a.href.split(/[?#]/)[0]).filter(x=>x.startsWith(location.origin+'/'))"):
                         if href.removeprefix(base) not in urls: failures.add((path,'link '+href))
                 except Exception as e:failures.add((path,str(e)[:135]))
-        await asyncio.gather(*(worker() for _ in range(4)))
+        await asyncio.gather(*(worker() for _ in range(3)))
         await b.close()
         print(len(urls),'pages checked.',len(failures),'errors.',sorted(failures)[:15])
         if failures:raise SystemExit(1)

@@ -4,11 +4,15 @@ from html import escape
 import json
 P=Path
 catalog=json.loads(P('data/catalog.json').read_text(encoding='utf8'))
-manifest=json.loads(P('__api-manifest.json').read_text())
-old=json.loads(P(next(v for k,v in manifest.items() if k.startswith('/api/scan?view=page'))[1:]).read_text(encoding='utf8'))
-P('data/archive.json').write_text(json.dumps([dict(name=r['fullName'],owner=r.get('ownerId'),desc=r.get('description'),lang=r.get('language'),stars=r.get('stars'),forks=r.get('forks'),license=r.get('license'),updated=r.get('pushedAt'),evidence=r.get('evidence'),previews=r.get('previews'),topics=r.get('topics'),group='Archive',issues=[],prs=[]) for r in old['projects']],indent=2),encoding='utf8')
-pages={'':'Open-source funding for Zcash','explore':'Explore projects','launch':'Launch a coin','scope':'Coins','launches':'Launch history','trending':'Trending','claim':'Creator claims','outreach':'Developer emails','rooms':'Project rooms','agents':'Agents','agents/automatic':'Automatic agents','agents/research':'Research workspace','docs':'Documentation','how-it-works':'How it works','developers':'Developer portal','proposals':'Zcash proposals','archive':'Repository archive','work':'Work tracker'}
-for r in catalog['projects']+json.loads(P('data/archive.json').read_text()):
+requests=json.loads(P('data/requests.json').read_text(encoding='utf8'))
+names={p['name'].lower() for p in catalog['projects']}
+for item in requests:
+    name=item['repo']['name'].lower()
+    if name not in names:
+        catalog['projects'].append(item['repo'])
+        names.add(name)
+pages={'':'Open-source funding for Zcash','explore':'Explore projects','launch':'Launch a coin','scope':'Coins','launches':'Launch history','trending':'Trending','claim':'Creator claims','outreach':'Developer emails','rooms':'Project rooms','agents':'Agents','agents/automatic':'Automatic agents','agents/research':'Research workspace','docs':'Documentation','how-it-works':'How it works','developers':'Developer portal','proposals':'Zcash proposals','requests':'Developer requests','work':'Work tracker'}
+for r in catalog['projects']:
  pages['project/'+r['name']]=r['name']
 for route,title in pages.items():
  folder=P(route)
@@ -41,5 +45,5 @@ for route,title in pages.items():
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')
 
-order=['icons','core','discovery','studio','community','main']
+order=['icons','core','showcase','listings','discovery','studio','community','main']
 P('assets/site.js').write_text('\n'.join(P('frontend/'+n+'.js').read_text(encoding='utf8') for n in order),encoding='utf8',newline='\n')

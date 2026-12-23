@@ -1,32 +1,31 @@
 async function start() {
-  [config, catalog, archive, avatars] = await Promise.all(
-    ["config", "catalog", "archive", "avatars"].map(json),
+  [config, catalog, requests, activity, avatars] = await Promise.all(
+    ["config", "catalog", "requests", "activity", "avatars"].map(json),
   );
-  projects = catalog.projects;
+  projects = catalog.projects.slice();
+  for (const r of requests)
+    if (!projects.some((p) => p.name === r.repo.name)) projects.push(r.repo);
+  for (const p of projects)
+    p.requests = requests.filter((r) => r.repo.name === p.name);
   navigation();
   const main = $("#main");
-  if (["", "explore", "archive"].includes(route)) {
-    const arch = route === "archive",
-      home = !route,
-      rows = arch ? archive : projects;
+  if (["", "explore"].includes(route)) {
+    const home = !route,
+      rows = projects;
     main.innerHTML =
       (home
         ? hero()
-        : arch
-          ? intro(
-              "Historical directory",
-              "Earlier repositories.",
-              "The original collection of public software projects. These snapshots are separate from Zcash funding.",
-            )
-          : intro(
-              "Discover",
-              "Pick a problem worth solving.",
-              `Browse ${projects.reduce((n, p) => n + p.issues.length, 0)} open issues collected from ${projects.length} Zcash repositories. Review the source and choose a concrete next step.`,
-              cta("agents/research", "Research workspace", "search") +
-                cta("developers", "Suggest a project", "plus", "cream"),
-            )) +
-      directory(rows, home, arch) +
+        : intro(
+            "Discover",
+            "Pick a problem worth solving.",
+            `Browse ${projects.reduce((n, p) => n + p.issues.length, 0)} open issues collected from ${projects.length} Zcash repositories. Review the source and choose a concrete next step.`,
+            cta("agents/research", "Research workspace", "search") +
+              cta("developers", "List your project", "plus", "cream"),
+          )) +
+      showcase() +
+      directory(rows, home) +
       (home ? homeEnd() : process());
+    bindShowcase();
     bindDirectory(rows, home);
   } else if (route === "project") main.innerHTML = showProject();
   else if (
@@ -41,6 +40,7 @@ async function start() {
     ].includes(route)
   )
     studio();
+  else if (route === "requests") requestBoard();
   else community();
   if (route === "project" && projects.some((p) => p.name === project)) {
     bindIssues();

@@ -60,7 +60,14 @@ const json = async (path) => {
   if (!res.ok) throw Error("Directory not available");
   return res.json();
 };
-let config, catalog, projects, archive, avatars, provider, toastTimer;
+let config,
+  catalog,
+  projects,
+  requests,
+  activity,
+  avatars,
+  provider,
+  toastTimer;
 const get = (k, fallback = []) => {
   try {
     return JSON.parse(localStorage.getItem("gitzec:" + k)) ?? fallback;
@@ -112,7 +119,7 @@ const menus = [
       ["explore", "Explore projects"],
       ["proposals", "Zcash proposals"],
       ["work", "Work tracker"],
-      ["archive", "Repository archive"],
+      ["explore#showcase", "GitHub showcase"],
     ],
   ],
   [
@@ -135,7 +142,8 @@ const menus = [
   [
     "Developers",
     [
-      ["developers", "List a project"],
+      ["developers", "List your project"],
+      ["requests", "Developer requests"],
       ["claim", "Creator claims"],
       ["outreach", "Developer emails"],
     ],

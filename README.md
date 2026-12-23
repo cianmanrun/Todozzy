@@ -13,7 +13,7 @@ GitZec is an independent frontend for exploring Zcash repositories, preparing co
 
 ## Scope
 
-This is a static Pages build. It does not run hosted models, create tokens, trade, verify recipient ownership, distribute money, email developers or write to external repositories. A planning document is not a transaction. The public records start empty. Do not populate them with sample launches. The separate official-token treasury policy is a proposal. The original generic directory is retained under `archive/` and original project URLs.
+This is a static Pages build. It does not run hosted models, create tokens, trade, verify recipient ownership, distribute money, email developers or write to external repositories. A planning document is not a transaction. The public records start empty. Do not populate them with sample launches. The separate official-token treasury policy is a proposal. The live directory contains Zcash projects only. The previous generic directory remains in Git history.
 
 Bookmarks, drafts and personal rooms use browser local storage, scoped by key (not encrypted or wallet-specific). Do not put secrets there. Disconnecting a wallet does not clear browser data. Clear it under Docs → Privacy & risk.
 
@@ -26,11 +26,19 @@ python tools/build.py
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8080/. Use `frontend/` as the JS source. The build concatenates modules in order, assembles the directory archive and writes HTML entry points. Asset paths work in a subdirectory. The previous compiled client is preserved in the repository for reference and is not loaded by the new pages.
+Open http://127.0.0.1:8080/. Use `frontend/` as the JS source. The build concatenates modules in order, assembles the approved directory and writes HTML entry points. Asset paths work in a subdirectory. The legacy GitHub snapshot is not used for directory data.
 
-To collect a new sample, authenticate the GitHub CLI locally with access to public repositories and run `python tools/catalog.py` followed by `python tools/build.py`. Inspect the diff for removed repositories and unexpected API failures. Check timestamps and scope before committing. GitHub issues, comments and external URLs are untrusted user content. Review listings before publication.
+To collect a new sample, authenticate the GitHub CLI locally with access to public repositories and run `python tools/catalog.py` then `python tools/activity.py` and `python tools/previews.py`, followed by `python tools/build.py`. Inspect the diff for removed repositories and unexpected API failures. Check timestamps and scope before committing. GitHub issues, comments and external URLs are untrusted user content. Review listings before publication.
 
 For QA, install Playwright for Python and Chrome. Run `python tools/check.py` for the page matrix and `python tools/flows.py` for read-only browser checks. Append `--live` to test the deployed GitHub Pages URL. These checks never submit a listing, create a coin or connect a real account.
+
+## Developer intake
+
+The List your project form validates public GitHub metadata and opens a prefilled issue. The user must submit it on GitHub. An issue number in the source project is optional. A GitZec issue is a request for review, not approval.
+
+1. Inspect the ticket, author, repository, permission to publish and Zcash relevance. Reject spam, unsupported affiliation claims and sensitive information. Use `python tools/review.py NUMBER` to inspect the parsed data and current revision.
+2. Once approved, run `python tools/review.py NUMBER --approved-revision TIMESTAMP` with the exact revision from the preview. This changes only the local reviewed record and cached preview. A matching individual GitHub owner ID is required for an automatic maintainer badge. Organization submissions default to community status.
+3. Run `python tools/build.py`, review the diff, test and publish normally. Submissions without upstream issues link to their GitZec ticket. A subsequent edit to a public ticket does not change the approved snapshot. Withdrawals require removing the record and any obsolete generated route before republishing.
 
 ## Deployment and records
 

@@ -37,7 +37,7 @@ function documentation() {
    `<p>The directory covers wallets, node infrastructure, development tools and research. It includes established repositories with open work as well as early projects. Stars are a discovery aid, never a measure of safety or developer consent.</p>
  <p>The snapshot tool reads public repositories and recent GitHub activity. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
  <p>Featured projects are editorial selections. Check the current state on GitHub before working on an issue. A recent comment, existing pull request or milestone may change the scope.</p>
- <p>Developers can ${a("developers", "request a listing")} with a public issue, a description of the work and a specific acceptance test. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
+ <p>Developers can ${a("developers", "request a listing")} with a public repository and a description of the work. A linked issue and acceptance check are optional. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
  )}
  ${doc(
    "roles",
@@ -216,9 +216,15 @@ function community() {
         '<p>This removes your saved projects, notes, plans and settings from this browser. Downloaded exports remain.</p><div class="actions"><button class="btn black" id="confirmClear">Clear data</button><button class="btn cream" data-close>Cancel</button></div>',
       );
       $("#confirmClear").onclick = () => {
-        ["rooms", "launch", "agent", "stars", "search"].forEach((k) =>
-          localStorage.removeItem("gitzec:" + k),
-        );
+        [
+          "rooms",
+          "launch",
+          "agent",
+          "stars",
+          "search",
+          "compact",
+          "listing",
+        ].forEach((k) => localStorage.removeItem("gitzec:" + k));
         $("#modal").close();
         toast("Local GitZec data removed");
       };

@@ -150,7 +150,14 @@ const json = async (path) => {
   if (!res.ok) throw Error("Directory not available");
   return res.json();
 };
-let config, catalog, projects, archive, avatars, provider, toastTimer;
+let config,
+  catalog,
+  projects,
+  requests,
+  activity,
+  avatars,
+  provider,
+  toastTimer;
 const get = (k, fallback = []) => {
   try {
     return JSON.parse(localStorage.getItem("gitzec:" + k)) ?? fallback;
@@ -202,7 +209,7 @@ const menus = [
       ["explore", "Explore projects"],
       ["proposals", "Zcash proposals"],
       ["work", "Work tracker"],
-      ["archive", "Repository archive"],
+      ["explore#showcase", "GitHub showcase"],
     ],
   ],
   [
@@ -225,7 +232,8 @@ const menus = [
   [
     "Developers",
     [
-      ["developers", "List a project"],
+      ["developers", "List your project"],
+      ["requests", "Developer requests"],
       ["claim", "Creator claims"],
       ["outreach", "Developer emails"],
     ],
@@ -356,6 +364,332 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+const previewSrc = (p) =>
+  root + "repo-media/cards/" + p.name.replace("/", "--") + ".png";
+const previewImage = (p) =>
+  `<img src="${previewSrc(p)}" loading="lazy" width="1200" height="600" alt="GitHub repository preview for ${esc(p.name)}">`;
+const repoPreview = (p) => a(detail(p), previewImage(p), "repoShot");
+document.addEventListener(
+  "error",
+  (event) => {
+    const img = event.target;
+    if (
+      img instanceof HTMLImageElement &&
+      img.closest(".repoShot,.repoLink") &&
+      !img.dataset.fallback
+    ) {
+      img.dataset.fallback = "1";
+      img.src = root + "assets/gitZec.png";
+      img.alt = "GitZec";
+      img.style.objectFit = "contain";
+      img.style.background = "#fec018";
+    }
+  },
+  true,
+);
+const gitLogo = `<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.33 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.56 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.61 4.61 0 0 1 1.24 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.23v3.28c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/></svg>`;
+function showcase() {
+  return `<section class="wrap gallery" id="showcase" aria-label="GitHub showcase">
+ <div class="row showcaseTitle"><h2>${gitLogo} GitHub showcase</h2><div class="actions">${a("requests", "Developer requests " + icon("arrow-right", 16), "inline")}${cta("developers", "List your project", "plus", "mini")}</div></div>
+ <div class="stage"><div class="spotlight"><div class="row spotlightBar"><div><button data-tab="repo" aria-pressed="true">Repository</button><button data-tab="commits" aria-pressed="false">Commits</button></div><button id="cycle" aria-label="Pause showcase">Pause</button></div><div id="spotlightBody"></div></div><aside class="upnext"><div class="row">${label("Keep exploring")}<div class="actions"><span id="position"></span><button aria-label="Previous repository" data-step="-1" class="square">${icon("chevron-left")}</button><button aria-label="Next repository" data-step="1" class="square">${icon("chevron-right")}</button></div></div><div id="nextTwo"></div><div class="researchLink">${a("agents/research", icon("bot", 22) + " Research with an agent " + icon("arrow-right"), "inline")}</div></aside></div>
+ </section>`;
+}
+function commitsFor(p, limit = 8) {
+  const list = (activity.repos[p.name] || []).slice(0, limit);
+  return (
+    list
+      .map(
+        (c) =>
+          `<a class="commit" href="${gh(p)}/commit/${enc(c.sha)}" target="_blank" rel="noopener noreferrer"><code>${esc(c.sha.slice(0, 7))}</code><span>${esc(c.title)}</span><small>${day(c.date)}</small></a>`,
+      )
+      .join("") || ext(gh(p) + "/commits", "View commits on GitHub")
+  );
+}
+function bindShowcase() {
+  const seeds = [
+    "ZcashFoundation/zebra",
+    "zingolabs/zaino",
+    "zcash/zips",
+    "zcash/zcash-swift-wallet-sdk",
+    "ZecHub/zechub",
+    "zcash/librustzcash",
+  ];
+  const order = [
+    ...new Set([
+      ...seeds.map((s) => projects.find((p) => p.name === s)).filter(Boolean),
+      ...projects,
+    ]),
+  ];
+  let idx = 0,
+    tab = "repo",
+    auto = !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    visible = false,
+    timer;
+  const at = (n) => order[(n + order.length) % order.length],
+    gallery = $("#showcase");
+  function draw() {
+    const p = at(idx);
+    $("#position").textContent =
+      String(idx + 1).padStart(2, "0") + " / " + order.length;
+    $("#spotlightBody").innerHTML =
+      `<div class="mainShot">${tab === "repo" ? ext(gh(p), previewImage(p), "repoLink") : `<div class="commitList">${label("Recent commits · " + day(activity.checked))}${commitsFor(p, 5)}</div>`}</div><div class="caption"><div>${label(p.group + " · " + (p.lang || "GitHub"))}<h3>${esc(p.name.split("/")[1])}</h3><p>${esc(p.issues[0].title)}</p></div>${cta(detail(p), "Explore project", "arrow-right", "mini")}</div>`;
+    $("#nextTwo").innerHTML = [1, 2]
+      .map((n) => {
+        const r = at(idx + n);
+        return `<button class="peek" data-jump="${n}"><span class="row">${repoID(r)}${icon("arrow-up-right", 20)}</span><span class="blurb">${esc(r.desc || r.issues[0].title)}</span><span class="tags"><span class="tag ${r.group}">${r.group}</span><small>${esc(r.lang || "GitHub")}</small>${star(r)}</span></button>`;
+      })
+      .join("");
+  }
+  function schedule() {
+    clearInterval(timer);
+    $("#cycle").innerHTML = auto ? "Ⅱ &nbsp; Pause" : "▷ &nbsp; Play";
+    $("#cycle").setAttribute(
+      "aria-label",
+      (auto ? "Pause" : "Play") + " showcase",
+    );
+    if (auto && visible && !document.hidden)
+      timer = setInterval(() => {
+        if (
+          (matchMedia("(hover: hover)").matches &&
+            gallery.matches(":hover") &&
+            document.activeElement.id !== "cycle") ||
+          (gallery.contains(document.activeElement) &&
+            document.activeElement.id !== "cycle")
+        )
+          return;
+        idx = (idx + 1) % order.length;
+        draw();
+      }, 11000);
+  }
+  function setTab(next) {
+    tab = next;
+    $$("[data-tab]").forEach((b) =>
+      b.setAttribute("aria-pressed", b.dataset.tab === tab),
+    );
+  }
+  gallery.onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "cycle") {
+      auto = !auto;
+      schedule();
+      return;
+    }
+    auto = false;
+    schedule();
+    if (b.dataset.tab) setTab(b.dataset.tab);
+    if (b.dataset.jump || b.dataset.step) {
+      idx =
+        (idx + Number(b.dataset.jump || b.dataset.step) + order.length) %
+        order.length;
+      if (b.dataset.jump) setTab("repo");
+    }
+    draw();
+  };
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    schedule();
+  }).observe(gallery);
+  document.addEventListener("visibilitychange", schedule);
+  draw();
+  schedule();
+}
+
+const tracker = "https://github.com/cianmanrun/gitzec/issues";
+const trackerSearch =
+  tracker + "?q=" + enc('is:issue in:title "GitZec listing"');
+const supportTypes = [
+  "Code contribution",
+  "Testing",
+  "Documentation",
+  "Funding",
+  "Design",
+  "Review",
+];
+function requestPanel(r) {
+  return panel(
+    esc(r.repo.name),
+    `<div class="tags"><span class="tag Wallets">${esc(r.help)}</span>${r.maintainer ? "<small>Maintainer confirmed</small>" : "<small>Community suggestion</small>"}</div><p>${esc(r.need)}</p>${r.sourceIssue ? ext(r.sourceIssue, "Linked issue") : ""}${r.check ? "<p>Acceptance check · " + esc(r.check) + "</p>" : ""}<div class="actions">${ext(tracker + "/" + r.number, "Original request")}${a(detail(r.repo), "Project page " + icon("arrow-right"), "inline")}</div>`,
+  );
+}
+function requestBoard() {
+  const issues = projects.flatMap((p) =>
+    p.issues
+      .filter(
+        (i) =>
+          !i.listing &&
+          i.labels.some((l) => /good first issue|help wanted/i.test(l)),
+      )
+      .map((i) => ({ p, i })),
+  );
+  $("#main").innerHTML =
+    intro(
+      "Open calls",
+      "Developer requests.",
+      "Find a concrete way to help a Zcash project. Project listings and repository issue labels are shown separately.",
+      cta("developers", "List your project", "plus") +
+        ext(trackerSearch, "Review queue", "btn cream"),
+    ) +
+    wrap(
+      `<div class="columns"><div><div class="row filters"><h2>Reviewed listings</h2>${select("type", ["All needs", "Listing", ...supportTypes], "", "Filter requests")}</div><div id="reviewed"></div></div><aside>${panel("Help wanted on GitHub", "<p>Issues tagged by their repositories. Check GitHub for the latest status.</p>" + (issues.map(({ p, i }) => `<div class="record"><div><small>${esc(p.name)} #${i.num}</small><p>${ext(iLink(p, i), esc(i.title))}</p>${a(link("rooms", p, i.num), "Open a task room", "inline")}</div></div>`).join("") || a("explore", "Browse tasks", "inline")))}${panel("How review works", "<p>We check the repository, its Zcash connection and the requested work. A maintainer badge requires separate public evidence. Submitting a project never creates a coin or assigns rewards.</p>" + ext(trackerSearch, "Find your request"))}</aside></div>`,
+    );
+  const draw = () => {
+    $("#reviewed").innerHTML =
+      requests
+        .filter((r) => !$("#type").selectedIndex || r.help === $("#type").value)
+        .map(requestPanel)
+        .join("") ||
+      blank(
+        requests.length ? "No matching requests" : "No reviewed requests yet",
+        "Share an open repository or ask for help with a specific milestone.",
+        cta("developers", "Submit a request"),
+      );
+  };
+  $("#type").onchange = draw;
+  draw();
+}
+function developers() {
+  const d = get("listing", {}),
+    help = params.get("mode") === "support" || d.mode === "Request help";
+  $("#main").innerHTML =
+    intro(
+      "Developer portal",
+      "List your project.",
+      "Share a public Zcash repository at any stage. You can also ask for help with a feature, a test or a release.",
+      cta("requests", "Developer requests", "arrow-right", "cream"),
+    ) +
+    wrap(`<div class="columns"><form id="form">${panel(
+      "01 · Your repository",
+      `<label>Submission type${select("mode", ["List a project", "Request help"], help ? "Request help" : "List a project")}</label>` +
+        input(
+          "projectUrl",
+          "Public GitHub repository",
+          "https://github.com/owner/repo",
+          params.get("repo") || d.projectUrl,
+          'required maxlength="150"',
+        ) +
+        `<div class="duo"><label>Category${select("category", groups.slice(1, 5), d.category)}</label><label>Your role${select("relation", ["Maintainer", "Contributor", "Community member"], d.relation || "Community member")}</label></div>` +
+        input(
+          "num",
+          "GitHub issue number · optional",
+          "Example: 42",
+          d.num,
+          'type="number" min="1" max="99999999"',
+        ),
+    )}
+ ${panel(
+   "02 · What are you building?",
+   `<label>Support needed${select("help", supportTypes, d.help)}</label>` +
+     textArea(
+       "need",
+       "Describe the project and how it uses Zcash",
+       d.need,
+       'required minlength="20" maxlength="750"',
+     ) +
+     input(
+       "check",
+       "What would a successful contribution look like?",
+       "A clear, repeatable result",
+       d.check,
+       'maxlength="250"',
+     ) +
+     `<div class="actions"><button class="btn black" id="lookup">Check GitHub & preview</button><button type="button" id="saveList" class="btn cream">Save draft</button></div><div id="result" aria-live="polite"></div>`,
+ )}
+ </form><aside>${panel("From submission to listing", "<h3>1. Check the source</h3><p>GitZec checks for an active public repository with code. A linked issue must be open. You can leave it blank.</p><h3>2. Submit on GitHub</h3><p>Review the prepared request, then submit it using your GitHub account. Your request and username will be public.</p><h3>3. Follow the review</h3><p>After review, accepted projects appear in the directory and on the requests board. Maintainer status is checked separately.</p>" + ext(trackerSearch, "Track submissions"))}
+ ${panel("Check a submission", input("requestNumber", "GitZec request number", "Number from your issue URL", "", 'type="number" min="1"') + '<button id="status" class="btn cream">Check status</button><div id="response" role="status"></div>')}
+ ${panel("Protect your information", "<p>Do not submit private keys, credentials or private contact details. Creating a listing does not launch a coin or change a fee route.</p>" + a("docs#privacy", "Privacy guide", "inline"))}</aside></div>`);
+  const fields = () => {
+    const needs = $("#mode").selectedIndex === 1;
+    $("#check").required = needs;
+    $("#check").placeholder = needs
+      ? "Required for help requests"
+      : "Optional for a project listing";
+    $("#help").parentElement.hidden = !needs;
+  };
+  fields();
+  $("#mode").onchange = fields;
+  $("#saveList").onclick = () => {
+    save("listing", getForm());
+    toast("Listing draft saved on this device");
+  };
+  $("#form").oninput = () => $("#result").replaceChildren();
+  $("#form").onsubmit = async (e) => {
+    e.preventDefault();
+    const d = getForm(),
+      repo = d.projectUrl
+        .trim()
+        .replace(/^https:\/\/github\.com\//i, "")
+        .replace(/\/$/, "")
+        .replace(/\.git$/i, "");
+    const result = $("#result");
+    if (
+      !validRepo.test(repo) ||
+      repo.split("/").some((n) => /^\.{1,2}$/.test(n)) ||
+      !login.test(repo.split("/")[0])
+    )
+      return (result.innerText =
+        "Enter a public GitHub repository URL or owner/repo.");
+    if (d.need.trim().length < 20 || ($("#check").required && !d.check.trim()))
+      return (result.innerText =
+        "Describe your project and the result you need.");
+    const token = JSON.stringify(d);
+    result.innerText = "Checking GitHub…";
+    $("#lookup").disabled = true;
+    try {
+      const [r, i] = await Promise.all([
+        github(repo),
+        d.num ? github(repo + "/issues/" + d.num) : null,
+      ]);
+      if (r.archived || r.fork || r.disabled || r.private || !r.size)
+        throw Error("Choose an active, original public repository with code.");
+      if (i && (i.pull_request || i.state !== "open"))
+        throw Error("Enter an open issue number, or leave the number blank.");
+      if (token !== JSON.stringify(getForm())) return;
+      const existing = projects.find(
+        (p) => p.name.toLowerCase() === r.full_name.toLowerCase(),
+      );
+      const already = existing && d.mode === "List a project";
+      const clean = (s) => s.trim().replace(/\s+/g, " ");
+      const body = `Repository: ${r.html_url}\nCategory: ${d.category}\nRole: ${d.relation}\nIssue: ${i?.html_url || "None"}\nSupport: ${d.mode === "List a project" ? "Listing" : d.help}\nDescription: ${clean(d.need)}\nAcceptance: ${clean(d.check) || "None"}`;
+      const destination =
+        tracker +
+        "/new?title=" +
+        enc("GitZec listing: " + r.full_name) +
+        "&body=" +
+        enc(body);
+      result.innerHTML = `<div class="note"><b>${ext(r.html_url, esc(r.full_name))}</b><p>${esc(r.description)}<br>${r.stargazers_count} stars · ${r.forks_count} forks</p>${i ? ext(i.html_url, esc(i.title)) : ""}<p>${esc(d.need)}</p>${already ? "This repository is already in the directory. You can add a specific help request." : "Confirm on GitHub to send this public request. Nothing has been submitted yet."}</div><div class="actions">${already ? a(detail(existing), "View project", "btn black") + '<button type="button" id="ask" class="btn cream">Request help</button>' : ext(destination, "Continue to GitHub", "btn black")}<button class="inline" type="button" data-copy="${esc(body)}">Copy request</button></div>`;
+      if ($("#ask"))
+        $("#ask").onclick = () => {
+          $("#mode").selectedIndex = 1;
+          fields();
+          result.replaceChildren();
+          $("#help").focus();
+        };
+      result.scrollIntoView({ block: "nearest" });
+    } catch (e) {
+      if (token === JSON.stringify(getForm())) result.innerText = e.message;
+    } finally {
+      $("#lookup").disabled = false;
+    }
+  };
+  $("#status").onclick = async () => {
+    const n = $("#requestNumber").value;
+    if (!/^[1-9]\d{0,8}$/.test(n))
+      return ($("#response").innerText = "Enter a valid GitZec issue number.");
+    $("#response").innerText = "Checking…";
+    try {
+      const r = await github("cianmanrun/gitzec/issues/" + n);
+      if (r.pull_request || !r.title.startsWith("GitZec listing: "))
+        throw Error("This is not a GitZec listing request.");
+      const listed = requests.some((x) => x.number === +n);
+      $("#response").innerHTML =
+        `<p>${listed ? "Listed" : r.state === "closed" ? "Closed · not listed" : "Open · awaiting review"}<br>${ext(r.html_url, esc(r.title))}</p>`;
+    } catch (e) {
+      $("#response").innerText = e.message;
+    }
+  };
+}
+
 const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22 Q141 -3 334 14 Q200 7 43 29 Q163 6 311 20" fill="none" stroke="#f34167" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 26 Q143 -1 333 10" stroke="#161412" stroke-width="2.4" fill="none"/></svg>`;
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
@@ -381,7 +715,10 @@ const star = (p) =>
   `<span class="stars">${icon("star", 16)} ${p.stars ?? "—"}</span>`;
 const repoID = (p) =>
   `<div class="ident">${avatar(p)}<div><small>${esc(p.name.split("/")[0])}</small><h3>${esc(p.name.split("/")[1])}</h3></div></div>`;
-const iLink = (p, i) => gh(p) + "/issues/" + i.num;
+const iLink = (p, i) =>
+  i.listing
+    ? "https://github.com/cianmanrun/gitzec/issues/" + i.num
+    : gh(p) + "/issues/" + i.num;
 const pick = (p, q) =>
   p.issues.find((i) => String(i.num) === String(q)) || p.issues[0];
 const card = (p, q = "") => {
@@ -389,17 +726,17 @@ const card = (p, q = "") => {
     p.issues.find(
       (i) => i.title.toLowerCase().includes(q) || String(i.num) === q,
     ) || p.issues[0];
-  return `<article class="project"><div class="row">${a(detail(p), repoID(p), "repo")}${fav(p)}</div><div class="tags"><span class="tag ${p.group}">${p.group}</span>${p.lang ? "<small>" + esc(p.lang) + "</small>" : ""}${star(p)}</div>
- ${i ? `<div class="issue">${ext(iLink(p, i), icon("circle-dot", 15) + " Issue #" + i.num)}<p>${esc(i.title)}</p></div>` : `<p>${esc(p.desc)}</p>`}
- <div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
+  return `<article class="project">${repoPreview(p)}<div class="row">${a(detail(p), repoID(p), "repo")}${fav(p)}</div><div class="tags"><span class="tag ${p.group}">${p.group}</span>${p.lang ? "<small>" + esc(p.lang) + "</small>" : ""}${star(p)}</div>
+ ${i ? `<div class="issue">${ext(iLink(p, i), icon("circle-dot", 15) + (i.listing ? " Request #" : " Issue #") + i.num)}<p>${esc(i.title)}</p></div>` : `<p>${esc(p.desc)}</p>`}
+ <div class="gitFacts">${icon("git-fork", 14)} ${p.forks} forks &middot; ${esc(p.license && p.license !== "NOASSERTION" ? p.license : "Check license")} &middot; ${ext(gh(p), "Source")}</div><div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
 };
-function directory(rows, home = false, arch = false) {
-  const title = arch ? "Repository archive" : "Explore projects";
+function directory(rows) {
+  const title = "Explore projects";
   return `<section class="wrap section directory" id="projects"><div class="row searchrow"><h2>${title}<sup>${rows.length}</sup></h2><div class="search">${icon("search", 20)}<input type="search" placeholder="Search projects or issues" aria-label="Search projects or issues" id="query"></div></div>
- <div class="row filters"><div class="pills">${(arch ? ["All projects", "Saved"] : groups).map((g, i) => `<button data-filter="${g}" aria-pressed="${i === 0}">${g === "Saved" ? icon("bookmark", 15) : ""}${g}</button>`).join("")}</div>
- ${select("sort", ["Featured", "Most stars", "Recently pushed", "Name A–Z"], "", "Sort projects")}</div>
+ <div class="row filters"><div class="pills">${groups.map((g, i) => `<button data-filter="${g}" aria-pressed="${i === 0}">${g === "Saved" ? icon("bookmark", 15) : ""}${g}</button>`).join("")}</div>
+ <div class="sortTools">${select("language", ["All languages", ...[...new Set(rows.map((p) => p.lang).filter(Boolean))].sort()], "", "Filter by language")} ${select("sort", ["Featured", "Most stars", "Recently pushed", "Name A–Z"], "", "Sort projects")}<button id="compact" class="square" aria-label="Compact view" title="Compact view" aria-pressed="false">${icon("list-filter")}</button></div></div>
  <div id="results" class="grid"></div><div class="row paging" id="pager"></div>
- <p class="fine">${arch ? "Historical GitHub snapshots. These projects are outside the Zcash launch directory." : "GitHub snapshot · " + day(catalog.checked) + " UTC. Open an issue on GitHub to check its current status. A listing does not imply endorsement."}</p></section>`;
+ <p class="fine">${"GitHub snapshot · " + day(catalog.checked) + " UTC. Open an issue on GitHub to check its current status. A listing does not imply endorsement."}</p></section>`;
 }
 function bindDirectory(rows, home = false) {
   let group = groups.includes(params.get("group"))
@@ -407,11 +744,26 @@ function bindDirectory(rows, home = false) {
       : groups[0],
     page = 0;
   const pageSize = home ? 6 : 12;
+  const compact = () => {
+    const mode = get("compact", false);
+    $("#results").classList.toggle("compact", mode);
+    $("#compact").setAttribute("aria-pressed", mode);
+  };
+  compact();
+  $("#compact").onclick = () => {
+    save("compact", !get("compact", false));
+    compact();
+  };
+  $("#language").onchange = () => {
+    page = 0;
+    update();
+  };
   $("#query").value = params.get("q") || "";
   function update() {
     const q = $("#query").value.toLowerCase().trim().replace(/^#/, "");
     const list = rows.filter(
       (p) =>
+        (!$("#language").selectedIndex || p.lang === $("#language").value) &&
         (group === groups[0] ||
           group === p.group ||
           (group === "Saved" && get("stars").includes(p.name))) &&
@@ -461,6 +813,7 @@ function bindDirectory(rows, home = false) {
     if ($("#reset"))
       $("#reset").onclick = () => {
         $("#query").value = "";
+        $("#language").selectedIndex = 0;
         group = groups[0];
         update();
       };
@@ -547,7 +900,7 @@ function homeEnd() {
   );
 }
 function showProject() {
-  const p = [...projects, ...archive].find((p) => p.name === project);
+  const p = projects.find((p) => p.name === project);
   if (!p)
     return blank(
       "Unknown repository",
@@ -558,14 +911,7 @@ function showProject() {
   const records = p.issues
     .map(
       (r) =>
-        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("rooms", p, r.num), "Plan", "plus", "mini")}</div>`,
-    )
-    .join("");
-  const media = (p.previews || [])
-    .map((m) =>
-      m.type === "video"
-        ? `<video controls preload="none" src="${esc(m.src.startsWith("https://") ? m.src : root + m.src.slice(1))}"></video>`
-        : `<img loading="lazy" src="${esc(m.src.startsWith("https://") ? m.src : root + m.src.slice(1))}" alt="${esc(m.label)}">`,
+        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-listing="${!!r.listing}" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("rooms", p, r.num), "Plan", "plus", "mini")}</div>`,
     )
     .join("");
   return (
@@ -578,7 +924,7 @@ function showProject() {
         fav(p),
     ) +
     wrap(`<div class="columns"><div>
- ${i ? panel("Open issues", `<p>Selected at the last GitHub sync. Check the issue thread before taking ownership.</p>${records}`) + panel("Pull requests", p.prs.map((r) => `<div class="record">${ext(gh(p) + "/pull/" + r.num, "#" + r.num + " " + esc(r.title))}${a("work?pr=" + enc(gh(p) + "/pull/" + r.num), "Check", "inline")}</div>`).join("") || ext(gh(p) + "/pulls", "View all on GitHub")) : panel("Repository notes", (p.evidence || []).map((t) => `<p>${esc(t)}</p>`).join("") + media)}
+ ${p.requests.map(requestPanel).join("")}${panel("Recent commits", "<p>GitHub snapshot &middot; " + day(activity.checked) + " UTC</p>" + commitsFor(p))}${i ? panel(i.listing ? "Community request" : "Open issues", `<p>Selected at the last GitHub sync. Check the issue thread before taking ownership.</p>${records}`) + panel("Pull requests", p.prs.map((r) => `<div class="record">${ext(gh(p) + "/pull/" + r.num, "#" + r.num + " " + esc(r.title))}${a("work?pr=" + enc(gh(p) + "/pull/" + r.num), "Check", "inline")}</div>`).join("") || ext(gh(p) + "/pulls", "View all on GitHub")) : ""}
  </div><aside>${panel(
    "Repository",
    `<div class="row">${repoID(p)}${star(p)}</div>${[
@@ -593,7 +939,7 @@ function showProject() {
      )
      .join("")}${ext(gh(p) + "/graphs/contributors", "Contributor history")}`,
  )}
- ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : panel("Archived project", "<p>Preserved from the earlier public directory. This repository is outside the Zcash catalogue.</p>" + a("archive", "See archive", "inline"))}
+ ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
  </aside></div>`)
   );
 }
@@ -605,7 +951,11 @@ function bindIssues() {
         el.disabled = true;
         el.textContent = "Reading GitHub…";
         try {
-          const r = await github(project + "/issues/" + el.dataset.issue);
+          const r = await github(
+            (el.dataset.listing === "true" ? "cianmanrun/gitzec" : project) +
+              "/issues/" +
+              el.dataset.issue,
+          );
           el.textContent =
             (r.state === "open" ? "Open" : "Closed") +
             " on GitHub · " +
@@ -1060,53 +1410,6 @@ async function github(path) {
     );
   return r.json();
 }
-function developers() {
-  $("#main").innerHTML =
-    intro(
-      "Developer portal",
-      "What do you need to ship?",
-      "Suggest a public Zcash repository or ask for help on a specific issue. A listing request never creates a coin.",
-    ) +
-    wrap(
-      `<div class="columns"><form id="form">${panel("Submit a project", input("projectUrl", "Public repository", "https://github.com/owner/repo", "", "required") + `<label>What kind of help?${select("help", ["Code contribution", "Testing", "Documentation", "Funding", "Design", "Review"])}</label>` + input("num", "Issue number", "Example: 42", "", 'type="number" min="1" required') + textArea("need", "What is missing?", "", 'required minlength="20" maxlength="950"') + input("check", "How can a contributor demonstrate success?", "Add a repeatable outcome", "", 'required maxlength="300"') + '<button class="btn black">Check GitHub & preview</button><div id="result" aria-live="polite"></div>')}</form><aside>${panel("Before you submit", "<p>Use a public, original repository with an open task. Explain the connection to Zcash. Include a public maintainer comment if requesting a verified listing.</p><p>GitZec can check the repository and issue. A project maintainer must confirm ownership separately.</p><p>No private keys, contact lists or credentials. The issue you choose to submit on GitHub will be public.</p>") + panel("Already listed?", a("claim", "Inspect fee routes", "inline") + "<p>Listing is independent of developer acceptance. Request corrections or removal through the project tracker.</p>" + ext("https://github.com/cianmanrun/gitzec/issues", "Open tracker"))}</aside></div>`,
-    );
-  $("#form").oninput = () => ($("#result").innerHTML = "");
-  $("#form").onsubmit = async (e) => {
-    e.preventDefault();
-    const d = getForm(),
-      repo = d.projectUrl
-        .trim()
-        .replace(/^https:\/\/github\.com\//i, "")
-        .replace(/\/$/, "");
-    const result = $("#result");
-    if (
-      !validRepo.test(repo) ||
-      repo.split("/").some((n) => /^\.{1,2}$/.test(n))
-    )
-      return (result.innerText = "Enter a public GitHub repository.");
-    const token = JSON.stringify(d);
-    result.innerText = "Checking GitHub…";
-    try {
-      const [r, i] = await Promise.all([
-        github(repo),
-        github(repo + "/issues/" + d.num),
-      ]);
-      if (
-        r.archived ||
-        r.fork ||
-        !r.size ||
-        i.pull_request ||
-        i.state !== "open"
-      )
-        throw Error("Use an active, original repository and an open issue.");
-      if (token !== JSON.stringify(getForm())) return;
-      const body = `Repository: ${r.html_url}\nIssue: ${i.html_url}\nSupport: ${d.help}\n\n${d.need}\n\nAcceptance check: ${d.check}`;
-      result.innerHTML = `<p>${esc(i.title)}</p><p>Review the public request on GitHub. Nothing has been submitted yet.</p>${ext("https://github.com/cianmanrun/gitzec/issues/new?title=" + enc("Directory request: " + r.full_name) + "&body=" + enc(body), "Continue to GitHub", "btn cream")}`;
-    } catch (err) {
-      result.innerText = err.message;
-    }
-  };
-}
 function work() {
   const list = projects
     .flatMap((p) => p.prs.map((r) => ({ ...r, p })))
@@ -1209,7 +1512,7 @@ function documentation() {
    `<p>The directory covers wallets, node infrastructure, development tools and research. It includes established repositories with open work as well as early projects. Stars are a discovery aid, never a measure of safety or developer consent.</p>
  <p>The snapshot tool reads public repositories and recent GitHub activity. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
  <p>Featured projects are editorial selections. Check the current state on GitHub before working on an issue. A recent comment, existing pull request or milestone may change the scope.</p>
- <p>Developers can ${a("developers", "request a listing")} with a public issue, a description of the work and a specific acceptance test. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
+ <p>Developers can ${a("developers", "request a listing")} with a public repository and a description of the work. A linked issue and acceptance check are optional. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
  )}
  ${doc(
    "roles",
@@ -1388,9 +1691,15 @@ function community() {
         '<p>This removes your saved projects, notes, plans and settings from this browser. Downloaded exports remain.</p><div class="actions"><button class="btn black" id="confirmClear">Clear data</button><button class="btn cream" data-close>Cancel</button></div>',
       );
       $("#confirmClear").onclick = () => {
-        ["rooms", "launch", "agent", "stars", "search"].forEach((k) =>
-          localStorage.removeItem("gitzec:" + k),
-        );
+        [
+          "rooms",
+          "launch",
+          "agent",
+          "stars",
+          "search",
+          "compact",
+          "listing",
+        ].forEach((k) => localStorage.removeItem("gitzec:" + k));
         $("#modal").close();
         toast("Local GitZec data removed");
       };
@@ -1477,34 +1786,33 @@ function community() {
 }
 
 async function start() {
-  [config, catalog, archive, avatars] = await Promise.all(
-    ["config", "catalog", "archive", "avatars"].map(json),
+  [config, catalog, requests, activity, avatars] = await Promise.all(
+    ["config", "catalog", "requests", "activity", "avatars"].map(json),
   );
-  projects = catalog.projects;
+  projects = catalog.projects.slice();
+  for (const r of requests)
+    if (!projects.some((p) => p.name === r.repo.name)) projects.push(r.repo);
+  for (const p of projects)
+    p.requests = requests.filter((r) => r.repo.name === p.name);
   navigation();
   const main = $("#main");
-  if (["", "explore", "archive"].includes(route)) {
-    const arch = route === "archive",
-      home = !route,
-      rows = arch ? archive : projects;
+  if (["", "explore"].includes(route)) {
+    const home = !route,
+      rows = projects;
     main.innerHTML =
       (home
         ? hero()
-        : arch
-          ? intro(
-              "Historical directory",
-              "Earlier repositories.",
-              "The original collection of public software projects. These snapshots are separate from Zcash funding.",
-            )
-          : intro(
-              "Discover",
-              "Pick a problem worth solving.",
-              `Browse ${projects.reduce((n, p) => n + p.issues.length, 0)} open issues collected from ${projects.length} Zcash repositories. Review the source and choose a concrete next step.`,
-              cta("agents/research", "Research workspace", "search") +
-                cta("developers", "Suggest a project", "plus", "cream"),
-            )) +
-      directory(rows, home, arch) +
+        : intro(
+            "Discover",
+            "Pick a problem worth solving.",
+            `Browse ${projects.reduce((n, p) => n + p.issues.length, 0)} open issues collected from ${projects.length} Zcash repositories. Review the source and choose a concrete next step.`,
+            cta("agents/research", "Research workspace", "search") +
+              cta("developers", "List your project", "plus", "cream"),
+          )) +
+      showcase() +
+      directory(rows, home) +
       (home ? homeEnd() : process());
+    bindShowcase();
     bindDirectory(rows, home);
   } else if (route === "project") main.innerHTML = showProject();
   else if (
@@ -1519,6 +1827,7 @@ async function start() {
     ].includes(route)
   )
     studio();
+  else if (route === "requests") requestBoard();
   else community();
   if (route === "project" && projects.some((p) => p.name === project)) {
     bindIssues();
