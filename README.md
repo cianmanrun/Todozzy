@@ -45,3 +45,20 @@ The List your project form validates public GitHub metadata and opens a prefille
 The Pages source is the root of `main`. Commit generated HTML and `assets/site.js` alongside source changes. Set `ca` and `x` in `data/config.json` only after confirming the exact mint and official profile. The site reads this file on page load. The CA accepts a Solana public address and X expects an HTTPS x.com profile. Blank values preserve the placeholders. A repository change requires Pages publication.
 
 Logos and artwork represent GitZec. GitHub avatars and archived media belong to their respective owners. Bricolage Grotesque, DM Sans and Caveat are bundled under their accompanying OFL licenses. Lucide icons are distributed with `assets/lucide-license.txt`. Listed repositories do not imply participation or endorsement.
+
+
+## AI workbench
+
+The homepage walks through the proposed fix for [Zcash Grant System #503](https://github.com/ZcashFoundation/zcash-grant-system/issues/503). The downloadable patch belongs to this review exercise. It has not been submitted upstream. Reproduce the six targeted URL checks and verify patch application without installing upstream dependencies or changing the checkout.
+
+```sh
+git clone https://github.com/ZcashFoundation/zcash-grant-system.git ../grant-source
+python tools/check_pilot.py ../grant-source
+python tools/bench_flow.py
+```
+
+The browser test uses Playwright, Chrome and a public GitHub PR. Anonymous GitHub rate limits apply. The UI independently replays the input/output cases in JavaScript. Neither check runs the full grant application.
+
+Open /workbench/ or select a task on a project. On devices with the [browser Prompt API](https://developer.chrome.com/docs/ai/prompt-api), a role can generate an English draft after a user action. The browser may need to download a model. Other browsers can export prompts and import external drafts. Inspect all text before sharing it with an assistant. Treat suggested changes as untrusted. Never include credentials or private code.
+
+Inspect a PR to see the first 30 files and up to 100 check runs for the head commit. Changes from GitHub can be passed to Reviewer as a text excerpt. Watching is opt-in every five minutes while the workbench tab is visible and ends on navigation. The last five differing PR summaries and per-role drafts are local to the selected issue. Export includes those drafts. Clear them individually or through the privacy controls. Only humans submit changes and upstream maintainers control acceptance.

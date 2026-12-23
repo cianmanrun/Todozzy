@@ -240,8 +240,10 @@ function agents() {
         ? "Filter actual GitHub issues, check the evidence and take a task into a project room."
         : "Design a research and launch policy. Check how your rules change the shortlist before you export it.",
       research
-        ? cta("agents", "Agent settings", "settings-2")
-        : cta("agents/research", "Research workspace", "search"),
+        ? cta("agents", "Agent settings", "settings-2") +
+            cta("workbench", "AI workbench", "bot", "cream")
+        : cta("agents/research", "Research workspace", "search") +
+            cta("workbench", "AI workbench", "bot", "cream"),
     ) +
     wrap(`<div class="columns"><form id="form">${panel("01 · Research brief", input("agent", "Agent name", "My research agent", d.agent || "Zcash scout", 'required maxlength="60"') + input("task", "Search name, issue or label", "Try wallet, sync or test", p?.name ?? d.task) + `<div class="duo"><label>Category${select("group", modes, p?.group || d.group)}</label>${input("min", "Minimum stars", "0", d.min || "0", 'type="number" min="0"')}</div>${input("max", "Maximum stars · optional", "Any", d.max, 'type="number" min="0"')}${textArea("purpose", "Research objective", i?.title || d.purpose || "Find one small, reproducible issue with a clear acceptance test.")}<label>Preferred model provider for handoff${select("model", ["No preference", "OpenAI", "Anthropic", "Google", "Qwen", "DeepSeek", "Local model"], d.model)}</label><p class="fine">Matching uses text and GitHub metadata in this browser. Your provider choice is attached to the brief. No model is called here.</p>`)}
  ${
@@ -317,7 +319,7 @@ function agents() {
               ? i
               : p.issues.find((r) => r.title.toLowerCase().includes(q)) ||
                 p.issues[0];
-          return `<div class="record"><div>${a(detail(p), repoID(p))}<p>${esc(chosen.title)}</p>${a(link("rooms", p, chosen.num), "Open task room " + icon("arrow-right"), "inline")}</div></div>`;
+          return `<div class="record"><div>${a(detail(p), repoID(p))}<p>${esc(chosen.title)}</p><div class="actions">${a(link("rooms", p, chosen.num), "Open task room " + icon("arrow-right"), "inline")}${cta(link("workbench", p, chosen.num), "Workbench", "bot", "mini")}</div></div></div>`;
         })
         .join("") || "<p>Try fewer filters or a shorter search.</p>";
     $("#rule").textContent = research
@@ -381,7 +383,7 @@ function rooms() {
     const key = p.name + "#" + i.num,
       room = all[key] || {};
     $("#fields").innerHTML =
-      `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button><button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Plan a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
+      `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button>${cta(link("workbench", p, i.num), "AI workbench", "bot", "mini")}<button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Plan a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
     $("#export").onclick = () =>
       download("gitzec-task", { ...getForm(), source: iLink(p, i), roles });
     if ($("#remove"))
@@ -423,6 +425,20 @@ async function github(path) {
     headers: { Accept: "application/vnd.github+json" },
     signal: AbortSignal.timeout(12000),
   });
+  if (
+    (r.status === 403 || r.status === 429) &&
+    r.headers.get("X-RateLimit-Remaining") === "0"
+  ) {
+    const reset = Number(r.headers.get("X-RateLimit-Reset"));
+    throw Error(
+      "GitHub request limit reached. " +
+        (reset
+          ? "Try again after " +
+            new Date(reset * 1000).toISOString().slice(11, 19) +
+            " UTC."
+          : "Try again later."),
+    );
+  }
   if (!r.ok)
     throw Error(
       r.status === 404

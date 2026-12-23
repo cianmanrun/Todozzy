@@ -1,0 +1,49 @@
+{
+  "sha": "38c268f5407bea4909982af3460f17104c14353e",
+  "path": "backend/grant/utils/misc.py",
+  "patch": "diff --git a/backend/grant/utils/misc.py b/backend/grant/utils/misc.py\n--- a/backend/grant/utils/misc.py\n+++ b/backend/grant/utils/misc.py\n@@ -42,6 +42,10 @@\n \n \n def make_explore_url(txid: str):\n+    # Pasted wallet receipts can include a TXID label.\n+    labeled = re.fullmatch(r'\\s*txid\\s*:\\s*([0-9a-fA-F]{64})\\s*', txid, re.I)\n+    if labeled:\n+        txid = labeled.group(1)\n     return EXPLORER_URL.replace('<txid>', txid)\n \n \n",
+  "cases": [
+    {
+      "label": "Reported email",
+      "value": "TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "expected": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "before": "https://chain.so/tx/ZEC/TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "after": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887"
+    },
+    {
+      "label": "Plain ID",
+      "value": "2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "expected": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "before": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "after": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887"
+    },
+    {
+      "label": "Lowercase label",
+      "value": "txid:2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "expected": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "before": "https://chain.so/tx/ZEC/txid:2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887",
+      "after": "https://chain.so/tx/ZEC/2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887"
+    },
+    {
+      "label": "Pasted whitespace",
+      "value": "  TxId : 2D3083435467E884AD03DBAA185E27F7C8F6696FB867FC2338A42A9CFCA93887  ",
+      "expected": "https://chain.so/tx/ZEC/2D3083435467E884AD03DBAA185E27F7C8F6696FB867FC2338A42A9CFCA93887",
+      "before": "https://chain.so/tx/ZEC/  TxId : 2D3083435467E884AD03DBAA185E27F7C8F6696FB867FC2338A42A9CFCA93887  ",
+      "after": "https://chain.so/tx/ZEC/2D3083435467E884AD03DBAA185E27F7C8F6696FB867FC2338A42A9CFCA93887"
+    },
+    {
+      "label": "Short input unchanged",
+      "value": "TXID: abc",
+      "expected": "https://chain.so/tx/ZEC/TXID: abc",
+      "before": "https://chain.so/tx/ZEC/TXID: abc",
+      "after": "https://chain.so/tx/ZEC/TXID: abc"
+    },
+    {
+      "label": "Extra text unchanged",
+      "value": "TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887/more",
+      "expected": "https://chain.so/tx/ZEC/TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887/more",
+      "before": "https://chain.so/tx/ZEC/TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887/more",
+      "after": "https://chain.so/tx/ZEC/TXID: 2d3083435467e884ad03dbaa185e27f7c8f6696fb867fc2338a42a9cfca93887/more"
+    }
+  ]
+}

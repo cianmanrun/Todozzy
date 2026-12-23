@@ -40,7 +40,7 @@ const label = (s) => `<span class="eyebrow">${s}</span>`;
 const panel = (title, body, extra = "") =>
   `<section class="panel ${extra}"><h2>${title}</h2>${body}</section>`;
 const intro = (tag, title, text, actions = "") =>
-  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/gitZec.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
+  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", workbench: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/gitZec.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
 const wrap = (content, cls = "") =>
   `<div class="wrap section ${cls}">${content}</div>`;
 const blank = (name, text, action = "") =>
@@ -119,7 +119,7 @@ const menus = [
       ["explore", "Explore projects"],
       ["proposals", "Zcash proposals"],
       ["work", "Work tracker"],
-      ["explore#showcase", "GitHub showcase"],
+      ["workbench", "AI workbench"],
     ],
   ],
   [

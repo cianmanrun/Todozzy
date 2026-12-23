@@ -2,8 +2,8 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>Turn a GitHub issue into an AI development brief. Plan a Solana coin with 80% of creator fees for Zcash developers.</p>
-<div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("how-it-works", icon("play", 18) + " How it works", "btn cream")}</div></div>
+<p>Pick a GitHub issue or list your own Zcash project. Use AI to draft a fix and plan a Solana coin to fund the work through creator fees.</p>
+<div class="actions">${a("launch", icon("rocket", 21) + " Plan a coin", "btn black")}${a("explore", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
 <div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
@@ -190,20 +190,20 @@ const steps = [
   ],
   [
     "git-pull-request",
-    "Follow the patch",
+    "Review the AI draft",
     "Review the proposed changes, run tests, then ask the repository maintainer to review a pull request. Only they can accept it.",
-    "work",
-    "Check a pull request",
+    "workbench",
+    "Open AI workbench",
   ],
 ];
 const process = () =>
   `<section class="paper"><div class="wrap section"><h2>From issue to release.</h2><div class="steps">${steps.map(([ic, n, d, l, t], i) => `<div><div class="row">${icon(ic, 31)}${label("0" + (i + 1))}</div><h3>${n}</h3><p>${d}</p>${a(l, t + " " + icon("arrow-right", 16), "inline")}</div>`).join("")}</div></div></section>`;
 function homeEnd() {
   return (
-    process() +
     wrap(
-      `<div class="split"><div><h2>Who gets the fees?</h2><p>The proposed split applies only to creator fees earned by each project coin. It gives developers a share even if they never buy the coin.</p>${cta("docs#fees", "Read the fee policy")}</div><div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div></div>`,
+      `<div id="funding" class="split"><div><h2>Who gets the fees?</h2><p>The plan uses a Pump.fun coin on Solana. For every $1 in creator fees, 80 cents would support developers and 20 cents would cover AI costs. You can review the split here. Launches and payouts are not live.</p>${cta("docs#fees", "Read the fee policy")}</div><div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div></div>`,
     ) +
+    showcase() +
     `<div class="yellow">${wrap(`<div class="row call"><div><h2>Building on Zcash?</h2><p>Share an open issue, a testing need or your next milestone.</p></div>${cta("developers", "List your project", "plus")}</div>`)}</div>`
   );
 }
@@ -219,7 +219,7 @@ function showProject() {
   const records = p.issues
     .map(
       (r) =>
-        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-listing="${!!r.listing}" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("rooms", p, r.num), "Plan", "plus", "mini")}</div>`,
+        `<div class="record ${r.num === i.num ? "selected" : ""}"><div><button class="verifyIssue" data-listing="${!!r.listing}" data-issue="${r.num}" type="button">Check status ${icon("refresh-cw", 13)}</button><br>${ext(iLink(p, r), "#" + r.num + " · " + esc(r.title))}<p>${day(r.updated)} · ${r.comments} ${r.comments === 1 ? "comment" : "comments"}</p><div class="tags">${r.labels.map((t) => `<small>${esc(t)}</small>`).join("")}</div></div>${cta(link("workbench", p, r.num), "Workbench", "bot", "mini")}</div>`,
     )
     .join("");
   return (
@@ -281,7 +281,7 @@ function bindIssues() {
 function teamBrief(p, i) {
   return panel(
     "AI team brief",
-    `<p>Prepare instructions for issue #${i.num}. Choose a role to see its assignment.</p><div class="pills rolePills">${roles.map(([r], n) => `<button aria-pressed="${n === 0}" data-role="${n}">${r}</button>`).join("")}</div><div class="note" id="assignment"></div><button class="inline" id="copyAssignment">${icon("copy")} Copy prompt</button>`,
+    `<p>Prepare instructions for issue #${i.num}. Choose a role to see its assignment.</p><div class="pills rolePills">${roles.map(([r], n) => `<button aria-pressed="${n === 0}" data-role="${n}">${r}</button>`).join("")}</div><div class="note" id="assignment"></div><div class="actions">${cta(link("workbench", p, i.num), "Open workbench", "bot", "mini")}<button class="inline" id="copyAssignment">${icon("copy")} Copy prompt</button></div>`,
   );
 }
 function bindTeam() {

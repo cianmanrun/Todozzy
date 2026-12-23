@@ -11,7 +11,7 @@ for item in requests:
     if name not in names:
         catalog['projects'].append(item['repo'])
         names.add(name)
-pages={'':'Open-source funding for Zcash','explore':'Explore projects','launch':'Launch a coin','scope':'Coins','launches':'Launch history','trending':'Trending','claim':'Creator claims','outreach':'Developer emails','rooms':'Project rooms','agents':'Agents','agents/automatic':'Automatic agents','agents/research':'Research workspace','docs':'Documentation','how-it-works':'How it works','developers':'Developer portal','proposals':'Zcash proposals','requests':'Developer requests','work':'Work tracker'}
+pages={'':'Open-source funding for Zcash','explore':'Explore projects','launch':'Launch a coin','scope':'Coins','launches':'Launch history','trending':'Trending','claim':'Creator claims','outreach':'Developer emails','rooms':'Project rooms','agents':'Agents','agents/automatic':'Automatic agents','agents/research':'Research workspace','docs':'Documentation','how-it-works':'How it works','developers':'Developer portal','proposals':'Zcash proposals','requests':'Developer requests','work':'Work tracker','workbench':'AI workbench'}
 for r in catalog['projects']:
  pages['project/'+r['name']]=r['name']
 for route,title in pages.items():
@@ -45,5 +45,5 @@ for route,title in pages.items():
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')
 
-order=['icons','core','sidebar','showcase','listings','discovery','studio','community','main']
+order=['icons','core','sidebar','showcase','listings','discovery','studio','review','workbench','community','main']
 P('assets/site.js').write_text('\n'.join(P('frontend/'+n+'.js').read_text(encoding='utf8') for n in order),encoding='utf8',newline='\n')

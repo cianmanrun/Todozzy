@@ -9,24 +9,22 @@ async function start() {
     p.requests = requests.filter((r) => r.repo.name === p.name);
   navigation();
   const main = $("#main");
-  if (["", "explore"].includes(route)) {
-    const home = !route,
-      rows = projects;
-    main.innerHTML =
-      (home
-        ? hero()
-        : intro(
-            "Discover",
-            "Pick a problem worth solving.",
-            `Browse ${projects.reduce((n, p) => n + p.issues.length, 0)} open issues collected from ${projects.length} Zcash repositories. Review the source and choose a concrete next step.`,
-            cta("agents/research", "Research workspace", "search") +
-              cta("developers", "List your project", "plus", "cream"),
-          )) +
-      showcase() +
-      directory(rows, home) +
-      (home ? homeEnd() : process());
+  if (!route) {
+    main.innerHTML = hero() + pilotStory() + homeEnd();
+    bindStory();
     bindShowcase();
-    bindDirectory(rows, home);
+  } else if (route === "workbench") {
+    workbench();
+  } else if (route === "explore") {
+    main.innerHTML =
+      intro(
+        "Discover",
+        "Pick a problem worth solving.",
+        `Search ${projects.length} Zcash repositories and ${projects.reduce((n, p) => n + p.issues.length, 0)} issues from the GitHub snapshot. Open a project to choose a task or bring your own.`,
+        cta("agents/research", "Research workspace", "search") +
+          cta("developers", "List your project", "plus", "cream"),
+      ) + directory(projects);
+    bindDirectory(projects);
   } else if (route === "project") main.innerHTML = showProject();
   else if (
     [

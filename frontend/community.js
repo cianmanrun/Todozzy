@@ -28,7 +28,7 @@ function documentation() {
    "What GitZec does",
    `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
  <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
- <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, review public pull requests, plan a launch, save research and export a team brief. Live coin creation, fee routing, hosted AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
+ <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, draft changes on supported devices, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, hosted AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
  <p>Start with ${a("explore", "the directory")}, open an issue and check the discussion. A useful first milestone should fit into one reviewable pull request.</p>`,
  )}
  ${doc(
@@ -226,6 +226,9 @@ function community() {
           "listing",
         ].forEach((k) => localStorage.removeItem("gitzec:" + k));
         $("#modal").close();
+        for (const k of Object.keys(localStorage))
+          if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes."))
+            localStorage.removeItem(k);
         toast("Local GitZec data removed");
       };
     };
