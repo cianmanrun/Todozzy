@@ -146,6 +146,8 @@
       requestUrl.pathname.startsWith(`${siteRoot}/api/`);
 
     if (isApi && requestUrl.origin === location.origin) {
+      const unavailable = () => Response.json({error: 'This operation requires the live Githook backend and is unavailable in the archive.'}, {status: 503});
+      if ((init?.method || input?.method || 'GET').toUpperCase() !== 'GET') return unavailable();
       const manifest = await manifestReady;
       const pathname = requestUrl.pathname.startsWith(siteRoot)
         ? requestUrl.pathname
@@ -172,6 +174,23 @@
       }
       const responsePath = manifest[exactKey] || manifest[key];
       if (responsePath) return nativeFetch(siteRoot + responsePath, init);
+      if (key === '/api/project-images' || key === '/api/project-previews') {
+        const repo = requestUrl.searchParams.get('repo');
+        if (!repo || !repo.includes('/')) return unavailable();
+        const scan = await window.fetch('/api/scan?query=' + encodeURIComponent(repo), {signal: init?.signal});
+        const project = (await scan.json()).projects?.find(x => x.fullName.toLowerCase() === repo.toLowerCase());
+        if (!project) return unavailable();
+        const previews = (project.previews || []).map(item => ({
+          ...item, src: withSiteRoot(item.src), poster: withSiteRoot(item.poster),
+          sourceUrl: item.sourceUrl || item.originalUrl || project.htmlUrl
+        }));
+        if (key === '/api/project-previews') return Response.json({previews});
+        const images = previews.map(item => ({
+          url: item.type === 'video' ? item.poster : item.src, label: item.label,
+          source: 'Discover', kind: item.kind, fromDiscover: true
+        })).filter(image => image.url);
+        return Response.json({images});
+      }
 
       if ((init?.method || 'GET').toUpperCase() === 'GET') {
         const fallback =
@@ -187,6 +206,7 @@
           });
         }
       }
+      return unavailable();
     }
 
     return nativeFetch(input, init);
