@@ -47,6 +47,12 @@ The Pages source is the root of `main`. Commit generated HTML and `assets/site.j
 Logos and artwork represent GitZec. GitHub avatars and archived media belong to their respective owners. Bricolage Grotesque, DM Sans and Caveat are bundled under their accompanying OFL licenses. Lucide icons are distributed with `assets/lucide-license.txt`. Listed repositories do not imply participation or endorsement.
 
 
+## Homepage mascot
+
+The homepage loads a transparent poster followed by an interactive, locally bundled Three.js model. All geometry, materials and pointer motion are in `frontend/mascot.js`. The generated crayon surface is in `assets/crayon.webp`. The model pauses outside the viewport. Reduced motion disables tracking and blinking. Browsers with data saving enabled or no WebGL 2 retain the poster.
+
+To update the model, run `npm ci` and `npm run build:mascot`, then `python tools/build.py`. Use `python tools/mascot_check.py --poster` to regenerate the poster from the scene. Run `python tools/mascot_check.py` to verify pointer and touch responses, reduced motion and fallback in Chrome. Commit the generated bundle and poster with the source. GitHub Pages needs no Node runtime.
+
 ## AI workbench
 
 The homepage describes all five stages, includes the searchable project directory and lets visitors calculate the proposed fee split. The [GitHub showcase](https://cianmanrun.github.io/gitzec/showcase/) is a separate view of repositories and recent commits.

@@ -4,7 +4,7 @@ const hero =
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
 <p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
 <div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
-<div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
+<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
   "Wallets",

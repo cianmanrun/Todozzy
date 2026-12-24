@@ -13,6 +13,12 @@ async function start() {
     main.innerHTML = hero() + process() + directory(projects) + homeEnd();
     bindDirectory(projects, true);
     bindFees();
+    const mascot = $(".heroArt");
+    if (window.WebGL2RenderingContext && !navigator.connection?.saveData) {
+      import("./mascot.js")
+        .then(({ mount }) => mount(mascot))
+        .catch(() => mascot.classList.remove("glReady"));
+    }
   } else if (route === "showcase") {
     main.innerHTML = showcase();
     bindShowcase();

@@ -32,7 +32,7 @@ for route,title in pages.items():
 <link rel="icon"  href="{root}assets/gitZec.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{root}fonts/bricolage-grotesque.woff2">
 <link rel="stylesheet" href="{root}assets/site.css">
-{f'<link rel="preload" as="image" href="{root}assets/hero.webp">' if not route else ''}
+{f'<link rel="preload" as="image" href="{root}assets/mascot-poster.webp">' if not route else ''}
 <script type="module" src="{root}assets/site.js"></script>
 </head>
 <body>

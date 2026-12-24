@@ -3,7 +3,7 @@ const icons = {
   wallet:
     '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />\n  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />',
   rocket:
-    '<path d="M12 15v5 3.03-.55 4-2c1.08-1.62 0-5 0-5" />\n  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5 3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />\n  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />\n  <path d="M9 12H4 .55-3.03 2-4c1.62-1.08 5 .05 5 .05" />',
+    '<path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />\n  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />\n  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />\n  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />',
   "arrow-up-right": '<path d="M7 7h10v10" />\n  <path d="M7 17 17 7" />',
   "arrow-right": '<path d="M5 12h14" />\n  <path d="m12 5 7 7-7 7" />',
   "arrow-left": '<path d="m12 19-7-7 7-7" />\n  <path d="M19 12H5" />',
@@ -779,7 +779,7 @@ const hero =
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
 <p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
 <div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
-<div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
+<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
   "Wallets",
@@ -2538,6 +2538,12 @@ async function start() {
     main.innerHTML = hero() + process() + directory(projects) + homeEnd();
     bindDirectory(projects, true);
     bindFees();
+    const mascot = $(".heroArt");
+    if (window.WebGL2RenderingContext && !navigator.connection?.saveData) {
+      import("./mascot.js")
+        .then(({ mount }) => mount(mascot))
+        .catch(() => mascot.classList.remove("glReady"));
+    }
   } else if (route === "showcase") {
     main.innerHTML = showcase();
     bindShowcase();
