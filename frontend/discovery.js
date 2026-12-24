@@ -25,7 +25,7 @@ const repoID = (p) =>
   `<div class="ident">${avatar(p)}<div><small>${esc(p.name.split("/")[0])}</small><h3>${esc(p.name.split("/")[1])}</h3></div></div>`;
 const iLink = (p, i) =>
   i.listing
-    ? "https://github.com/cianmanrun/gitzec/issues/" + i.num
+    ? "https://github.com/cianmanrun/Todozzy/issues/" + i.num
     : gh(p) + "/issues/" + i.num;
 const pick = (p, q) =>
   p.issues.find((i) => String(i.num) === String(q)) || p.issues[0];
@@ -277,7 +277,7 @@ function bindIssues() {
         el.textContent = "Reading GitHub…";
         try {
           const r = await github(
-            (el.dataset.listing === "true" ? "cianmanrun/gitzec" : project) +
+            (el.dataset.listing === "true" ? "cianmanrun/Todozzy" : project) +
               "/issues/" +
               el.dataset.issue,
           );

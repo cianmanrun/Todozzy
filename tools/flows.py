@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  expect(t.locator('.journey li').nth(1).locator("h3")).to_have_text("Launch a coin")
  assert not t.locator('#showcase').count()
  assert t.locator('#results .project').count()==6
- assert t.locator('#wallet + .railSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
+ assert t.locator('#wallet + .railSocial a[href="https://github.com/cianmanrun/Todozzy"] svg').count()==1
  t.fill('#feeInput','25')
  expect(t.locator('#feeReadout')).to_contain_text('Developers: 20 SOL')
  t.click('.pitch a[href$="#projects"]')
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
  expect(t.locator('#artStatus')).to_contain_text('Optimized · WEBP')
  t.wait_for_function("document.querySelector('#preview img')?.naturalWidth>0")
  assert t.locator('#preview img').first.evaluate("img=>img.src.startsWith('data:image/webp;base64,')&&atob(img.src.split(',')[1]).length<=96*1024")
- assert t.locator('footer .footerSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
+ assert t.locator('footer .footerSocial a[href="https://github.com/cianmanrun/Todozzy"] svg').count()==1
  t.wait_for_selector('#preview img')
  t.check('#pledge')
  t.click('#save')

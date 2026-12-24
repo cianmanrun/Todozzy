@@ -1,6 +1,6 @@
 # Todozzy
 
-[Todozzy](https://cianmanrun.github.io/gitzec/) connects open GitHub issues to community funding and human-reviewed AI contributions.
+[Todozzy](https://todozzy.fun/) connects open GitHub issues to community funding and human-reviewed AI contributions.
 
 ## Running the product
 
@@ -51,7 +51,7 @@ The Pages source is the root of `main`. Commit generated HTML and `assets/site.j
 
 ### Publish an official Solana mint without redeploying Pages
 
-The only source of the official address is `mint.json` on the independent `runtime` branch of `cianmanrun/gitzec`. Repository write access is required. Use Python 3.10+ and GitHub CLI authenticated for that repository. No credential or wallet key is used by the frontend. Confirm the exact mint before publishing. The CLI validates the address format only, not token identity or ownership.
+The only source of the official address is `mint.json` on the independent `runtime` branch of `cianmanrun/Todozzy`. Repository write access is required. Use Python 3.10+ and GitHub CLI authenticated for that repository. No credential or wallet key is used by the frontend. Confirm the exact mint before publishing. The CLI validates the address format only, not token identity or ownership.
 
 - `python tools/publish_ca.py show` reads the current record.
 - `python tools/publish_ca.py set <MINT>` updates the record with a compare-and-swap against its current GitHub blob. The full address is public and remains in Git history.
@@ -72,9 +72,9 @@ To update the model, run `npm ci` and `npm run build:mascot`, then `python tools
 
 ## AI workbench
 
-The homepage describes all five stages, includes the searchable project directory and lets visitors calculate the proposed fee split. The [GitHub showcase](https://cianmanrun.github.io/gitzec/showcase/) is a separate view of repositories and recent commits.
+The homepage describes all five stages, includes the searchable project directory and lets visitors calculate the proposed fee split. The [GitHub showcase](https://todozzy.fun/showcase/) is a separate view of repositories and recent commits.
 
-The [full guide](https://cianmanrun.github.io/gitzec/how-it-works/#example) walks through the proposed fix for [Zcash Grant System #503](https://github.com/ZcashFoundation/zcash-grant-system/issues/503). The downloadable patch belongs to this review exercise. It has not been submitted upstream. Reproduce the six targeted URL checks and verify patch application without installing upstream dependencies or changing the checkout.
+The [full guide](https://todozzy.fun/how-it-works/#example) walks through the proposed fix for [Zcash Grant System #503](https://github.com/ZcashFoundation/zcash-grant-system/issues/503). The downloadable patch belongs to this review exercise. It has not been submitted upstream. Reproduce the six targeted URL checks and verify patch application without installing upstream dependencies or changing the checkout.
 
 ```sh
 git clone https://github.com/ZcashFoundation/zcash-grant-system.git ../grant-source

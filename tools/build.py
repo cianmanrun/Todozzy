@@ -29,7 +29,7 @@ for route,title in pages.items():
 <style>html{{background:#fffaf0}}</style>
 <meta property="og:title" content="Todozzy | {escape(title)}">
 <meta property="og:description" content="Explore real Zcash work on GitHub, plan community funding and check pull requests.">
-<meta property="og:image" content="https://cianmanrun.github.io/gitzec/assets/todozzy.png">
+<meta property="og:image" content="https://todozzy.fun/assets/todozzy.png">
 <link rel="icon"  href="{root}assets/todozzy.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{root}fonts/bricolage-grotesque.woff2">
 <link rel="stylesheet" href="{root}assets/site.css">

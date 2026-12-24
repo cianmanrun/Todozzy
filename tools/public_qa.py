@@ -10,7 +10,7 @@ def public_reads(page):
     if '--gh' not in sys.argv:
         return
     catalog=json.loads(Path('data/catalog.json').read_text(encoding='utf8'))
-    names={p['name'] for p in catalog['projects']}|{'cianmanrun/gitzec','zcash/zcash','ZcashFoundation/zinder'}
+    names={p['name'] for p in catalog['projects']}|{'cianmanrun/Todozzy','zcash/zcash','ZcashFoundation/zinder'}
 
     def handle(route):
         url=urlparse(route.request.url)

@@ -254,7 +254,7 @@ function navigation() {
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="Todozzy on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
+  const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/Todozzy" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
   sidebar(config.ca, social, githubLink);
   $("footer").innerHTML =
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
@@ -369,8 +369,8 @@ document.addEventListener(
 );
 
 // Only GitHub can supply a CA. The public SSE channel is an invalidation hint.
-const addressApi = "https://api.github.com/repos/cianmanrun/gitzec/contents/mint.json?ref=runtime";
-const addressRaw = "https://raw.githubusercontent.com/cianmanrun/gitzec/runtime/mint.json";
+const addressApi = "https://api.github.com/repos/cianmanrun/Todozzy/contents/mint.json?ref=runtime";
+const addressRaw = "https://raw.githubusercontent.com/cianmanrun/Todozzy/runtime/mint.json";
 const addressStream = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5/sse";
 function validMint(s) {
   if (typeof s !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
@@ -671,7 +671,7 @@ function bindShowcase() {
   schedule();
 }
 
-const tracker = "https://github.com/cianmanrun/gitzec/issues";
+const tracker = "https://github.com/cianmanrun/Todozzy/issues";
 const trackerSearch =
   tracker + "?q=" + enc('is:issue in:title "Todozzy listing"');
 const supportTypes = [
@@ -725,7 +725,7 @@ function requestBoard() {
     const b=e.currentTarget,el=$("#pendingList");
     b.disabled=true;el.textContent="Checking GitHub…";
     try{
-      const rows=await github("cianmanrun/gitzec/issues?state=open&per_page=100&sort=updated");
+      const rows=await github("cianmanrun/Todozzy/issues?state=open&per_page=100&sort=updated");
       const titles=rows.filter(r=>!r.pull_request&&r.title.startsWith("Todozzy listing: ")&&!requests.some(q=>q.number===r.number));
       el.innerHTML=titles.map(r=>'<div class="record">'+ext(tracker+"/"+r.number,esc(r.title.slice(17)))+'<small>#'+r.number+'</small></div>').join("")||"<p>No pending requests among the latest 100 open records.</p>";
     }catch(e){el.textContent=e.message}finally{b.disabled=false}
@@ -863,7 +863,7 @@ function developers() {
       return ($("#response").innerText = "Enter a valid Todozzy issue number.");
     $("#response").innerText = "Checking…";
     try {
-      const r = await github("cianmanrun/gitzec/issues/" + n);
+      const r = await github("cianmanrun/Todozzy/issues/" + n);
       if (
         r.pull_request ||
         !["Todozzy listing: ", "GitZec listing: "].some((prefix) =>
@@ -907,7 +907,7 @@ const repoID = (p) =>
   `<div class="ident">${avatar(p)}<div><small>${esc(p.name.split("/")[0])}</small><h3>${esc(p.name.split("/")[1])}</h3></div></div>`;
 const iLink = (p, i) =>
   i.listing
-    ? "https://github.com/cianmanrun/gitzec/issues/" + i.num
+    ? "https://github.com/cianmanrun/Todozzy/issues/" + i.num
     : gh(p) + "/issues/" + i.num;
 const pick = (p, q) =>
   p.issues.find((i) => String(i.num) === String(q)) || p.issues[0];
@@ -1159,7 +1159,7 @@ function bindIssues() {
         el.textContent = "Reading GitHub…";
         try {
           const r = await github(
-            (el.dataset.listing === "true" ? "cianmanrun/gitzec" : project) +
+            (el.dataset.listing === "true" ? "cianmanrun/Todozzy" : project) +
               "/issues/" +
               el.dataset.issue,
           );
@@ -3236,7 +3236,7 @@ async function pilotEvidence(host, p) {
  <div class="urlDemo"><small>Reported link</small><code>${esc(sample.before)}</code><small>Proposed link</small><code>${esc(sample.after)}</code></div>
  ${ext(gh(p) + "/blob/" + d.sha + "/" + d.path + "#L44", esc(d.path) + " @ " + esc(d.sha.slice(0, 7)))}
  ${diffView(d.patch)}
- <div class="actions"><button class="btn black" id="reviewPilot">Review this patch</button><button class="btn mini" id="downloadPatch">Download patch ${icon("download")}</button>${ext("https://github.com/cianmanrun/gitzec/blob/main/tools/check_pilot.py", "Reproduce in Python")}</div>
+ <div class="actions"><button class="btn black" id="reviewPilot">Review this patch</button><button class="btn mini" id="downloadPatch">Download patch ${icon("download")}</button>${ext("https://github.com/cianmanrun/Todozzy/blob/main/tools/check_pilot.py", "Reproduce in Python")}</div>
  <h3>Regression checks</h3><p>Python checked the URL helper against a pinned source revision. Replay the same inputs with a browser equivalent below. Full application tests and maintainer review are still open.</p>
  <div class="testLine"><button class="btn black" id="recheck">Replay checks</button><strong id="checkSummary" role="status"></strong></div><div id="testEvidence"></div></div>`;
     host.querySelector("#reviewPilot").onclick = () => reviewExcerpt(d.patch);
@@ -3388,7 +3388,7 @@ function workbench() {
       button.disabled = true;
       try {
         const issue = await github(
-          (i.listing ? "cianmanrun/gitzec" : p.name) + "/issues/" + i.num,
+          (i.listing ? "cianmanrun/Todozzy" : p.name) + "/issues/" + i.num,
         );
         putText(issue.title + "\n" + (issue.body || "No issue description."));
       } catch (e) {
@@ -3411,7 +3411,7 @@ function workbench() {
       info.textContent = "Checking GitHub…";
       try {
         const r = await github(
-          (i.listing ? "cianmanrun/gitzec" : p.name) + "/issues/" + i.num,
+          (i.listing ? "cianmanrun/Todozzy" : p.name) + "/issues/" + i.num,
         );
         task.github = {
           state: r.state,
@@ -3752,7 +3752,7 @@ function community() {
           cta("claim", "Creator claims", "search", "cream"),
       ) +
       wrap(
-        `<div class="columns"><div><div id="invitation"></div>${config.outreach.map((r) => panel(esc(r.repo), esc(r.status) + " · " + day(r.date))).join("") || blank("No recorded invitations", "No published delivery receipts yet. A draft or a developer listing cannot trigger an email.")}</div><aside>${panel("Delivery guide", faq("When is a developer contacted?", "Only after verification of the launch and fee route. The intended contact is a public business address.") + faq("What does sent mean?", "The mail service accepted a message. It does not establish a reply or endorsement.") + faq("What if no contact is listed?", "The invitation is skipped. Addresses are never guessed.")) + panel("Contact preferences", ext("https://github.com/cianmanrun/gitzec/issues/new", "Request a listing correction") + '<p class="fine">Public issue tracker. Do not include private contact information.</p>')}</aside></div>`,
+        `<div class="columns"><div><div id="invitation"></div>${config.outreach.map((r) => panel(esc(r.repo), esc(r.status) + " · " + day(r.date))).join("") || blank("No recorded invitations", "No published delivery receipts yet. A draft or a developer listing cannot trigger an email.")}</div><aside>${panel("Delivery guide", faq("When is a developer contacted?", "Only after verification of the launch and fee route. The intended contact is a public business address.") + faq("What does sent mean?", "The mail service accepted a message. It does not establish a reply or endorsement.") + faq("What if no contact is listed?", "The invitation is skipped. Addresses are never guessed.")) + panel("Contact preferences", ext("https://github.com/cianmanrun/Todozzy/issues/new", "Request a listing correction") + '<p class="fine">Public issue tracker. Do not include private contact information.</p>')}</aside></div>`,
       );
     invitation();
   }

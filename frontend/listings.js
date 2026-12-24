@@ -1,4 +1,4 @@
-const tracker = "https://github.com/cianmanrun/gitzec/issues";
+const tracker = "https://github.com/cianmanrun/Todozzy/issues";
 const trackerSearch =
   tracker + "?q=" + enc('is:issue in:title "Todozzy listing"');
 const supportTypes = [
@@ -52,7 +52,7 @@ function requestBoard() {
     const b=e.currentTarget,el=$("#pendingList");
     b.disabled=true;el.textContent="Checking GitHub…";
     try{
-      const rows=await github("cianmanrun/gitzec/issues?state=open&per_page=100&sort=updated");
+      const rows=await github("cianmanrun/Todozzy/issues?state=open&per_page=100&sort=updated");
       const titles=rows.filter(r=>!r.pull_request&&r.title.startsWith("Todozzy listing: ")&&!requests.some(q=>q.number===r.number));
       el.innerHTML=titles.map(r=>'<div class="record">'+ext(tracker+"/"+r.number,esc(r.title.slice(17)))+'<small>#'+r.number+'</small></div>').join("")||"<p>No pending requests among the latest 100 open records.</p>";
     }catch(e){el.textContent=e.message}finally{b.disabled=false}
@@ -190,7 +190,7 @@ function developers() {
       return ($("#response").innerText = "Enter a valid Todozzy issue number.");
     $("#response").innerText = "Checking…";
     try {
-      const r = await github("cianmanrun/gitzec/issues/" + n);
+      const r = await github("cianmanrun/Todozzy/issues/" + n);
       if (
         r.pull_request ||
         !["Todozzy listing: ", "GitZec listing: "].some((prefix) =>

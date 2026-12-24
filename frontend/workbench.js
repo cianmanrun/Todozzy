@@ -84,7 +84,7 @@ async function pilotEvidence(host, p) {
  <div class="urlDemo"><small>Reported link</small><code>${esc(sample.before)}</code><small>Proposed link</small><code>${esc(sample.after)}</code></div>
  ${ext(gh(p) + "/blob/" + d.sha + "/" + d.path + "#L44", esc(d.path) + " @ " + esc(d.sha.slice(0, 7)))}
  ${diffView(d.patch)}
- <div class="actions"><button class="btn black" id="reviewPilot">Review this patch</button><button class="btn mini" id="downloadPatch">Download patch ${icon("download")}</button>${ext("https://github.com/cianmanrun/gitzec/blob/main/tools/check_pilot.py", "Reproduce in Python")}</div>
+ <div class="actions"><button class="btn black" id="reviewPilot">Review this patch</button><button class="btn mini" id="downloadPatch">Download patch ${icon("download")}</button>${ext("https://github.com/cianmanrun/Todozzy/blob/main/tools/check_pilot.py", "Reproduce in Python")}</div>
  <h3>Regression checks</h3><p>Python checked the URL helper against a pinned source revision. Replay the same inputs with a browser equivalent below. Full application tests and maintainer review are still open.</p>
  <div class="testLine"><button class="btn black" id="recheck">Replay checks</button><strong id="checkSummary" role="status"></strong></div><div id="testEvidence"></div></div>`;
     host.querySelector("#reviewPilot").onclick = () => reviewExcerpt(d.patch);
@@ -236,7 +236,7 @@ function workbench() {
       button.disabled = true;
       try {
         const issue = await github(
-          (i.listing ? "cianmanrun/gitzec" : p.name) + "/issues/" + i.num,
+          (i.listing ? "cianmanrun/Todozzy" : p.name) + "/issues/" + i.num,
         );
         putText(issue.title + "\n" + (issue.body || "No issue description."));
       } catch (e) {
@@ -259,7 +259,7 @@ function workbench() {
       info.textContent = "Checking GitHub…";
       try {
         const r = await github(
-          (i.listing ? "cianmanrun/gitzec" : p.name) + "/issues/" + i.num,
+          (i.listing ? "cianmanrun/Todozzy" : p.name) + "/issues/" + i.num,
         );
         task.github = {
           state: r.state,

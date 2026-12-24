@@ -5,13 +5,13 @@ from playwright.async_api import async_playwright
 live='--live' in sys.argv
 class Handler(http.server.SimpleHTTPRequestHandler):
     def translate_path(self,path):
-        return super().translate_path('/'+path[len('/gitzec/'):]) if path.startswith('/gitzec/') else 'nonexistent'
+        return super().translate_path('/'+path[len('/Todozzy/'):]) if path.startswith('/Todozzy/') else 'nonexistent'
     def log_message(self,*a):pass
 if not live:
     http.server.ThreadingHTTPServer.request_queue_size=64
     server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
     threading.Thread(target=server.serve_forever,daemon=True).start()
-base='https://cianmanrun.github.io/gitzec/' if live else 'http://127.0.0.1:%s/gitzec/'%server.server_port
+base='https://todozzy.fun/' if live else 'http://127.0.0.1:%s/Todozzy/'%server.server_port
 async def run():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(channel='chrome')

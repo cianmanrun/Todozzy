@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "cianmanrun/gitzec"
+REPO = "cianmanrun/Todozzy"
 ENDPOINT = f"repos/{REPO}/contents/mint.json"
 TOPIC = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5"
 

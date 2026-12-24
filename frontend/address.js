@@ -1,6 +1,6 @@
 // Only GitHub can supply a CA. The public SSE channel is an invalidation hint.
-const addressApi = "https://api.github.com/repos/cianmanrun/gitzec/contents/mint.json?ref=runtime";
-const addressRaw = "https://raw.githubusercontent.com/cianmanrun/gitzec/runtime/mint.json";
+const addressApi = "https://api.github.com/repos/cianmanrun/Todozzy/contents/mint.json?ref=runtime";
+const addressRaw = "https://raw.githubusercontent.com/cianmanrun/Todozzy/runtime/mint.json";
 const addressStream = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5/sse";
 function validMint(s) {
   if (typeof s !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
