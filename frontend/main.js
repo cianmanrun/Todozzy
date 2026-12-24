@@ -5,8 +5,13 @@ async function start() {
   projects = catalog.projects.slice();
   for (const r of requests)
     if (!projects.some((p) => p.name === r.repo.name)) projects.push(r.repo);
-  for (const p of projects)
+  for (const p of projects) {
     p.requests = requests.filter((r) => r.repo.name === p.name);
+    for(const r of p.requests){
+      const issue=r.repo.issues[0];
+      if(r.sourceIssue && issue && !p.issues.some(i=>i.num===issue.num))p.issues.push(issue);
+    }
+  }
   navigation();
   const main = $("#main");
   if (!route) {

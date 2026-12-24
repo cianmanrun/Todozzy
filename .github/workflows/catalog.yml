@@ -1,0 +1,59 @@
+name: Refresh directory
+on:
+  schedule:
+    - cron: '23 4,16 * * *'
+  workflow_dispatch:
+    inputs:
+      listing:
+        description: Optional listing issue number to review
+        type: string
+      revision:
+        description: Exact reviewed updated_at value to approve, blank for preview
+        type: string
+permissions:
+  contents: write
+  issues: read
+  pages: write
+concurrency:
+  group: todozzy-catalog
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read public GitHub records or review a listing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ inputs.listing }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          set -eu
+          if [ -n "$ISSUE" ]; then
+            [[ "$ISSUE" =~ ^[1-9][0-9]{0,8}$ ]]
+            if [ -z "$REVISION" ]; then
+              python tools/review.py "$ISSUE"
+              exit 0
+            fi
+            python tools/review.py "$ISSUE" --approved-revision "$REVISION"
+          else
+            python tools/refresh.py
+          fi
+          python tools/activity.py
+          python tools/build.py
+          node --check assets/site.js
+      - name: Commit validated public data and request Pages build
+        if: inputs.listing == '' || inputs.revision != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add data/activity.json data/catalog.json data/requests.json project repo-media/cards
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update reviewed project records and GitHub activity'
+          git push origin HEAD:main
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -24,7 +24,7 @@ for route,title in pages.items():
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)} · Todozzy</title>
-<meta name="description" content="Find open issues, plan a Solana community coin and follow the work behind open-source Zcash projects.">
+<meta name="description" content="Find open issues, launch a Solana community coin and follow the work behind open-source Zcash projects.">
 <meta name="theme-color" content="#fffaf0">
 <meta property="og:title" content="Todozzy | {escape(title)}">
 <meta property="og:description" content="Explore real Zcash work on GitHub, plan community funding and check pull requests.">
@@ -45,5 +45,5 @@ for route,title in pages.items():
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')
 
-order=['icons','core','sidebar','showcase','listings','discovery','studio','models','runner','review','workbench','community','main']
+order=['icons','core','sidebar','showcase','listings','discovery','studio','settlement','source','models','runner','review','workbench','community','main']
 P('assets/site.js').write_text('\n'.join(P('frontend/'+n+'.js').read_text(encoding='utf8') for n in order),encoding='utf8',newline='\n')

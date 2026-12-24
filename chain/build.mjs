@@ -1,0 +1,2 @@
+import {build} from 'esbuild';
+await build({entryPoints:['chain/network.js','chain/storage.js','chain/patch.js'], bundle:true,minify:true,splitting:true,format:"esm",outdir:"assets/chain",platform:"browser",target:"es2020",define:{global:'globalThis','process.env.NODE_ENV':'"production"','process.browser':'true'},legalComments:'external',chunkNames:'common-[hash]'});

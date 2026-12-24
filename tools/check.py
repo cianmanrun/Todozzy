@@ -17,11 +17,11 @@ async def run():
         b=await pw.chromium.launch(channel='chrome')
         q=asyncio.Queue()
         failures=set()
-        urls=[f.parent.as_posix()+'/' if f.parent!=Path('.') else '' for f in Path('.').rglob('index.html')]
+        urls=[f.parent.as_posix()+'/' if f.parent!=Path('.') else '' for f in Path('.').rglob('index.html') if not any(p in f.parts for p in ('node_modules','.git','_site'))]
         for path in urls:q.put_nowait(path)
         async def worker():
             t=await b.new_page()
-            t.on('response',lambda r: failures.add((r.url,str(r.status))) if r.status>=400 else None)
+            t.on('response',lambda r: failures.add((r.url,str(r.status))) if r.status>=400 and r.url.startswith(base) else None)
             t.on('pageerror',lambda e: failures.add((t.url,str(e)[:200])))
             while not q.empty():
                 path=q.get_nowait()

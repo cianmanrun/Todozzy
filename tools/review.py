@@ -17,7 +17,7 @@ def read_request(number,ticket):
     match=re.fullmatch(r'https://github.com/([a-zA-Z0-9-]+/[\w.-]+)',data['Repository'],re.ASCII)
     if not match or match[1].split('/')[1] in ('.','..') or match[1].split('/')[1].endswith('.'):raise ValueError('Expected a GitHub repository')
     name=match[1]
-    if data['Category'] not in GROUPS or not 20<=len(data['Description'])<=750 or len(data['Acceptance'])>250:raise ValueError('Check category, description or acceptance test')
+    if not data['Description'].strip() or data['Category'] not in GROUPS or not 20<=len(data['Description'])<=750 or len(data['Acceptance'])>250:raise ValueError('Check category, description or acceptance test')
     if data['Support'] not in ['Listing','Code contribution','Testing','Documentation','Funding','Design','Review']:raise ValueError('Unknown request type')
     row=gather((name,data['Category']),allow_empty=True)
     if not row or name!=row['name']:raise ValueError('Check repository eligibility and canonical spelling')

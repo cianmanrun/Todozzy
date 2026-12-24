@@ -1,0 +1,4 @@
+Bundled license information:
+
+@dha-team/arbundles/build/web/bundle.js:
+  /*! For license information please see bundle.js.LICENSE.txt */

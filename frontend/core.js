@@ -173,7 +173,7 @@ function navigation() {
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
-async function wallet() {
+async function wallet(afterConnect) {
   if (provider?.publicKey) {
     dialog(
       "Connected wallet",
@@ -181,7 +181,7 @@ async function wallet() {
     );
     $("#disconnect").onclick = async () => {
       try {
-        await provider.disconnect();
+        await provider.disconnect?.();
       } finally {
         resetWallet();
         $("#modal").close();
@@ -218,9 +218,10 @@ async function wallet() {
           if (!pk) throw Error();
           provider = w;
           $("#wallet span").textContent = pk.slice(0, 4) + "…" + pk.slice(-4);
-          w.once?.("disconnect", resetWallet);
-          w.once?.("accountChanged", resetWallet);
+          w.once?.("disconnect", () => {if(provider===w)resetWallet()});
+          w.once?.("accountChanged", () => {if(provider===w)resetWallet()});
           $("#modal").close();
+          if(typeof afterConnect==="function")afterConnect();
         } catch {
           if ($("#walletError"))
             $("#walletError").textContent =

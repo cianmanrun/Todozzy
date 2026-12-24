@@ -2,10 +2,21 @@
   "name": "todozzy-web",
   "private": true,
   "scripts": {
-    "build:mascot": "esbuild frontend/mascot.js --bundle --minify --format=esm --target=es2020 --outfile=assets/mascot.js"
+    "build:mascot": "esbuild frontend/mascot.js --bundle --minify --format=esm --target=es2020 --outfile=assets/mascot.js",
+    "build:chain": "node chain/build.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.12",
     "three": "0.180.0"
+  },
+  "dependencies": {
+    "@dha-team/arbundles": "^2.0.0",
+    "@pump-fun/pump-sdk": "^4.3.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0",
+    "bn.js": "^5.2.5",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "diff": "^10.0.1"
   }
 }

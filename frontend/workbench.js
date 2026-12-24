@@ -162,6 +162,7 @@ function workbench() {
  ${panel(
    "Draft with AI",
    `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. Todozzy never executes a patch or posts to GitHub.</p>
+ <details id="sourceTools"></details>
  <div id="modelRoles" class="pills rolePills">${roles.map(([r], n) => `<button data-job="${n}" aria-pressed="${n === 0}">${r}</button>`).join("")}</div>
  <p id="jobHelp"></p>${cloudAI.controls()}${textArea("context", "Code or task context", room.proof || "", 'maxlength="6000" placeholder="Paste relevant public code. Leave out secrets."')}
  <div class="contextTools"><button class="inline" id="pullIssue">Load issue text</button>${sample ? '<button class="inline" id="loadSource">Use #503 source</button>' : ""}</div>
@@ -244,6 +245,7 @@ function workbench() {
         button.disabled = false;
       }
     };
+    sourceTools(p, task, putText);
     const stopAI = localDrafts(task, room);
     const stopPR = observePR(task, p);
     release = () => {

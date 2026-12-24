@@ -3090,3 +3090,21 @@ body {
     gap: 12px;
   }
 }
+
+/* Transaction review and source inspection */
+#modal:has(#settle) {width:min(610px,calc(100vw - 28px));max-height:90dvh;overscroll-behavior:contain}
+#settle .record {display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px;align-items:start;padding-block:12px}
+#settle .record>b {background:#ffe8a0;border:1px solid currentColor;border-radius:8px;padding:2px 7px}
+#settle .break,#routes .break,#receiptTools .break,#coins .break,#sourceTools {overflow-wrap:anywhere;min-width:0}
+#settle small a,#routes .note a,#coins small a,#receiptTools small a {font-family:ui-monospace,monospace;font-size:12px;line-height:1.4}
+#settle .actions {padding:12px 0 4px}
+#coins,#receiptTools,#invitation,#pendingList,#sourceOutput:not(:empty),#patchFeedback:not(:empty),#chainStatus {margin-block:18px}
+#sourceTools {margin-bottom:20px}
+#sourceTools summary {font-weight:700;cursor:pointer}
+#sourceTools pre,#invitation pre {white-space:pre-wrap;word-break:break-word;max-height:310px;overflow:auto}
+#sourceTools button,#invitation button {margin-block:6px}
+#chainStatus {margin:0;overflow-wrap:anywhere}
+#coins .panel,#receiptTools .panel {margin-block:22px}
+#routes .record,#coins .record,#receiptTools .record {min-width:0}
+#settle button,#sourceTools button,#routes button {white-space:normal}
+@media(max-width:600px){#settle h3{font-size:20px}#settle .record {gap:8px}#settle .record .inline{overflow-wrap:anywhere}#settle .actions .btn{width:100%}}

@@ -62,7 +62,7 @@ const allocation = (users) =>
         `<div class="record">${ext("https://github.com/" + u.user, "@" + u.user)}<strong>${(u.bps / 100).toFixed(2)}%</strong></div>`,
     )
     .join("") +
-  '<div class="record"><strong>Todozzy AI costs</strong><strong>20%</strong></div>';
+  '<div class="record"><strong>Todozzy AI · @cianmanrun</strong><strong>20%</strong></div>';
 function launch() {
   const draft = get("launch", {}),
     d = params.has("repo") && draft.repo !== params.get("repo") ? {} : draft;
@@ -73,22 +73,22 @@ function launch() {
     intro(
       "Solana · Launch studio",
       "Launch a coin.",
-      "Choose a GitHub issue, set the creator fee split and export your launch plan. This page does not yet issue tokens.",
+      "Choose an open GitHub issue and launch on pump.fun. Review your SOL costs and permanent creator fee split in your wallet.",
     ) +
     wrap(`<div class="columns"><form id="form">
  ${panel("01 · Choose the project", projectFields(params.get("repo") || d.repo, params.get("issue") || d.issue) + `<p>Missing a project? ${a("developers", "Suggest a public repository", "inline")}</p>`)}
  ${panel("02 · Set the first milestone", textArea("mission", "What should the team ship?", d.mission, 'required maxlength="750"') + input("test", "How will you check it?", "A repeatable test or a working example", d.test, 'required maxlength="300"') + '<p id="roomLink"></p>')}
- ${panel("03 · Plan creator fees", "<p>80% goes to individual developers and 20% supports project AI costs. This planner splits the developer pool evenly, down to a basis point.</p>" + input("users", "GitHub usernames", "Separate up to 8 users with commas", d.users, "required") + '<p id="people"></p><div id="shares"></div><small>Check each person’s contributions. A username alone does not prove identity or eligibility. Never assume endorsement.</small>')}
+ ${panel("03 · Set creator fees", "<p>80% goes to individual developers and 20% supports project AI costs. Todozzy splits the developer pool evenly, down to a basis point.</p>" + input("users", "GitHub usernames", "Separate up to 8 users with commas", d.users, "required") + '<p id="people"></p><div id="shares"></div><small>Check each person’s contributions. A username alone does not prove identity or eligibility. Never assume endorsement.</small>')}
  ${panel(
    "04 · Shape the token",
    `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
  <input hidden type="file" id="art" accept="image/png,image/jpeg,image/webp">
  <div class="artPicker"><button type="button" id="pickArtwork" class="btn cream" aria-describedby="artHint artStatus">${icon("folder-git-2")} Choose file</button><span id="artStatus" role="status">${art ? "Saved artwork" : "No file selected"}</span></div>
- <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB.</small></div>`,
+ <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
  )}
  ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Zero is allowed. A first buy would go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
- ${panel("06 · Review the plan", `<p class="note">Planning only. This site can export a launch brief. Pump creation, account checks, locked fee routing and signing require a connected execution service.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
- </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Launch planning only. No on-chain execution is connected.</p><p class="fine">Only the draft is saved on this device. Preparing a plan never requests a wallet signature.</p></aside></div>`);
+ ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Confirm the final simulation before signing the launch.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
+ </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Creator fees are shared through Pump. Revenue depends on trading. The split is permanent.</p><p class="fine">Save or export without a wallet. A live launch requires your own Solana wallet and SOL.</p></aside></div>`);
   const preview = () => {
     const d = getForm(),
       users = recipients(d.users);
@@ -167,6 +167,7 @@ function launch() {
   $("#art").onchange = async (e) => {
     const f = e.target.files[0];
     if (!f) return;
+    $("#uri").value="";art="";preview();
     const request = ++selection;
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 1048576) {
       e.target.value = "";
@@ -208,12 +209,15 @@ function launch() {
       $("#users").focus();
       return toast("Check usernames. Use 1–8 individual GitHub handles.");
     }
-    if (!art) return toast("Add your token artwork first.");
+    if (current()[1]?.listing) return toast("Select an open upstream issue before launch.");
+    if (!art && !d.uri) return toast("Add your token artwork first.");
+    if (!d.name.trim() || new TextEncoder().encode(d.name).length > 32) return toast("Use a token name of 1–32 UTF-8 bytes.");
     if (d.social && !verifiedURL(d.social)) return toast("Use an HTTPS link.");
     dialog(
-      "Review your brief",
-      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Unverified recipients. No coin or transaction will be created.</p><button id="export" class="btn black">${icon("download")} Export launch brief</button>`,
+      "Review allocation",
+      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
     );
+    $("#realLaunch").onclick=()=>reviewLaunch(d,users,art);
     $("#export").onclick = () => {
       download("todozzy-launch", {
         status: "unsigned plan",
@@ -293,7 +297,7 @@ function agents() {
        )
      : ""
  }
- ${panel(research ? "02 · Save the shortlist" : "04 · Review & export", `<p class="note" id="rule"></p><p>Policies stay on this device. Automatic trading, background model execution and email delivery are offline.</p><div class="actions"><button class="btn black">Save settings</button><button class="btn cream" id="brief" type="submit">Export policy</button></div>`)}
+ ${panel(research ? "02 · Save the shortlist" : "04 · Review & export", `<p class="note" id="rule"></p><p>Policies stay on this device. Models run by approval in the AI workbench. This policy does not automatically trade or send messages.</p><div class="actions"><button class="btn black">Save settings</button><button class="btn cream" id="brief" type="submit">Export policy</button></div>`)}
  </form><aside>${panel("Matching projects", '<p id="total"></p><div id="matches"></div>')}</aside></div>`);
   function match() {
     const d = getForm(),

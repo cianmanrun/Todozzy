@@ -34,7 +34,7 @@ function requestBoard() {
         ext(trackerSearch, "Review queue", "btn cream"),
     ) +
     wrap(
-      `<div class="columns"><div><div class="row filters"><h2>Reviewed listings</h2>${select("type", ["All needs", "Listing", ...supportTypes], "", "Filter requests")}</div><div id="reviewed"></div></div><aside>${panel("Help wanted on GitHub", "<p>Issues tagged by their repositories. Check GitHub for the latest status.</p>" + (issues.map(({ p, i }) => `<div class="record"><div><small>${esc(p.name)} #${i.num}</small><p>${ext(iLink(p, i), esc(i.title))}</p>${a(link("rooms", p, i.num), "Open a task room", "inline")}</div></div>`).join("") || a("explore", "Browse tasks", "inline")))}${panel("How review works", "<p>We check the repository, its Zcash connection and the requested work. A maintainer badge requires separate public evidence. Submitting a project never creates a coin or assigns rewards.</p>" + ext(trackerSearch, "Find your request"))}</aside></div>`,
+      `<div class="columns"><div><div class="row filters"><h2>Reviewed listings</h2>${select("type", ["All needs", "Listing", ...supportTypes], "", "Filter requests")}</div><div id="reviewed"></div>${panel("Awaiting review",'<p>Unreviewed public submissions. Listing and funding require separate decisions.</p><button class="btn cream" id="fetchPending">Check open requests</button><div id="pendingList" role="status"></div>')}</div><aside>${panel("Help wanted on GitHub", "<p>Issues tagged by their repositories. Check GitHub for the latest status.</p>" + (issues.map(({ p, i }) => `<div class="record"><div><small>${esc(p.name)} #${i.num}</small><p>${ext(iLink(p, i), esc(i.title))}</p>${a(link("rooms", p, i.num), "Open a task room", "inline")}</div></div>`).join("") || a("explore", "Browse tasks", "inline")))}${panel("How review works", "<p>We check the repository, its Zcash connection and the requested work. A maintainer badge requires separate public evidence. Submitting a project never creates a coin or assigns rewards.</p>" + ext(trackerSearch, "Find your request"))}</aside></div>`,
     );
   const draw = () => {
     $("#reviewed").innerHTML =
@@ -47,6 +47,15 @@ function requestBoard() {
         "Share an open repository or ask for help with a specific milestone.",
         cta("developers", "Submit a request"),
       );
+  };
+  $("#fetchPending").onclick=async e=>{
+    const b=e.currentTarget,el=$("#pendingList");
+    b.disabled=true;el.textContent="Checking GitHub…";
+    try{
+      const rows=await github("cianmanrun/gitzec/issues?state=open&per_page=100&sort=updated");
+      const titles=rows.filter(r=>!r.pull_request&&r.title.startsWith("Todozzy listing: ")&&!requests.some(q=>q.number===r.number));
+      el.innerHTML=titles.map(r=>'<div class="record">'+ext(tracker+"/"+r.number,esc(r.title.slice(17)))+'<small>#'+r.number+'</small></div>').join("")||"<p>No pending requests among the latest 100 open records.</p>";
+    }catch(e){el.textContent=e.message}finally{b.disabled=false}
   };
   $("#type").onchange = draw;
   draw();

@@ -28,7 +28,7 @@ function documentation() {
    "What Todozzy does",
    `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
  <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
- <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, choose cloud or on-device models for four roles, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, unattended AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
+ <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, choose cloud or on-device models for four roles, review GitHub checks, plan a launch and export a brief. Launch with Pump on Solana and verify the 80/20 allocation. Only the connected wallet can approve a launch. Trading and email are never initiated in the background.</div>
  <p>Start with ${a("explore", "the directory")}, open an issue and check the discussion. A useful first milestone should fit into one reviewable pull request.</p>`,
  )}
  ${doc(
@@ -53,9 +53,9 @@ function documentation() {
  )}
  ${doc(
    "fees",
-   "Where creator fees would go",
+   "Where creator fees go",
    `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
- <p>Todozzy proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
+ <p>Todozzy locks a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The launch divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
  <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
  <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
@@ -63,8 +63,8 @@ function documentation() {
  ${doc(
    "launch",
    "Before a wallet signs",
-   `<p>Project coins are designed for Solana with SOL as the proposed trading pair. Research and planning need no wallet. A wallet connection only shares a public account. Signing and sending a transaction are separate decisions.</p>
- <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>Where accounts need preparation, inspect that step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} exports an unsigned plan. It does not collect deposits or request a signature.</p>`,
+   `<p>Project coins launch on Solana mainnet paired with SOL. Research and planning need no wallet. A wallet connection only shares a public account. Signing and sending a transaction are separate decisions.</p>
+ <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>Where accounts need preparation, inspect that step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} can export an unsigned plan or request wallet approval. Uploaded images and metadata are public on Arweave. The GitHub account @cianmanrun receives the AI allocation via Pump. Verify the account and amount at each step.</p>`,
  )}
  ${doc(
    "outreach",
@@ -141,15 +141,17 @@ function funding() {
     wrap(`<div class="grid stats">${[
       ["Confirmed launches", coins.length],
       ["Repositories", count],
-      ["Active agents", coins.filter((c) => c.active).length],
+      ["Developer IDs", new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size],
     ]
       .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
       .join("")}</div>
  ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
  <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Recent activity", "Name A–Z"], "", "Order")}</div>
- <div id="coins"></div>${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+ <div class="actions"><button id="refreshChain" class="btn cream">Refresh</button><span class="fine" role="status" id="chainStatus"></span></div><div id="coins"><p>Loading mainnet receipts…</p></div><button class="btn cream" id="older" hidden>Load older receipts</button>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
   const draw = () => {
     const key = $("#order").value;
+    const stats=[coins.length,new Set(coins.map(c=>c.repo)).size,new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size];
+    $$(".stats .money").forEach((el,i)=>el.textContent=stats[i]);
     const rows = trend
       ? coins
           .filter(
@@ -166,18 +168,7 @@ function funding() {
         );
     $("#coins").innerHTML =
       rows
-        .map((c) =>
-          panel(
-            esc(c.name),
-            esc(c.repo) +
-              " · " +
-              ext("https://solscan.io/token/" + c.mint, "Inspect mint") +
-              (trend ? " · $" + Number(c.volume[key]).toLocaleString() : "") +
-              "<p>" +
-              esc(c.mission) +
-              "</p>",
-          ),
-        )
+        .map(c=> (trend?'<p class="note">'+esc(key)+' volume · $'+Number(c.volume[key]).toLocaleString()+'</p>':'')+receiptCard(c))
         .join("") ||
       blank(
         trend ? "No eligible markets for " + key : "No confirmed launches yet",
@@ -188,7 +179,8 @@ function funding() {
       );
   };
   $("#order").onchange = draw;
-  draw();
+  $$(".stats .money").forEach(el=>el.textContent="…");
+  syncBoard(coins,draw);receiptTools();
 }
 const homeFunding = () =>
   `<div class="actions jump">${a("launches", "Launch history", "inline")}${a("claim", "Creator claims", "inline")}${a("docs#fees", "Fee policy", "inline")}</div>`;
@@ -217,6 +209,7 @@ function community() {
       );
       $("#confirmClear").onclick = () => {
         [
+          "receipts",
           "routing",
           "rooms",
           "launch",
@@ -249,7 +242,7 @@ function community() {
         `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
       ) +
       intro(
-        "The proposed split",
+        "The fee split",
         "80% developers. 20% AI.",
         "Creator fees are shared only if a coin launches and generates fees. Project plans are unsigned and carry no promise of payment.",
         cta("docs#fees", "Try the fee calculator"),
@@ -281,24 +274,7 @@ function community() {
       wrap(
         `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
-    $("#form").onsubmit = (e) => {
-      e.preventDefault();
-      const name = $("#handle").value.trim().replace(/^@/, "").toLowerCase();
-      const list = config.coins.filter(
-        (c) =>
-          c.confirmed &&
-          c.recipients?.some((u) => u.user.toLowerCase() === name),
-      );
-      $("#routes").innerHTML = !login.test(name)
-        ? "<p>Check the username and retry.</p>"
-        : list
-            .map(
-              (c) =>
-                `<p>${esc(c.name)} · ${ext("https://solscan.io/token/" + enc(c.mint), "Check mint")}</p>`,
-            )
-            .join("") ||
-          `<p class="note">No confirmed Todozzy routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
-    };
+    $("#form").onsubmit=findClaims;
     return;
   }
   if (route === "outreach") {
@@ -311,7 +287,8 @@ function community() {
           cta("claim", "Creator claims", "search", "cream"),
       ) +
       wrap(
-        `<div class="columns"><div>${config.outreach.map((r) => panel(esc(r.repo), esc(r.status) + " · " + day(r.date))).join("") || blank("No recorded invitations", "No messages have been sent from this static edition. A draft or a developer listing cannot trigger an email.")}</div><aside>${panel("Delivery guide", faq("When is a developer contacted?", "Only after verification of the launch and fee route. The intended contact is a public business address.") + faq("What does sent mean?", "The mail service accepted a message. It does not establish a reply or endorsement.") + faq("What if no contact is listed?", "The invitation is skipped. Addresses are never guessed.")) + panel("Contact preferences", ext("https://github.com/cianmanrun/gitzec/issues/new", "Request a listing correction") + '<p class="fine">Public issue tracker. Do not include private contact information.</p>')}</aside></div>`,
+        `<div class="columns"><div><div id="invitation"></div>${config.outreach.map((r) => panel(esc(r.repo), esc(r.status) + " · " + day(r.date))).join("") || blank("No recorded invitations", "No published delivery receipts yet. A draft or a developer listing cannot trigger an email.")}</div><aside>${panel("Delivery guide", faq("When is a developer contacted?", "Only after verification of the launch and fee route. The intended contact is a public business address.") + faq("What does sent mean?", "The mail service accepted a message. It does not establish a reply or endorsement.") + faq("What if no contact is listed?", "The invitation is skipped. Addresses are never guessed.")) + panel("Contact preferences", ext("https://github.com/cianmanrun/gitzec/issues/new", "Request a listing correction") + '<p class="fine">Public issue tracker. Do not include private contact information.</p>')}</aside></div>`,
       );
+    invitation();
   }
 }

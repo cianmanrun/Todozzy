@@ -1,21 +1,24 @@
 # Todozzy
 
-Todozzy is an independent frontend for exploring Zcash repositories, preparing community funding plans and verifying the status of public GitHub work. [Visit Todozzy](https://cianmanrun.github.io/gitzec/).
+[Todozzy](https://cianmanrun.github.io/gitzec/) connects open GitHub issues to community funding and human-reviewed AI contributions.
 
-## What the browser does
+## Running the product
 
-- Browse the checked-in directory, sort, bookmark, search issue titles and open project rooms.
-- Inspect public issues, contributors and pull requests via GitHub's read-only API. Anonymous rate limits apply.
-- Configure a research policy, review the four roles and export briefs. Filtering is local and deterministic.
-- Prepare a coin proposal with artwork, a testable milestone, developer recipients, an 80/20 fee preview and an optional SOL first buy. Connection requests use installed Solana wallet providers. The site never requests transaction or message signatures.
-- Validate a public issue and prepare a public listing request for human submission on GitHub.
-- Review ZIP discussions, the fee calculator, launch history, creator routes and outreach records.
+1. Browse the GitHub directory, open an issue, and save a private room. Listings use the public GitHub issue tracker and require human review.
+2. In Workbench, read the issue or load a repository file at its exact commit. Choose an on-device or OpenRouter model. Review prompts, run the roles, test a one-file unified diff against the loaded source, download it and independently run upstream tests. A clean application does not prove behavioral correctness. PR monitoring polls GitHub while the workbench is visible.
+3. In Launch, select a real open issue. Use original art or provide existing public HTTPS metadata. The permanent upload option uses two wallet messages and Arweave Turbo. Check upload credits and public content before approving. Existing metadata must support browser CORS and contain matching name, symbol, description, image and any social link.
+4. The browser resolves 1–8 individual GitHub numeric IDs. The developer pool is 8,000 basis points, divided evenly with remainders allocated in entry order. The remaining 2,000 go to the Pump GitHub account for @cianmanrun (ID 301593180). Creating a coin does not establish endorsement. No rewards are guaranteed.
+5. A user-controlled injected wallet approves any lookup table setup separately. This costs rent even if the final launch is cancelled. The final transaction combines Pump CreateV2, the fee configuration, permanent shares, optional zero-slippage SOL first buy and TDZ1 index memo. The mint key exists only in memory. The client simulates the exact transaction, decodes the returned sharing configuration and checks message bytes after signing. No wallet secrets are accepted.
+6. Launch history lists submitted signatures on this device and verifies finalized public transactions independently. Never retry a pending submission before checking Solscan. The index pages through 20 signatures at a time. A matching public memo alone is insufficient. A protocol-compatible transaction can be independently assembled outside this UI. The declared GitHub reference is not an endorsement.
+7. Check and distribute accrued creator fees from a verified receipt. The caller pays network fees, while Pump enforces destinations. Identity verification and withdrawals remain with Pump. Account balances above rent are global and cannot establish revenue from any one project. Trending uses Dexscreener volume for eligible SOL or USDC pools. Outreach verifies recipients and opens the user's mail client without background sending.
 
-## Scope
+## Operations
 
-This is a static Pages build. With approval it can call OpenRouter using a visitor's own credits. It does not host an autonomous agent, create tokens, trade, verify recipient ownership, distribute money, email developers or write to external repositories. A planning document is not a transaction. The public records start empty. Do not populate them with sample launches. The separate official-token treasury policy is a proposal. The live directory contains Zcash projects only. The previous generic directory remains in Git history.
+The site runs on GitHub Pages with Solana mainnet RPC failover. Public RPC, GitHub, Arweave and market providers can limit requests. Use a separate, low-balance wallet and inspect all transaction details. Browser data is neither encrypted nor account-specific. Keep secrets out of public records. Never clear pending receipts without saving them first. Automated trading and unattended AI commits are not enabled.
 
-Bookmarks, drafts and personal rooms use browser local storage, scoped by key (not encrypted or wallet-specific). Do not put secrets there. Disconnecting a wallet does not clear browser data. Clear it under Docs → Privacy & risk.
+The Refresh directory workflow refreshes public activity at 04:23 and 16:23 UTC, retaining prior records on incomplete responses. To list a project, run the workflow with a listing number, review the snapshot and independently verify the Zcash connection. Rerun with that number and its exact reviewed updated_at value. A change to the request invalidates that approval. Publication requires repository write and Pages build permissions.
+
+Rebuild chain and local patch tools with `npm ci` followed by `npm run build:chain`. Run `python tools/product_flow.py` for user-flow checks and `python tools/chain_smoke.py` for unsigned mainnet simulations using an existing public account solely as a simulation balance. These scripts never broadcast a transaction or upload artwork. A simulation cannot validate a future wallet popup, third-party upload, finalization or withdrawal.
 
 ## Development
 

@@ -2,7 +2,7 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>Todozzy helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
+<p>Todozzy helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and launch a Solana coin to fund the work.</p>
 <div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
 <div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="Todozzy, the crayon-faced coder, working on a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
@@ -36,7 +36,7 @@ const card = (p, q = "") => {
     ) || p.issues[0];
   return `<article class="project">${repoPreview(p)}<div class="row">${a(detail(p), repoID(p), "repo")}${fav(p)}</div><div class="tags"><span class="tag ${p.group}">${p.group}</span>${p.lang ? "<small>" + esc(p.lang) + "</small>" : ""}${star(p)}</div>
  ${i ? `<div class="issue">${ext(iLink(p, i), icon("circle-dot", 15) + (i.listing ? " Request #" : " Issue #") + i.num)}<p>${esc(i.title)}</p></div>` : `<p>${esc(p.desc)}</p>`}
- <div class="gitFacts">${icon("git-fork", 14)} ${p.forks} forks &middot; ${esc(p.license && p.license !== "NOASSERTION" ? p.license : "Check license")} &middot; ${ext(gh(p), "Source")}</div><div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
+ ${p.retainedAt?"<small>Retained snapshot · "+day(p.retainedAt)+"</small>":""}<div class="gitFacts">${icon("git-fork", 14)} ${p.forks} forks &middot; ${esc(p.license && p.license !== "NOASSERTION" ? p.license : "Check license")} &middot; ${ext(gh(p), "Source")}</div><div class="row cardfoot">${a(detail(p) + (i ? "?issue=" + i.num : ""), "View project " + icon("arrow-right", 15), "inline")}${i ? cta(link("launch", p, i.num), "Launch", "rocket", "mini") : ext(gh(p), "GitHub")}</div></article>`;
 };
 function directory(rows) {
   const title = "Explore projects";
@@ -175,13 +175,13 @@ const steps = [
   ],
   [
     "Launch a coin",
-    "Link the task to a proposed Pump.fun coin on Solana. Choose its name, artwork and developer recipients.",
+    "Link the task to a pump.fun coin on Solana. Choose its name, artwork and developer recipients.",
     "launch",
     "Launch a coin",
   ],
   [
     "Share the fees",
-    "The plan assigns 80% of creator fees to developers and 20% to AI costs. This only applies if the coin earns fees.",
+    "Each launch assigns 80% of creator fees to developers and 20% to AI costs. This only applies if the coin earns fees.",
     "docs#fees",
     "See the split",
   ],
@@ -201,10 +201,10 @@ const steps = [
 const process =
   () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How Todozzy works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
  <ol>${steps.map(([title, copy, page, action], j) => `<li><span class="stepNumber" aria-hidden="true">${j + 1}</span><div><h3>${title}</h3><p>${copy}</p>${a(!route && j === 0 ? "#projects" : !route && j === 2 ? "#funding" : page, action + " " + icon("arrow-right", 15), "inline")}</div></li>`).join("")}</ol>
- <p class="planNotice">You can prepare a coin and review code here today. Token launches and automatic payouts are not live.</p></section>`;
+ <p class="planNotice">Launches use Solana mainnet. GitHub account holders verify their identity with Pump to claim eligible rewards.</p></section>`;
 function homeEnd() {
   return (
-    `<section class="wrap section feeLab" id="funding"><div class="split"><div><h2>Where do the fees go?</h2><p>Try a different amount to see the proposed split. Only creator fees count, not the total value of trades.</p>
+    `<section class="wrap section feeLab" id="funding"><div class="split"><div><h2>Where do the fees go?</h2><p>Try a different amount to see the creator split. Only creator fees count, not the total value of trades.</p>
 <div class="actions"><label for="feeInput">Creator fees in SOL<input type="number" inputmode="decimal" min="0" step="any" id="feeInput" value="1"></label>${a("docs#fees", "Fee policy " + icon("arrow-right", 16), "inline")}</div></div>
 <div><div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div><output for="feeInput" id="feeReadout" aria-live="polite"></output></div></div></section>` +
     `<div class="yellow">${wrap(`<div class="row call"><div><h2>Building on Zcash?</h2><p>Share an open issue, a testing need or your next milestone.</p></div>${cta("developers", "List your project", "plus")}</div>`)}</div>`
