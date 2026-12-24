@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         def answer(req):
             req.fulfill(json={"content":base64.b64encode(json.dumps(data).encode()).decode()})
         page.route("https://api.github.com/repos/cianmanrun/Todozzy/contents/mint.json*", answer)
-        page.route("https://raw.githubusercontent.com/cianmanrun/Todozzy/runtime/mint.json*", lambda r:r.fulfill(json=data))
+        page.route("https://raw.githubusercontent.com/cianmanrun/Todozzy/**/mint*.json*", lambda r:r.fulfill(json=data))
         page.goto(base+route,wait_until="domcontentloaded")
         page.wait_for_function("document.documentElement.dataset.caRevision==='1700000000001'",timeout=8000)
         marker = page.evaluate("window.marker")

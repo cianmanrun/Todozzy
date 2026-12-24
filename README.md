@@ -54,12 +54,12 @@ The Pages source is the root of `main`. Commit generated HTML and `assets/site.j
 The only source of the official address is `mint.json` on the independent `runtime` branch of `cianmanrun/Todozzy`. Repository write access is required. Use Python 3.10+ and GitHub CLI authenticated for that repository. No credential or wallet key is used by the frontend. Confirm the exact mint before publishing. The CLI validates the address format only, not token identity or ownership.
 
 - `python tools/publish_ca.py show` reads the current record.
-- `python tools/publish_ca.py set <MINT>` updates the record with a compare-and-swap against its current GitHub blob. The full address is public and remains in Git history.
+- `python tools/publish_ca.py set <MINT>` updates the record with a fast-forward Git push against the latest runtime commit. The full address is public and remains in Git history.
 - `python tools/publish_ca.py clear` restores TBA.
 - `python tools/publish_ca.py ping` republishes the same value with a fresh revision to test delivery. Only use `init` when provisioning a brand new runtime branch.
 - `python tools/check_ca.py` checks desktop and mobile handling in Chrome with Playwright and intercepted records. It never writes to GitHub.
 
-Visible pages listen for revision hints from ntfy.sh. Hints never provide an address. The page reads the public GitHub Contents API, validates a 32-byte address or null, and ignores older revisions. It also checks the runtime branch via raw.githubusercontent.com every 30 seconds and rechecks when the tab returns or the network reconnects. Quotas, network latency and caches can delay updates. A failed read preserves the last good value in that tab. A fresh tab starts at TBA until the first verified source read. Never publish a test token on the production branch.
+Visible pages listen for revision hints from ntfy.sh. Hints never provide an address. The revision is used to fetch a versioned file from the fixed runtime branch to avoid stale cache entries. The page also checks the public GitHub Contents API, validates a 32-byte address or null, and ignores older revisions. It also checks the runtime branch via raw.githubusercontent.com every 30 seconds and rechecks when the tab returns or the network reconnects. Quotas, network latency and caches can delay updates. A failed read preserves the last good value in that tab. A fresh tab starts at TBA until the first verified source read. Never publish a test token on the production branch.
 
 Logos and artwork represent Todozzy. GitHub avatars and archived media belong to their respective owners. Bricolage Grotesque, DM Sans and Caveat are bundled under their accompanying OFL licenses. Lucide icons are distributed with `assets/lucide-license.txt`. Listed repositories do not imply participation or endorsement.
 

@@ -371,7 +371,7 @@ document.addEventListener(
 // Only GitHub can supply a CA. The public SSE channel is an invalidation hint.
 const addressApi = "https://api.github.com/repos/cianmanrun/Todozzy/contents/mint.json?ref=runtime";
 const addressRaw = "https://raw.githubusercontent.com/cianmanrun/Todozzy/runtime/mint.json";
-const addressStream = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5/sse";
+const addressStream = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5/sse?since=latest";
 function validMint(s) {
   if (typeof s !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
   const base58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
@@ -391,6 +391,7 @@ function watchAddress() {
         (data.ca !== null && !validMint(data.ca))) return;
     revision = data.revision;
     document.documentElement.dataset.caRevision = String(revision);
+    try { sessionStorage.setItem("todozzy:addressRevision", String(revision)); } catch {}
     if (config.ca === data.ca) return;
     config.ca = data.ca;
     // Leave the drawer, connected wallet, scroll and all form fields intact.
@@ -407,16 +408,19 @@ function watchAddress() {
         : "The official contract address has not been announced.";
     }
   }
-  async function read(api) {
+  async function read(api, expected = 0) {
     const controller = new AbortController();
     const deadline = setTimeout(() => controller.abort(), 4800);
     try {
-      const url = (api ? addressApi + "&" : addressRaw + "?") + "t=" + Date.now();
+      const url = expected
+        ? "https://raw.githubusercontent.com/cianmanrun/Todozzy/refs/heads/runtime/mint-" + expected + ".json"
+        : (api ? addressApi + "&" : addressRaw + "?") + "t=" + Date.now();
       const response = await fetch(url, { cache: "no-store", credentials: "omit",
         referrerPolicy: "no-referrer", signal: controller.signal });
       if (!response.ok) return false;
       const data = await response.json();
       const value = api ? JSON.parse(atob(data.content)) : data;
+      if (expected && value?.revision !== expected) return false;
       apply(value);
       return value?.revision === revision && revision > 0;
     } catch { return false; }
@@ -425,14 +429,18 @@ function watchAddress() {
   async function check(expected = 0) {
     if (document.hidden) return;
     lastCheck = Date.now();
+    if (expected && await read(false, expected)) return;
     if (!(await read(true))) await read(false);
     if (expected > revision && !document.hidden) {
       clearTimeout(retry);
-      retry = setTimeout(() => { if (expected > revision && !document.hidden) read(false); }, 1500);
+      retry = setTimeout(() => { if (expected > revision && !document.hidden) read(false, expected); }, 1500);
     }
   }
   function listen() {
     if (document.hidden || interval) return;
+    let cached = "";
+    try { cached = sessionStorage.getItem("todozzy:addressRevision") || ""; } catch {}
+    if (/^[0-9]{13}$/.test(cached) && Number(cached) > revision) read(false, Number(cached));
     check();
     // Avoid spending GitHub's unauthenticated API quota on periodic checks.
     interval = setInterval(() => { if (!document.hidden) read(false); }, 30000);
@@ -440,7 +448,7 @@ function watchAddress() {
     try {
       stream = new EventSource(addressStream);
       stream.onopen = () => {
-        if (Date.now() - lastCheck > 4000) read(false);
+        if (Date.now() - lastCheck > 4000) check();
       };
       stream.onmessage = e => {
         try {

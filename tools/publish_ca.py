@@ -43,20 +43,6 @@ def body(ca, previous=0):
     return {"ca": ca, "revision": version, "publishedAt": datetime.datetime.now(datetime.timezone.utc).isoformat()}
 
 
-def initialize(config):
-    remote = run("git", "remote", "get-url", "origin").removesuffix(".git")
-    if remote not in ("https://github.com/" + REPO, "git@github.com:" + REPO):
-        raise SystemExit("Unexpected origin")
-    if run("git", "ls-remote", "--heads", "origin", "refs/heads/runtime"):
-        raise SystemExit("Already initialized")
-    data = (json.dumps(config) + "\n").encode()
-    blob = run("git", "hash-object", "-w", "--stdin", data=data)
-    tree = run("git", "mktree", data=f"100644 blob {blob}\tmint.json\n".encode())
-    sha = run("git", "commit-tree", tree, "-m", "Initialize Todozzy address as unannounced")
-    run("git", "push", "origin", sha + ":refs/heads/runtime")
-    return sha
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -65,29 +51,41 @@ def main():
     commands.add_parser("set").add_argument("mint", type=address)
     args = parser.parse_args()
     ca = getattr(args, "mint", None)
+    if args.action == "show":
+        print(json.dumps(content(github(ENDPOINT + "?ref=runtime"))))
+        return
+    remote = run("git", "remote", "get-url", "origin").removesuffix(".git")
+    if remote not in ("https://github.com/" + REPO, "git@github.com:" + REPO):
+        raise SystemExit("Unexpected origin")
+    ref = "refs/heads/runtime"
+    parent = []
+    revision = 0
     if args.action == "init":
-        config = body(None)
-        sha = initialize(config)
+        if run("git", "ls-remote", "--heads", "origin", ref):
+            raise SystemExit("Already initialized")
     else:
-        file = github(ENDPOINT + "?ref=runtime")
-        previous = content(file)
-        if args.action == "show":
-            print(json.dumps(previous))
-            return
+        run("git", "fetch", "-q", "origin", ref)
+        head = run("git", "rev-parse", "FETCH_HEAD")
+        parent = ["-p", head]
+        previous = json.loads(run("git", "show", head + ":mint.json"))
+        revision = previous["revision"]
         if args.action == "ping":
             ca = previous["ca"]
-        config = body(ca, previous["revision"])
-        data = {"message": "Refresh Todozzy address" if ca else "Keep official address unannounced",
-                "content": base64.b64encode((json.dumps(config) + "\n").encode()).decode(),
-                "branch": "runtime", "sha": file["sha"]}
-        result = github("-X", "PUT", ENDPOINT, "--input", "-", data=json.dumps(data).encode())
-        sha = result["commit"]["sha"]
+    config = body(ca, revision)
+    file = "mint-%d.json" % config["revision"]
+    data = (json.dumps(config) + "\n").encode()
+    blob = run("git", "hash-object", "-w", "--stdin", data=data)
+    # Publish both forms in one fast-forward. Drop old aliases from the branch tip.
+    entries = "".join(f"100644 blob {blob}\t{name}\n" for name in (file, "mint.json"))
+    tree = run("git", "mktree", data=entries.encode())
+    sha = run("git", "commit-tree", tree, *parent, "-m", "Refresh Todozzy public address")
+    run("git", "push", "origin", sha + ":" + ref)
     start = time.monotonic()
     print("Published", sha, json.dumps(config), time.time(), flush=True)
     # Notification is untrusted. No address or credential goes to the signal service.
     try:
         req = urllib.request.Request(TOPIC, data=str(config["revision"]).encode(),
-                                     headers={"Content-Type": "text/plain", "Cache": "no"})
+                                     headers={"Content-Type": "text/plain", "Cache": "yes"})
         with urllib.request.urlopen(req, timeout=5) as response:
             print("Signal:", response.status, flush=True)
     except OSError:
@@ -95,9 +93,9 @@ def main():
     for delay in (0, 1, 2, 4):
         time.sleep(delay)
         try:
-            req = urllib.request.Request(f"https://api.github.com/{ENDPOINT}?ref=runtime&t={time.time_ns()}")
+            req = urllib.request.Request(f"https://raw.githubusercontent.com/{REPO}/refs/heads/runtime/{file}")
             with urllib.request.urlopen(req, timeout=5) as r:
-                if content(json.load(r)) == config:
+                if json.load(r) == config:
                     print("Public read-back OK after %.2fs" % (time.monotonic() - start))
                     return
         except (OSError, ValueError):
