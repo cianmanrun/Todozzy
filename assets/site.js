@@ -251,15 +251,11 @@ const menus = [
   ],
 ];
 function navigation() {
-  const ca =
-    config.ca && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(config.ca)
-      ? config.ca
-      : null;
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="Todozzy on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
   const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
-  sidebar(ca, social, githubLink);
+  sidebar(config.ca, social, githubLink);
   $("footer").innerHTML =
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
@@ -372,6 +368,105 @@ document.addEventListener(
   true,
 );
 
+// Only GitHub can supply a CA. The public SSE channel is an invalidation hint.
+const addressApi = "https://api.github.com/repos/cianmanrun/gitzec/contents/mint.json?ref=runtime";
+const addressRaw = "https://raw.githubusercontent.com/cianmanrun/gitzec/runtime/mint.json";
+const addressStream = "https://ntfy.sh/todozzy-962605c5c55344330ee8537884a5/sse";
+function validMint(s) {
+  if (typeof s !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
+  const base58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  let value = 0n;
+  for (const c of s) value = value * 58n + BigInt(base58.indexOf(c));
+  return value > 0n && Math.ceil(value.toString(2).length / 8) + s.match(/^1*/)[0].length === 32;
+}
+function addressChip(ca) {
+  if (!validMint(ca)) return '<span class="ca">CA: TBA</span>';
+  return '<button type="button" class="ca" title="Copy ' + ca + '" aria-label="Copy Todozzy contract address ' + ca +
+    '" data-copy="' + ca + '">CA · ' + ca.slice(0, 4) + '…' + ca.slice(-4) + ' ' + icon("copy", 14) + '</button>';
+}
+function watchAddress() {
+  let revision = 0, stream, interval, retry, lastHint = 0, lastCheck = 0;
+  function apply(data) {
+    if (!Number.isSafeInteger(data?.revision) || data.revision <= revision ||
+        (data.ca !== null && !validMint(data.ca))) return;
+    revision = data.revision;
+    document.documentElement.dataset.caRevision = String(revision);
+    if (config.ca === data.ca) return;
+    config.ca = data.ca;
+    // Leave the drawer, connected wallet, scroll and all form fields intact.
+    $$("#header .ca").forEach(el => {
+      const focused = el === document.activeElement;
+      const parent = el.parentElement;
+      el.outerHTML = addressChip(config.ca);
+      if (focused) parent.querySelector("button.ca")?.focus({ preventScroll: true });
+    });
+    const line = $("#officialAddress");
+    if (line) {
+      line.innerHTML = config.ca
+        ? 'Official Solana contract address · <a class="inline break" target="_blank" rel="noopener noreferrer" href="https://solscan.io/token/' + config.ca + '">' + config.ca + '</a> ' + addressChip(config.ca)
+        : "The official contract address has not been announced.";
+    }
+  }
+  async function read(api) {
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 4800);
+    try {
+      const url = (api ? addressApi + "&" : addressRaw + "?") + "t=" + Date.now();
+      const response = await fetch(url, { cache: "no-store", credentials: "omit",
+        referrerPolicy: "no-referrer", signal: controller.signal });
+      if (!response.ok) return false;
+      const data = await response.json();
+      const value = api ? JSON.parse(atob(data.content)) : data;
+      apply(value);
+      return value?.revision === revision && revision > 0;
+    } catch { return false; }
+    finally { clearTimeout(deadline); }
+  }
+  async function check(expected = 0) {
+    if (document.hidden) return;
+    lastCheck = Date.now();
+    if (!(await read(true))) await read(false);
+    if (expected > revision && !document.hidden) {
+      clearTimeout(retry);
+      retry = setTimeout(() => { if (expected > revision && !document.hidden) read(false); }, 1500);
+    }
+  }
+  function listen() {
+    if (document.hidden || interval) return;
+    check();
+    // Avoid spending GitHub's unauthenticated API quota on periodic checks.
+    interval = setInterval(() => { if (!document.hidden) read(false); }, 30000);
+    if (!window.EventSource) return;
+    try {
+      stream = new EventSource(addressStream);
+      stream.onopen = () => {
+        if (Date.now() - lastCheck > 4000) read(false);
+      };
+      stream.onmessage = e => {
+        try {
+          const hint = JSON.parse(e.data).message;
+          if (!/^[0-9]{13}$/.test(hint) || Number(hint) <= revision ||
+              Date.now() - lastHint < 2500) return;
+          lastHint = Date.now();
+          check(Number(hint));
+        } catch { /* Ignore malformed hints. */ }
+      };
+    } catch { /* Polling remains active. */ }
+  }
+  function stop() {
+    clearTimeout(retry);
+    clearInterval(interval);
+    interval = null;
+    stream?.close();
+    stream = null;
+  }
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : listen());
+  window.addEventListener("pagehide", stop);
+  window.addEventListener("pageshow", listen);
+  window.addEventListener("online", () => { stop(); listen(); });
+  listen();
+}
+
 const sidebarIcons = ["search", "coins", "bot", "code-xml", "book-open"];
 function sidebar(ca, social, githubLink) {
   const current =
@@ -385,9 +480,7 @@ function sidebar(ca, social, githubLink) {
     <div id="menu${i}" class="subnav" ${active ? "" : "hidden"}>${items.map(([to, l]) => `<a href="${url(to)}" ${to === current ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</div></div>`;
     })
     .join("");
-  const address = ca
-    ? `<button class="ca" title="Copy ${ca}" data-copy="${ca}">CA · ${ca.slice(0, 4)}…${ca.slice(-4)} ${icon("copy", 14)}</button>`
-    : '<span class="ca">CA: TBA</span>';
+  const address = addressChip(ca);
   $("#header").innerHTML =
     `<div class="mobilebar"><button id="hamburger" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">${icon("menu", 24)}</button>${brand()}<div class="mobiletools">${address}${social}<button type="button" aria-label="Connect wallet" id="mobileWallet">${icon("wallet", 18)}</button></div></div>
  <div id="scrim" hidden></div>
@@ -3401,7 +3494,7 @@ function documentation() {
  <h3>AI and API costs</h3><p>The remaining 20% goes to the Pump GitHub rewards account for @cianmanrun (ID 301593180) to support AI operations. A fee allocation alone cannot prove that any of those tasks happened.</p>
  <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. Exporting a brief does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
- ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
+ ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p><span id="officialAddress" aria-live="polite">The official contract address has not been announced.</span> The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
  ${doc(
    "launch",
    "Before a wallet signs",
@@ -3420,7 +3513,7 @@ function documentation() {
    "privacy",
    "Privacy and risk",
    `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. Todozzy does not currently convert rewards into ZEC.</p>
- <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local Todozzy data</button>`,
+ <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. The official address comes from the Todozzy repository. A connection to ntfy.sh receives public update signals only. It does not receive your wallet address or drafts. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local Todozzy data</button>`,
  )}
  ${doc("questions", "Frequently asked questions", questions())}
  </div></div>`)
@@ -3685,7 +3778,9 @@ async function start() {
     const p=projects.find(p=>p.name===room.repo);
     if(p&&!p.issues.some(i=>String(i.num)===String(room.issue)))p.issues.push({num:Number(room.issue),title:room.task,labels:[]});
   }
+  config.ca = null; // Only the separate runtime branch can publish an address.
   navigation();
+  watchAddress();
   const main = $("#main");
   if (!route) {
     main.innerHTML = hero() + process() + directory(projects) + homeEnd();

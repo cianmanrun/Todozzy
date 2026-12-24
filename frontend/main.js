@@ -18,7 +18,9 @@ async function start() {
     const p=projects.find(p=>p.name===room.repo);
     if(p&&!p.issues.some(i=>String(i.num)===String(room.issue)))p.issues.push({num:Number(room.issue),title:room.task,labels:[]});
   }
+  config.ca = null; // Only the separate runtime branch can publish an address.
   navigation();
+  watchAddress();
   const main = $("#main");
   if (!route) {
     main.innerHTML = hero() + process() + directory(projects) + homeEnd();

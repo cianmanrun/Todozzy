@@ -161,15 +161,11 @@ const menus = [
   ],
 ];
 function navigation() {
-  const ca =
-    config.ca && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(config.ca)
-      ? config.ca
-      : null;
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="Todozzy on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
   const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
-  sidebar(ca, social, githubLink);
+  sidebar(config.ca, social, githubLink);
   $("footer").innerHTML =
     `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;

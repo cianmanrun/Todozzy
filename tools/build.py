@@ -51,5 +51,5 @@ for route,title in pages.items():
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')
 
-order=['icons','core','sidebar','showcase','listings','discovery','studio','settlement','source','models','runner','review','workbench','community','main']
+order=['icons','core','address','sidebar','showcase','listings','discovery','studio','settlement','source','models','runner','review','workbench','community','main']
 P('assets/site.js').write_text('\n'.join(P('frontend/'+n+'.js').read_text(encoding='utf8') for n in order),encoding='utf8',newline='\n')

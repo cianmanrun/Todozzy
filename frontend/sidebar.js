@@ -11,9 +11,7 @@ function sidebar(ca, social, githubLink) {
     <div id="menu${i}" class="subnav" ${active ? "" : "hidden"}>${items.map(([to, l]) => `<a href="${url(to)}" ${to === current ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</div></div>`;
     })
     .join("");
-  const address = ca
-    ? `<button class="ca" title="Copy ${ca}" data-copy="${ca}">CA · ${ca.slice(0, 4)}…${ca.slice(-4)} ${icon("copy", 14)}</button>`
-    : '<span class="ca">CA: TBA</span>';
+  const address = addressChip(ca);
   $("#header").innerHTML =
     `<div class="mobilebar"><button id="hamburger" aria-controls="nav" aria-label="Open navigation" aria-expanded="false">${icon("menu", 24)}</button>${brand()}<div class="mobiletools">${address}${social}<button type="button" aria-label="Connect wallet" id="mobileWallet">${icon("wallet", 18)}</button></div></div>
  <div id="scrim" hidden></div>
