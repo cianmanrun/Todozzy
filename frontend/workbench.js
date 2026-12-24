@@ -36,7 +36,7 @@ function pilotStory() {
  <p>See how four roles work together on a real GitHub issue. A human reviews the draft and the original project decides whether to accept it.</p>
  <div class="folio"><div class="roleRail">${walkthrough.map(([name, action, , , ic], j) => `<button data-phase="${j}" aria-pressed="${j === 0}">${icon(ic, 21)}<span>${name}<small>${action}</small></span></button>`).join("")}</div>
  <div class="caseLeaf">${label("Zcash Grant System &nbsp; / &nbsp; #503")}<h3>A broken link in a payment email</h3><div id="caseText" aria-live="polite"></div>
- <div class="row caseActions">${cta("workbench", "Inspect the patch", "arrow-right", "mini")}<button id="phaseNext" class="inline"></button></div></div></div></section>`,
+ <div class="row caseActions">${cta("workbench#proof", "Inspect the patch", "arrow-right", "mini")}<button id="phaseNext" class="inline"></button></div></div></div></section>`,
     "pilot",
   );
 }
@@ -157,16 +157,17 @@ function workbench() {
     const sample = p.name === sampleRepo && i.num === sampleIssue && !i.listing;
     const key = p.name + "#" + i.num,
       room = get("rooms", {})[key] || {};
-    view.innerHTML = `<div class="benchTitle">${label((i.listing ? "Developer request" : "GitHub issue") + " #" + i.num)}<h2>${esc(i.title)}</h2></div>
+    view.innerHTML = `<div class="benchTitle">${label((i.listing ? "Developer request" : "GitHub issue") + " #" + i.num)}<h2>${esc(i.title)}</h2><button class="inline" id="jumpAI">${icon("bot")} Choose models &amp; run</button></div>
  <div class="benchGrid"><div>
- ${sample ? '<section id="proof" class="panel">Loading patch evidence…</section>' : ""}
  ${panel(
    "Draft with AI",
-   `<p>Choose a role and add a short, public code excerpt or your review notes. Drafts run on supported devices. No code is executed or posted.</p>
- <div class="pills rolePills">${roles.map(([r], n) => `<button data-job="${n}" aria-pressed="${n === 0}">${r}</button>`).join("")}</div>
- <p id="jobHelp"></p>${textArea("context", "Code or task context", room.proof || "", 'maxlength="6000" placeholder="Paste relevant public code. Leave out secrets."')}
- <div class="actions"><button id="draft" class="btn black" disabled>Checking device…</button><button class="btn cream" id="copyJob">Copy prompt</button></div><p role="status" class="fine" id="device"></p><div id="drafts"></div><details id="importPanel"><summary>Bring a draft from another assistant</summary>${textArea("externalDraft", "Paste the response for the selected role", "", "maxlength=20000")}<button id="importDraft" class="btn mini">Save external draft</button><p class="fine">Saved on this device and included in your export. This replaces the selected role's draft.</p></details>`,
+   `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. GitZec never executes a patch or posts to GitHub.</p>
+ <div id="modelRoles" class="pills rolePills">${roles.map(([r], n) => `<button data-job="${n}" aria-pressed="${n === 0}">${r}</button>`).join("")}</div>
+ <p id="jobHelp"></p>${cloudAI.controls()}${textArea("context", "Code or task context", room.proof || "", 'maxlength="6000" placeholder="Paste relevant public code. Leave out secrets."')}
+ <div class="contextTools"><button class="inline" id="pullIssue">Load issue text</button>${sample ? '<button class="inline" id="loadSource">Use #503 source</button>' : ""}</div>
+ <div class="actions aiActions"><button id="draft" class="btn black">Run role</button><button id="runTeam" class="btn cream">Run all four</button><button id="copyJob" class="inline">Copy prompt</button><button id="stopAI" class="btn cream" hidden>Stop</button></div><p role="status" class="fine" id="device"></p><div id="teamReport"></div><div id="drafts"></div><details id="importPanel"><summary>Bring a draft from another assistant</summary>${textArea("externalDraft", "Paste the response for the selected role", "", "maxlength=20000")}<button id="importDraft" class="btn mini">Save external draft</button><p class="fine">Saved on this device and included in your export. This replaces the selected role's draft.</p></details>`,
  )}
+ ${sample ? '<section id="proof" class="panel">Loading patch evidence…</section>' : ""}
  ${panel(
    "Code review & GitHub checks",
    `<p>Attach a public pull request from this repository to inspect its changes. A matching repository alone doesn’t prove it fixes this issue. This device keeps the last five distinct updates for this task.</p>
@@ -184,6 +185,10 @@ function workbench() {
  )}
  ${panel("Next steps", `<p>${esc(room.task || i.title)}</p><div class="benchLinks">${cta(link("rooms", p, i.num), "Project room", "arrow-right", "mini")}${a(link("launch", p, i.num), "Launch a coin", "inline")}${a("developers", "Propose the next task", "inline")}${sample ? "" : a("workbench", "See the #503 patch", "inline")}</div>`)}
  </aside></div>`;
+    $("#jumpAI").onclick = () => {
+      $("#modelRoles").closest("section").scrollIntoView({ block: "start" });
+      $("#roleModel").focus({ preventScroll: true });
+    };
     if (sample) pilotEvidence($("#proof"), p);
     const task = {
       repo: p.name,
@@ -194,6 +199,50 @@ function workbench() {
       example: sample
         ? new URL(root + "data/grant503.json", location.href).href
         : undefined,
+    };
+    const ctx = $("#context");
+    function putText(value) {
+      if (!ctx.isConnected || ctx.disabled) return;
+      if (
+        ctx.value &&
+        ctx.value !== value &&
+        !confirm("Replace the current task context?")
+      )
+        return;
+      ctx.value = value.slice(0, 6000);
+      ctx.focus();
+      if (value.length > 6000) toast("Using only the first 6,000 characters.");
+    }
+    if (sample)
+      $("#loadSource").onclick = async () => {
+        try {
+          const d = await json("grant503");
+          const baseline = d.patch
+            .split("\n")
+            .filter((s) => s.startsWith(" "))
+            .map((s) => s.slice(1))
+            .join("\n")
+            .trim();
+          putText(
+            `${d.path} @ ${d.sha}\n${baseline}\n\nReported input: ${d.cases[0].value}\nExpected URL: ${d.cases[0].expected}`,
+          );
+        } catch {
+          toast("Source unavailable. Try again.");
+        }
+      };
+    $("#pullIssue").onclick = async (e) => {
+      const button = e.currentTarget;
+      button.disabled = true;
+      try {
+        const issue = await github(
+          (i.listing ? "cianmanrun/gitzec" : p.name) + "/issues/" + i.num,
+        );
+        putText(issue.title + "\n" + (issue.body || "No issue description."));
+      } catch (e) {
+        toast(e.message);
+      } finally {
+        button.disabled = false;
+      }
     };
     const stopAI = localDrafts(task, room);
     const stopPR = observePR(task, p);

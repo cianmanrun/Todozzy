@@ -245,7 +245,7 @@ function agents() {
         : cta("agents/research", "Research workspace", "search") +
             cta("workbench", "AI workbench", "bot", "cream"),
     ) +
-    wrap(`<div class="columns"><form id="form">${panel("01 · Research brief", input("agent", "Agent name", "My research agent", d.agent || "Zcash scout", 'required maxlength="60"') + input("task", "Search name, issue or label", "Try wallet, sync or test", p?.name ?? d.task) + `<div class="duo"><label>Category${select("group", modes, p?.group || d.group)}</label>${input("min", "Minimum stars", "0", d.min || "0", 'type="number" min="0"')}</div>${input("max", "Maximum stars · optional", "Any", d.max, 'type="number" min="0"')}${textArea("purpose", "Research objective", i?.title || d.purpose || "Find one small, reproducible issue with a clear acceptance test.")}<label>Preferred model provider for handoff${select("model", ["No preference", "OpenAI", "Anthropic", "Google", "Qwen", "DeepSeek", "Local model"], d.model)}</label><p class="fine">Matching uses text and GitHub metadata in this browser. Your provider choice is attached to the brief. No model is called here.</p>`)}
+    wrap(`<div class="columns"><form id="form">${panel("01 · Research brief", input("agent", "Agent name", "My research agent", d.agent || "Zcash scout", 'required maxlength="60"') + input("task", "Search name, issue or label", "Try wallet, sync or test", p?.name ?? d.task) + `<div class="duo"><label>Category${select("group", modes, p?.group || d.group)}</label>${input("min", "Minimum stars", "0", d.min || "0", 'type="number" min="0"')}</div>${input("max", "Maximum stars · optional", "Any", d.max, 'type="number" min="0"')}${textArea("purpose", "Research objective", i?.title || d.purpose || "Find one small, reproducible issue with a clear acceptance test.")}${studioModels()}`)}
  ${
    !research
      ? panel(
@@ -329,6 +329,9 @@ function agents() {
         " SOL before fees.";
     return filtered.map((p) => gh(p));
   }
+  $("#resetModels").onclick = () => {
+    $$("[data-model-index]").forEach((el) => (el.value = "auto"));
+  };
   $("#form").oninput = match;
   match();
   $("#form").onsubmit = (e) => {
@@ -346,6 +349,7 @@ function agents() {
       return toast("Check the take-profit order and values.");
     if (Number(d.buy) * Number(d.count) > Number(d.budget) + 1e-10)
       return toast("Combined first buys exceed the budget.");
+    saveModels(roles.map(([name]) => d["model" + name]));
     save(research ? "search" : "agent", d);
     if (e.submitter.id === "brief")
       download("gitzec-agent", { ...d, projects: match(), mode: "plan only" });

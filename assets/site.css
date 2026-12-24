@@ -2916,3 +2916,177 @@ body {
 .heroArt.glReady img {
   visibility: hidden;
 }
+
+/* Model routing and approval */
+.routing {
+  padding: 0;
+  margin: 23px 0 0;
+  border: 0;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.routing legend {
+  font: 800 21px/1.2 Grotesque;
+  padding: 0 12px 0 0;
+}
+.routeGrid,
+.modelBar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.routeGrid label,
+.modelBar label {
+  margin: 0;
+  min-width: 0;
+}
+.routeGrid select,
+.modelBar select {
+  font-size: 15px;
+  padding: 11px 6px;
+  text-overflow: ellipsis;
+}
+.routing .inline {
+  margin: 15px 0;
+}
+.modelBar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+#roleName {
+  color: inherit;
+}
+#access {
+  font-size: 14px;
+  min-height: 46px;
+  padding: 10px 13px;
+}
+#routeHint,
+#device {
+  margin: 9px 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+#device:empty {
+  display: none;
+}
+#jumpAI {
+  margin-top: 14px;
+}
+.bench .aiActions {
+  gap: 14px;
+}
+.bench .aiActions .btn {
+  padding-inline: 15px;
+}
+.aiReview summary,
+.connectAI summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+}
+.aiReview summary span {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+.aiReview summary::before,
+.connectAI summary::before {
+  content: "+";
+  font-weight: 800;
+}
+.aiReview details[open] summary::before,
+.connectAI details[open] summary::before {
+  content: "−";
+}
+.aiReview summary span {
+  margin-left: auto;
+}
+.aiReview .agentText {
+  max-height: 220px;
+  overflow-wrap: anywhere;
+}
+.connectAI form,
+.connectAI details p {
+  margin-top: 16px;
+}
+.connectAI .fine,
+.aiReview .fine {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.runLog {
+  margin: 12px 0 20px;
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+}
+.runLog > div {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 7px 0;
+}
+.runLog b {
+  background: #ffedb6;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+#drafts h3 {
+  font-size: 19px;
+  line-height: 1.25;
+}
+@media (max-width: 1210px) and (min-width: 981px), (max-width: 720px) {
+  .routeGrid,
+  .modelBar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modelBar .btn {
+    justify-self: start;
+  }
+  .runLog > div {
+    font-size: 13px;
+    grid-template-columns: 65px 1fr auto;
+  }
+}
+
+.contextTools {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin: 0 0 19px;
+}
+.contextTools button {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#modelRoles,
+#proof,
+.bench .panel:has(#modelRoles) {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 590px) {
+  #modelRoles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #modelRoles button {
+    display: flex;
+    justify-content: center;
+  }
+  #draft,
+  #runTeam {
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .bench .actions.aiActions {
+    gap: 12px;
+  }
+}

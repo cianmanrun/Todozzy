@@ -56,12 +56,13 @@ async function start() {
   if (location.hash)
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-start().catch((e) => {
-  console.error(e);
-  $("#main").innerHTML = blank(
-    "Could not open this page",
-    "Check the connection and try loading again.",
-    a("", "Return home", "btn black") +
-      ' <button onclick="location.reload()" class="btn cream">Retry</button>',
-  );
-});
+if (!aiReturn())
+  start().catch((e) => {
+    console.error(e);
+    $("#main").innerHTML = blank(
+      "Could not open this page",
+      "Check the connection and try loading again.",
+      a("", "Return home", "btn black") +
+        ' <button onclick="location.reload()" class="btn cream">Retry</button>',
+    );
+  });

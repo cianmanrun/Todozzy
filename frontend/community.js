@@ -28,7 +28,7 @@ function documentation() {
    "What GitZec does",
    `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
  <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
- <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, draft changes on supported devices, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, hosted AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
+ <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, choose cloud or on-device models for four roles, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, unattended AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
  <p>Start with ${a("explore", "the directory")}, open an issue and check the discussion. A useful first milestone should fit into one reviewable pull request.</p>`,
  )}
  ${doc(
@@ -78,7 +78,7 @@ function documentation() {
    "privacy",
    "Privacy and risk",
    `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. GitZec does not currently convert rewards into ZEC.</p>
- <p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local GitZec data</button>`,
+ <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local GitZec data</button>`,
  )}
  ${doc("questions", "Frequently asked questions", questions())}
  </div></div>`)
@@ -217,6 +217,7 @@ function community() {
       );
       $("#confirmClear").onclick = () => {
         [
+          "routing",
           "rooms",
           "launch",
           "agent",

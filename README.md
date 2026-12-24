@@ -13,7 +13,7 @@ GitZec is an independent frontend for exploring Zcash repositories, preparing co
 
 ## Scope
 
-This is a static Pages build. It does not run hosted models, create tokens, trade, verify recipient ownership, distribute money, email developers or write to external repositories. A planning document is not a transaction. The public records start empty. Do not populate them with sample launches. The separate official-token treasury policy is a proposal. The live directory contains Zcash projects only. The previous generic directory remains in Git history.
+This is a static Pages build. With approval it can call OpenRouter using a visitor's own credits. It does not host an autonomous agent, create tokens, trade, verify recipient ownership, distribute money, email developers or write to external repositories. A planning document is not a transaction. The public records start empty. Do not populate them with sample launches. The separate official-token treasury policy is a proposal. The live directory contains Zcash projects only. The previous generic directory remains in Git history.
 
 Bookmarks, drafts and personal rooms use browser local storage, scoped by key (not encrypted or wallet-specific). Do not put secrets there. Disconnecting a wallet does not clear browser data. Clear it under Docs → Privacy & risk.
 
@@ -67,6 +67,12 @@ python tools/bench_flow.py
 
 The browser test uses Playwright, Chrome and a public GitHub PR. Anonymous GitHub rate limits apply. The UI independently replays the input/output cases in JavaScript. Neither check runs the full grant application.
 
-Open /workbench/ or select a task on a project. On devices with the [browser Prompt API](https://developer.chrome.com/docs/ai/prompt-api), a role can generate an English draft after a user action. The browser may need to download a model. Other browsers can export prompts and import external drafts. Inspect all text before sharing it with an assistant. Treat suggested changes as untrusted. Never include credentials or private code.
+Open /workbench/ or select a task on a project. Set role defaults in /agents/ or change them directly in the workbench. Connect via [OpenRouter PKCE](https://openrouter.ai/docs/guides/overview/auth/oauth) or a dedicated OpenRouter inference key with a low limit. Only the current page holds credentials. This app never asks for an OpenAI, Anthropic, Google, DeepSeek or Alibaba account key. Do not enter secrets in the task text. A disconnected provider key remains valid until expiry or revocation at OpenRouter.
+
+Cloud Auto maps Scout to Gemini, Builder to Claude, Reviewer to GPT and Steward to DeepSeek. The menu also supports Qwen and OpenRouter's free router. Check the resolved model before approving. Without a connected account Auto prefers the browser model when supported. Explicit choices never fall back to other paid models. For a team run, each role gets the original context plus up to 6,000 characters of the preceding reply. Inspect prompts before sending. Drafts include model and usage when returned by the provider. A stop or a network interruption cannot undo charges for work already submitted. The workbench never commits or executes generated text.
+
+Run `python tools/model_flow.py` for isolated provider and authorization tests, and `node tools/test_sponsor.mjs` for the optional project gateway. These tests use test responses without spending credits. [Project sponsorship](sponsor/README.md) is disabled by default.
+
+Local inference. On devices with the [browser Prompt API](https://developer.chrome.com/docs/ai/prompt-api), a role can generate an English draft after a user action. The browser may need to download a model. Other browsers can export prompts and import external drafts. Inspect all text before sharing it with an assistant. Treat suggested changes as untrusted. Never include credentials or private code.
 
 Inspect a PR to see the first 30 files and up to 100 check runs for the head commit. Changes from GitHub can be passed to Reviewer as a text excerpt. Watching is opt-in every five minutes while the workbench tab is visible and ends on navigation. The last five differing PR summaries and per-role drafts are local to the selected issue. Export includes those drafts. Clear them individually or through the privacy controls. Only humans submit changes and upstream maintainers control acceptance.

@@ -187,9 +187,9 @@ const steps = [
   ],
   [
     "Build with AI",
-    "Use AI to investigate the issue, draft code and suggest tests. Review the changes and run the tests yourself.",
+    "Choose a model for each role or use Auto. AI drafts a fix and suggests tests. You check the code and run the tests.",
     "workbench",
-    "See a real fix",
+    "Open AI workbench",
   ],
   [
     "Get it reviewed",

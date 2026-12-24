@@ -39,7 +39,7 @@ with sync_playwright() as pw:
     t.click("#clearNote")
     t.click('[data-job="1"]')
     expect(t.locator("#jobHelp")).to_contain_text("smallest")
-    print('AI device:',t.inner_text('#device'))
+    print('AI route:',t.inner_text('#routeHint'))
     t.fill('#pullInput','https://github.com/other/project/pull/1')
     t.click('#inspect')
     expect(t.locator('#prStatus')).to_contain_text('Enter a pull request from')
