@@ -27,6 +27,7 @@ async def run():
                 path=q.get_nowait()
                 try:
                     r=await t.goto(base+path,wait_until='domcontentloaded',timeout=18000)
+                    if 'loading todozzy' in (await r.text()).lower():failures.add((path,'Startup label in HTML'))
                     await t.wait_for_selector('header .brand:visible', timeout=14000)
                     body=await t.locator('main').inner_text()
                     if len(body)<115 or 'Could not open this page' in body: failures.add((path,'Missing content: '+body[:75]))
