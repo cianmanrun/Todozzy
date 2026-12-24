@@ -2,9 +2,9 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
+<p>Todozzy helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
 <div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
-<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
+<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="Todozzy, the crayon-faced coder, working on a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
   "Wallets",
@@ -199,7 +199,7 @@ const steps = [
   ],
 ];
 const process =
-  () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How GitZec works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
+  () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How Todozzy works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
  <ol>${steps.map(([title, copy, page, action], j) => `<li><span class="stepNumber" aria-hidden="true">${j + 1}</span><div><h3>${title}</h3><p>${copy}</p>${a(!route && j === 0 ? "#projects" : !route && j === 2 ? "#funding" : page, action + " " + icon("arrow-right", 15), "inline")}</div></li>`).join("")}</ol>
  <p class="planNotice">You can prepare a coin and review code here today. Token launches and automatic payouts are not live.</p></section>`;
 function homeEnd() {

@@ -2872,7 +2872,7 @@ body {
     margin-top: 7px;
   }
   .journeyHead h2 {
-    font-size: 30px;
+    font-size: clamp(23px, 6.5vw, 30px);
   }
   .journeyHead .inline {
     font-size: 14px;

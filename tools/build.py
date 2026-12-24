@@ -23,13 +23,13 @@ for route,title in pages.items():
 <html lang="en" data-root="{root}" data-route="{pr}" data-project="{escape(route.removeprefix('project/'))}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} · GitZec</title>
+<title>{escape(title)} · Todozzy</title>
 <meta name="description" content="Find open issues, plan a Solana community coin and follow the work behind open-source Zcash projects.">
 <meta name="theme-color" content="#fffaf0">
-<meta property="og:title" content="GitZec | {escape(title)}">
+<meta property="og:title" content="Todozzy | {escape(title)}">
 <meta property="og:description" content="Explore real Zcash work on GitHub, plan community funding and check pull requests.">
-<meta property="og:image" content="https://cianmanrun.github.io/gitzec/assets/gitZec.png">
-<link rel="icon"  href="{root}assets/gitZec.png">
+<meta property="og:image" content="https://cianmanrun.github.io/gitzec/assets/todozzy.png">
+<link rel="icon"  href="{root}assets/todozzy.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="{root}fonts/bricolage-grotesque.woff2">
 <link rel="stylesheet" href="{root}assets/site.css">
 {f'<link rel="preload" as="image" href="{root}assets/mascot-poster.webp">' if not route else ''}
@@ -38,9 +38,9 @@ for route,title in pages.items():
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header id="header"></header>
-<main id="main"><div class="loading">Loading GitZec…</div></main>
+<main id="main"><div class="loading">Loading Todozzy…</div></main>
 <footer></footer><dialog id="modal"></dialog><div id="toast" role="status"></div>
-<noscript>GitZec needs JavaScript to search the project directory. <a href="https://github.com/zcash">Browse Zcash on GitHub</a></noscript>
+<noscript>Todozzy needs JavaScript to search the project directory. <a href="https://github.com/zcash">Browse Zcash on GitHub</a></noscript>
 </body></html>
 ''',encoding='utf8',newline='\n')
 print(len(pages),'routes')

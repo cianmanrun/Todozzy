@@ -81,7 +81,7 @@ with sync_playwright() as pw:
  expect(t.locator('#artStatus')).to_have_text('No file selected')
  with t.expect_file_chooser() as pick:
   t.click('#pickArtwork')
- pick.value.set_files('assets/gitZec.png')
+ pick.value.set_files('assets/todozzy.png')
  expect(t.locator('#artStatus')).to_contain_text('PNG')
  assert t.locator('footer .footerSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
  t.wait_for_selector('#preview img')

@@ -4,7 +4,7 @@ const navDocs = [
   ["roles", "AI team"],
   ["missions", "Community missions"],
   ["fees", "Project coin fees"],
-  ["treasury", "GitZec treasury"],
+  ["treasury", "Todozzy treasury"],
   ["launch", "Launching on Solana"],
   ["outreach", "Developer invitations"],
   ["verify", "Verification"],
@@ -16,7 +16,7 @@ function documentation() {
     `<section class="panel article" id="${id}">${label("Chapter " + String(navDocs.findIndex((n) => n[0] === id) + 1).padStart(2, "0"))}<h2>${title}</h2>${body}</section>`;
   return (
     intro(
-      "GitZec guide",
+      "Todozzy guide",
       "From a GitHub issue to a release.",
       "How a community coin can help fund open-source Zcash development, who controls the work and how to check the result.",
       cta("explore", "Choose a project") +
@@ -25,7 +25,7 @@ function documentation() {
     wrap(`<div class="columns docs"><aside class="stick">${panel("Contents", '<div class="toc">' + navDocs.map(([id, title]) => `<a href="#${id}">${title}</a>`).join("") + "</div>")}</aside><div>
  ${doc(
    "start",
-   "What GitZec does",
+   "What Todozzy does",
    `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
  <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
  <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, choose cloud or on-device models for four roles, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, unattended AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
@@ -55,11 +55,11 @@ function documentation() {
    "fees",
    "Where creator fees would go",
    `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
- <p>GitZec proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
+ <p>Todozzy proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
  <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
  <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
- ${doc("treasury", "The separate GitZec token", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
+ ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
  ${doc(
    "launch",
    "Before a wallet signs",
@@ -77,8 +77,8 @@ function documentation() {
  ${doc(
    "privacy",
    "Privacy and risk",
-   `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. GitZec does not currently convert rewards into ZEC.</p>
- <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local GitZec data</button>`,
+   `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. Todozzy does not currently convert rewards into ZEC.</p>
+ <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local Todozzy data</button>`,
  )}
  ${doc("questions", "Frequently asked questions", questions())}
  </div></div>`)
@@ -104,7 +104,7 @@ const questions = () =>
     ],
     [
       "Can I remove my listing?",
-      "Open a correction request on the GitZec repository and include a public way to confirm your link to the project. Never include account secrets.",
+      "Open a correction request on the Todozzy repository and include a public way to confirm your link to the project. Never include account secrets.",
     ],
   ]
     .map((t) => faq(...t))
@@ -230,7 +230,7 @@ function community() {
         for (const k of Object.keys(localStorage))
           if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes."))
             localStorage.removeItem(k);
-        toast("Local GitZec data removed");
+        toast("Local Todozzy data removed");
       };
     };
     return;
@@ -276,10 +276,10 @@ function community() {
       intro(
         "For GitHub developers",
         "Found your work here?",
-        "Check the GitZec directory for confirmed creator-fee routes naming an individual GitHub account.",
+        "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. GitZec never asks for a key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit = (e) => {
       e.preventDefault();
@@ -297,7 +297,7 @@ function community() {
                 `<p>${esc(c.name)} · ${ext("https://solscan.io/token/" + enc(c.mint), "Check mint")}</p>`,
             )
             .join("") ||
-          `<p class="note">No confirmed GitZec routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
+          `<p class="note">No confirmed Todozzy routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
     };
     return;
   }

@@ -6,8 +6,8 @@ from previews import cache
 
 
 def read_request(number,ticket):
-    if 'pull_request' in ticket or not ticket['title'].startswith('GitZec listing: ') or ticket['state']!='open':
-        raise ValueError('Expected an open GitZec listing request.')
+    if 'pull_request' in ticket or not ticket['title'].startswith(('Todozzy listing: ', 'GitZec listing: ')) or ticket['state']!='open':
+        raise ValueError('Expected an open Todozzy listing request.')
     data={}
     for line in ticket['body'].splitlines():
         k,sep,v=line.partition(': ')

@@ -1,5 +1,5 @@
 {
-  "name": "gitzec-web",
+  "name": "todozzy-web",
   "private": true,
   "scripts": {
     "build:mascot": "esbuild frontend/mascot.js --bundle --minify --format=esm --target=es2020 --outfile=assets/mascot.js"

@@ -13,8 +13,8 @@ document.addEventListener(
       !img.dataset.fallback
     ) {
       img.dataset.fallback = "1";
-      img.src = root + "assets/gitZec.png";
-      img.alt = "GitZec";
+      img.src = root + "assets/todozzy.png";
+      img.alt = "Todozzy";
       img.style.objectFit = "contain";
       img.style.background = "#fec018";
     }

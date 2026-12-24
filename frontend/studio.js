@@ -62,7 +62,7 @@ const allocation = (users) =>
         `<div class="record">${ext("https://github.com/" + u.user, "@" + u.user)}<strong>${(u.bps / 100).toFixed(2)}%</strong></div>`,
     )
     .join("") +
-  '<div class="record"><strong>GitZec AI costs</strong><strong>20%</strong></div>';
+  '<div class="record"><strong>Todozzy AI costs</strong><strong>20%</strong></div>';
 function launch() {
   const draft = get("launch", {}),
     d = params.has("repo") && draft.repo !== params.get("repo") ? {} : draft;
@@ -215,7 +215,7 @@ function launch() {
       `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Unverified recipients. No coin or transaction will be created.</p><button id="export" class="btn black">${icon("download")} Export launch brief</button>`,
     );
     $("#export").onclick = () => {
-      download("gitzec-launch", {
+      download("todozzy-launch", {
         status: "unsigned plan",
         ...d,
         recipients: users,
@@ -352,7 +352,7 @@ function agents() {
     saveModels(roles.map(([name]) => d["model" + name]));
     save(research ? "search" : "agent", d);
     if (e.submitter.id === "brief")
-      download("gitzec-agent", { ...d, projects: match(), mode: "plan only" });
+      download("todozzy-agent", { ...d, projects: match(), mode: "plan only" });
     toast("Agent settings saved on this device");
   };
 }
@@ -389,7 +389,7 @@ function rooms() {
     $("#fields").innerHTML =
       `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button>${cta(link("workbench", p, i.num), "AI workbench", "bot", "mini")}<button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Launch a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
     $("#export").onclick = () =>
-      download("gitzec-task", { ...getForm(), source: iLink(p, i), roles });
+      download("todozzy-task", { ...getForm(), source: iLink(p, i), roles });
     if ($("#remove"))
       $("#remove").onclick = () => {
         delete all[key];
@@ -459,7 +459,7 @@ function work() {
     intro(
       "Work tracker",
       "Did the patch land?",
-      "Check a public GitHub pull request for its actual merge status. The feed below shows repository activity, including work independent of GitZec.",
+      "Check a public GitHub pull request for its actual merge status. The feed below shows repository activity, including work independent of Todozzy.",
     ) +
     wrap(`<div class="columns"><div>${panel("Pull request lookup", `<form id="form">${input("pr", "GitHub pull request URL", "https://github.com/owner/repo/pull/123", params.get("pr"), 'required type="url"')}<button class="btn black">Check on GitHub</button><div class="note" id="record" role="status"></div></form>`)}
  ${panel("Recent pull requests", `<p>Open at the ${day(catalog.checked)} UTC snapshot.</p><div id="prs"></div><button class="btn cream" id="more">Show more</button>`)}</div><aside>${panel("What counts as shipped?", roles.map(([name, txt]) => faq(name, txt)).join("") + "<p>A merge records accepted work. To check if the change reached users, inspect the project’s release notes separately.</p>") + panel("Community missions", "<p>After a milestone merges, propose the next task. Describe one user need and a test someone else can reproduce.</p>" + cta("developers", "Propose a task"))}</aside></div>`);

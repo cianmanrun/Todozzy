@@ -130,7 +130,7 @@ const label = (s) => `<span class="eyebrow">${s}</span>`;
 const panel = (title, body, extra = "") =>
   `<section class="panel ${extra}"><h2>${title}</h2>${body}</section>`;
 const intro = (tag, title, text, actions = "") =>
-  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", workbench: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/gitZec.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
+  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", workbench: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/todozzy.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
 const wrap = (content, cls = "") =>
   `<div class="wrap section ${cls}">${content}</div>`;
 const blank = (name, text, action = "") =>
@@ -197,7 +197,7 @@ function download(file, obj) {
 function brand() {
   return a(
     "",
-    `<img src="${root}assets/gitZec.png" alt="" width="44" height="44">GitZec`,
+    `<img src="${root}assets/todozzy.png" alt="" width="44" height="44">TODOZZY`,
     "brand",
   );
 }
@@ -255,12 +255,12 @@ function navigation() {
       ? config.ca
       : null;
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
-    ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
+    ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="Todozzy on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  const githubLink = `<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
+  const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
   sidebar(ca, social, githubLink);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -460,8 +460,8 @@ document.addEventListener(
       !img.dataset.fallback
     ) {
       img.dataset.fallback = "1";
-      img.src = root + "assets/gitZec.png";
-      img.alt = "GitZec";
+      img.src = root + "assets/todozzy.png";
+      img.alt = "Todozzy";
       img.style.objectFit = "contain";
       img.style.background = "#fec018";
     }
@@ -580,7 +580,7 @@ function bindShowcase() {
 
 const tracker = "https://github.com/cianmanrun/gitzec/issues";
 const trackerSearch =
-  tracker + "?q=" + enc('is:issue in:title "GitZec listing"');
+  tracker + "?q=" + enc('is:issue in:title "Todozzy listing"');
 const supportTypes = [
   "Code contribution",
   "Testing",
@@ -678,8 +678,8 @@ function developers() {
      ) +
      `<div class="actions"><button class="btn black" id="lookup">Check GitHub & preview</button><button type="button" id="saveList" class="btn cream">Save draft</button></div><div id="result" aria-live="polite"></div>`,
  )}
- </form><aside>${panel("From submission to listing", "<h3>1. Check the source</h3><p>GitZec checks for an active public repository with code. A linked issue must be open. You can leave it blank.</p><h3>2. Submit on GitHub</h3><p>Review the prepared request, then submit it using your GitHub account. Your request and username will be public.</p><h3>3. Follow the review</h3><p>After review, accepted projects appear in the directory and on the requests board. Maintainer status is checked separately.</p>" + ext(trackerSearch, "Track submissions"))}
- ${panel("Check a submission", input("requestNumber", "GitZec request number", "Number from your issue URL", "", 'type="number" min="1"') + '<button id="status" class="btn cream">Check status</button><div id="response" role="status"></div>')}
+ </form><aside>${panel("From submission to listing", "<h3>1. Check the source</h3><p>Todozzy checks for an active public repository with code. A linked issue must be open. You can leave it blank.</p><h3>2. Submit on GitHub</h3><p>Review the prepared request, then submit it using your GitHub account. Your request and username will be public.</p><h3>3. Follow the review</h3><p>After review, accepted projects appear in the directory and on the requests board. Maintainer status is checked separately.</p>" + ext(trackerSearch, "Track submissions"))}
+ ${panel("Check a submission", input("requestNumber", "Todozzy request number", "Number from your issue URL", "", 'type="number" min="1"') + '<button id="status" class="btn cream">Check status</button><div id="response" role="status"></div>')}
  ${panel("Protect your information", "<p>Do not submit private keys, credentials or private contact details. Creating a listing does not launch a coin or change a fee route.</p>" + a("docs#privacy", "Privacy guide", "inline"))}</aside></div>`);
   const fields = () => {
     const needs = $("#mode").selectedIndex === 1;
@@ -737,7 +737,7 @@ function developers() {
       const destination =
         tracker +
         "/new?title=" +
-        enc("GitZec listing: " + r.full_name) +
+        enc("Todozzy listing: " + r.full_name) +
         "&body=" +
         enc(body);
       result.innerHTML = `<div class="note"><b>${ext(r.html_url, esc(r.full_name))}</b><p>${esc(r.description)}<br>${r.stargazers_count} stars · ${r.forks_count} forks</p>${i ? ext(i.html_url, esc(i.title)) : ""}<p>${esc(d.need)}</p>${already ? "This repository is already in the directory. You can add a specific help request." : "Confirm on GitHub to send this public request. Nothing has been submitted yet."}</div><div class="actions">${already ? a(detail(existing), "View project", "btn black") + '<button type="button" id="ask" class="btn cream">Request help</button>' : ext(destination, "Continue to GitHub", "btn black")}<button class="inline" type="button" data-copy="${esc(body)}">Copy request</button></div>`;
@@ -758,15 +758,20 @@ function developers() {
   $("#status").onclick = async () => {
     const n = $("#requestNumber").value;
     if (!/^[1-9]\d{0,8}$/.test(n))
-      return ($("#response").innerText = "Enter a valid GitZec issue number.");
+      return ($("#response").innerText = "Enter a valid Todozzy issue number.");
     $("#response").innerText = "Checking…";
     try {
       const r = await github("cianmanrun/gitzec/issues/" + n);
-      if (r.pull_request || !r.title.startsWith("GitZec listing: "))
-        throw Error("This is not a GitZec listing request.");
+      if (
+        r.pull_request ||
+        !["Todozzy listing: ", "GitZec listing: "].some((prefix) =>
+          r.title.startsWith(prefix),
+        )
+      )
+        throw Error("This is not a Todozzy listing request.");
       const listed = requests.some((x) => x.number === +n);
       $("#response").innerHTML =
-        `<p>${listed ? "Listed" : r.state === "closed" ? "Closed · not listed" : "Open · awaiting review"}<br>${ext(r.html_url, esc(r.title))}</p>`;
+        `<p>${listed ? "Listed" : r.state === "closed" ? "Closed · not listed" : "Open · awaiting review"}<br>${ext(r.html_url, esc(r.title.replace(/^GitZec listing: /, "Todozzy listing: ")))}</p>`;
     } catch (e) {
       $("#response").innerText = e.message;
     }
@@ -777,9 +782,9 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
+<p>Todozzy helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
 <div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
-<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
+<div class="heroArt"><img src="${root}assets/mascot-poster.webp" width="1440" height="960" alt="Todozzy, the crayon-faced coder, working on a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
   "Wallets",
@@ -974,7 +979,7 @@ const steps = [
   ],
 ];
 const process =
-  () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How GitZec works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
+  () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How Todozzy works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
  <ol>${steps.map(([title, copy, page, action], j) => `<li><span class="stepNumber" aria-hidden="true">${j + 1}</span><div><h3>${title}</h3><p>${copy}</p>${a(!route && j === 0 ? "#projects" : !route && j === 2 ? "#funding" : page, action + " " + icon("arrow-right", 15), "inline")}</div></li>`).join("")}</ol>
  <p class="planNotice">You can prepare a coin and review code here today. Token launches and automatic payouts are not live.</p></section>`;
 function homeEnd() {
@@ -1157,7 +1162,7 @@ const allocation = (users) =>
         `<div class="record">${ext("https://github.com/" + u.user, "@" + u.user)}<strong>${(u.bps / 100).toFixed(2)}%</strong></div>`,
     )
     .join("") +
-  '<div class="record"><strong>GitZec AI costs</strong><strong>20%</strong></div>';
+  '<div class="record"><strong>Todozzy AI costs</strong><strong>20%</strong></div>';
 function launch() {
   const draft = get("launch", {}),
     d = params.has("repo") && draft.repo !== params.get("repo") ? {} : draft;
@@ -1310,7 +1315,7 @@ function launch() {
       `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Unverified recipients. No coin or transaction will be created.</p><button id="export" class="btn black">${icon("download")} Export launch brief</button>`,
     );
     $("#export").onclick = () => {
-      download("gitzec-launch", {
+      download("todozzy-launch", {
         status: "unsigned plan",
         ...d,
         recipients: users,
@@ -1447,7 +1452,7 @@ function agents() {
     saveModels(roles.map(([name]) => d["model" + name]));
     save(research ? "search" : "agent", d);
     if (e.submitter.id === "brief")
-      download("gitzec-agent", { ...d, projects: match(), mode: "plan only" });
+      download("todozzy-agent", { ...d, projects: match(), mode: "plan only" });
     toast("Agent settings saved on this device");
   };
 }
@@ -1484,7 +1489,7 @@ function rooms() {
     $("#fields").innerHTML =
       `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button>${cta(link("workbench", p, i.num), "AI workbench", "bot", "mini")}<button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Launch a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
     $("#export").onclick = () =>
-      download("gitzec-task", { ...getForm(), source: iLink(p, i), roles });
+      download("todozzy-task", { ...getForm(), source: iLink(p, i), roles });
     if ($("#remove"))
       $("#remove").onclick = () => {
         delete all[key];
@@ -1554,7 +1559,7 @@ function work() {
     intro(
       "Work tracker",
       "Did the patch land?",
-      "Check a public GitHub pull request for its actual merge status. The feed below shows repository activity, including work independent of GitZec.",
+      "Check a public GitHub pull request for its actual merge status. The feed below shows repository activity, including work independent of Todozzy.",
     ) +
     wrap(`<div class="columns"><div>${panel("Pull request lookup", `<form id="form">${input("pr", "GitHub pull request URL", "https://github.com/owner/repo/pull/123", params.get("pr"), 'required type="url"')}<button class="btn black">Check on GitHub</button><div class="note" id="record" role="status"></div></form>`)}
  ${panel("Recent pull requests", `<p>Open at the ${day(catalog.checked)} UTC snapshot.</p><div id="prs"></div><button class="btn cream" id="more">Show more</button>`)}</div><aside>${panel("What counts as shipped?", roles.map(([name, txt]) => faq(name, txt)).join("") + "<p>A merge records accepted work. To check if the change reached users, inspect the project’s release notes separately.</p>") + panel("Community missions", "<p>After a milestone merges, propose the next task. Describe one user need and a test someone else can reproduce.</p>" + cta("developers", "Propose a task"))}</aside></div>`);
@@ -1708,7 +1713,7 @@ function aiReturn() {
     state = params.get("state");
   history.replaceState(null, "", location.pathname);
   document.querySelector("#main").innerHTML =
-    '<div class="loading">Return to your GitZec workbench. You can close this tab.</div>';
+    '<div class="loading">Return to your Todozzy workbench. You can close this tab.</div>';
   if (code && /^[\w-]{43}$/.test(state || "") && window.BroadcastChannel) {
     const ch = new BroadcastChannel("gitzec-" + state);
     ch.postMessage({ code, state });
@@ -1769,7 +1774,7 @@ const cloudAI = (() => {
       code_challenge_method: "S256",
       limit: "1",
       expiration: "1-hour",
-      key_label: "GitZec workbench",
+      key_label: "Todozzy workbench",
     });
     const target = "https://openrouter.ai/auth?" + query;
     channel.onmessage = async ({ data }) => {
@@ -2667,7 +2672,7 @@ function workbench() {
  <div class="benchGrid"><div>
  ${panel(
    "Draft with AI",
-   `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. GitZec never executes a patch or posts to GitHub.</p>
+   `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. Todozzy never executes a patch or posts to GitHub.</p>
  <div id="modelRoles" class="pills rolePills">${roles.map(([r], n) => `<button data-job="${n}" aria-pressed="${n === 0}">${r}</button>`).join("")}</div>
  <p id="jobHelp"></p>${cloudAI.controls()}${textArea("context", "Code or task context", room.proof || "", 'maxlength="6000" placeholder="Paste relevant public code. Leave out secrets."')}
  <div class="contextTools"><button class="inline" id="pullIssue">Load issue text</button>${sample ? '<button class="inline" id="loadSource">Use #503 source</button>' : ""}</div>
@@ -2781,7 +2786,7 @@ function workbench() {
         refresh.disabled = false;
       }
     };
-    $("#exportTask").onclick = () => download("gitzec-issue-" + i.num, task);
+    $("#exportTask").onclick = () => download("todozzy-issue-" + i.num, task);
   });
 }
 
@@ -2791,7 +2796,7 @@ const navDocs = [
   ["roles", "AI team"],
   ["missions", "Community missions"],
   ["fees", "Project coin fees"],
-  ["treasury", "GitZec treasury"],
+  ["treasury", "Todozzy treasury"],
   ["launch", "Launching on Solana"],
   ["outreach", "Developer invitations"],
   ["verify", "Verification"],
@@ -2803,7 +2808,7 @@ function documentation() {
     `<section class="panel article" id="${id}">${label("Chapter " + String(navDocs.findIndex((n) => n[0] === id) + 1).padStart(2, "0"))}<h2>${title}</h2>${body}</section>`;
   return (
     intro(
-      "GitZec guide",
+      "Todozzy guide",
       "From a GitHub issue to a release.",
       "How a community coin can help fund open-source Zcash development, who controls the work and how to check the result.",
       cta("explore", "Choose a project") +
@@ -2812,7 +2817,7 @@ function documentation() {
     wrap(`<div class="columns docs"><aside class="stick">${panel("Contents", '<div class="toc">' + navDocs.map(([id, title]) => `<a href="#${id}">${title}</a>`).join("") + "</div>")}</aside><div>
  ${doc(
    "start",
-   "What GitZec does",
+   "What Todozzy does",
    `<p>A wallet might have trouble syncing after a long time offline. A contributor can document the bug, write a regression test and offer a fix. A community can choose that issue as the first purpose of a Solana coin.</p>
  <p>The project stays in its original GitHub repository. Its maintainers set the direction and decide whether to accept a change. Anyone can help directly, without buying or creating a coin.</p>
  <div class="note"><b>Available in this edition</b><br>Explore GitHub snapshots, inspect an AI-assisted patch in ${a("workbench", "AI workbench", "inline")}, choose cloud or on-device models for four roles, review GitHub checks, plan a launch and export a brief. Live coin creation, fee routing, unattended AI runs, automatic trading and email delivery require separate services. This frontend cannot authorize those actions.</div>
@@ -2842,11 +2847,11 @@ function documentation() {
    "fees",
    "Where creator fees would go",
    `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
- <p>GitZec proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
+ <p>Todozzy proposes a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The planner divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
  <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
  <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
- ${doc("treasury", "The separate GitZec token", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
+ ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
  ${doc(
    "launch",
    "Before a wallet signs",
@@ -2864,8 +2869,8 @@ function documentation() {
  ${doc(
    "privacy",
    "Privacy and risk",
-   `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. GitZec does not currently convert rewards into ZEC.</p>
- <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local GitZec data</button>`,
+   `<p>Public Solana transactions can associate a wallet with activity. Neither the directory nor a Solana coin inherits Zcash shielded-payment privacy. Todozzy does not currently convert rewards into ZEC.</p>
+ <p>Cloud runs send your approved prompt, including any supplied code, to OpenRouter and the selected model provider. Each role can use a different model. Running the team passes earlier drafts to subsequent roles. Cloud usage is billed to the connected account unless explicit sponsorship is active. On-device runs keep prompts in your browser.</p><p>OpenRouter access is held in page memory only. Leaving or reloading disconnects it. Revoke issued keys in OpenRouter settings. Use a limited key and only share public material.</p><p>Saved projects, drafts, artwork, notes and agent preferences use browser storage on this device. Other people using this profile may see them. Exports contain the fields you entered. Do not include wallet secrets or confidential code.</p><p>GitHub lookups contact GitHub directly. Filing an issue publishes its content under your GitHub account. Read the destination before continuing.</p><p>Community tokens are speculative and can lose all value. They grant no ownership, governance or rights to the original software.</p><button class="btn cream" id="clear">Clear local Todozzy data</button>`,
  )}
  ${doc("questions", "Frequently asked questions", questions())}
  </div></div>`)
@@ -2891,7 +2896,7 @@ const questions = () =>
     ],
     [
       "Can I remove my listing?",
-      "Open a correction request on the GitZec repository and include a public way to confirm your link to the project. Never include account secrets.",
+      "Open a correction request on the Todozzy repository and include a public way to confirm your link to the project. Never include account secrets.",
     ],
   ]
     .map((t) => faq(...t))
@@ -3017,7 +3022,7 @@ function community() {
         for (const k of Object.keys(localStorage))
           if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes."))
             localStorage.removeItem(k);
-        toast("Local GitZec data removed");
+        toast("Local Todozzy data removed");
       };
     };
     return;
@@ -3063,10 +3068,10 @@ function community() {
       intro(
         "For GitHub developers",
         "Found your work here?",
-        "Check the GitZec directory for confirmed creator-fee routes naming an individual GitHub account.",
+        "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. GitZec never asks for a key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit = (e) => {
       e.preventDefault();
@@ -3084,7 +3089,7 @@ function community() {
                 `<p>${esc(c.name)} · ${ext("https://solscan.io/token/" + enc(c.mint), "Check mint")}</p>`,
             )
             .join("") ||
-          `<p class="note">No confirmed GitZec routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
+          `<p class="note">No confirmed Todozzy routes for @${name} in this catalogue. This lookup does not check your global Pump balance.</p>`;
     };
     return;
   }

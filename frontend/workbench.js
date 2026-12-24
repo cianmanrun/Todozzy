@@ -161,7 +161,7 @@ function workbench() {
  <div class="benchGrid"><div>
  ${panel(
    "Draft with AI",
-   `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. GitZec never executes a patch or posts to GitHub.</p>
+   `<p>Pick a role and model. Add public source code or review notes. Review the prompt before sending. Todozzy never executes a patch or posts to GitHub.</p>
  <div id="modelRoles" class="pills rolePills">${roles.map(([r], n) => `<button data-job="${n}" aria-pressed="${n === 0}">${r}</button>`).join("")}</div>
  <p id="jobHelp"></p>${cloudAI.controls()}${textArea("context", "Code or task context", room.proof || "", 'maxlength="6000" placeholder="Paste relevant public code. Leave out secrets."')}
  <div class="contextTools"><button class="inline" id="pullIssue">Load issue text</button>${sample ? '<button class="inline" id="loadSource">Use #503 source</button>' : ""}</div>
@@ -275,6 +275,6 @@ function workbench() {
         refresh.disabled = false;
       }
     };
-    $("#exportTask").onclick = () => download("gitzec-issue-" + i.num, task);
+    $("#exportTask").onclick = () => download("todozzy-issue-" + i.num, task);
   });
 }

@@ -40,7 +40,7 @@ const label = (s) => `<span class="eyebrow">${s}</span>`;
 const panel = (title, body, extra = "") =>
   `<section class="panel ${extra}"><h2>${title}</h2>${body}</section>`;
 const intro = (tag, title, text, actions = "") =>
-  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", workbench: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/gitZec.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
+  `<div class="intro"><div class="wrap"><div class="introCopy">${label(tag)}<h1>${title}</h1><p>${text}</p>${actions ? '<div class="actions">' + actions + "</div>" : ""}</div><div class="sticker" aria-hidden="true"><div>${icon({ launch: "rocket", explore: "search", project: "git-branch", docs: "book-open", developers: "code-xml", agents: "bot", workbench: "bot", work: "git-merge", outreach: "mail", claim: "coins", proposals: "file-text", rooms: "message-circle", scope: "coins", trending: "zap" }[route] || "folder-git-2", 54)}</div><img width="125" height="125" src="${root}assets/todozzy.png" alt=""><i>&#10035;</i><b>&#10022;</b></div></div></div>`;
 const wrap = (content, cls = "") =>
   `<div class="wrap section ${cls}">${content}</div>`;
 const blank = (name, text, action = "") =>
@@ -107,7 +107,7 @@ function download(file, obj) {
 function brand() {
   return a(
     "",
-    `<img src="${root}assets/gitZec.png" alt="" width="44" height="44">GitZec`,
+    `<img src="${root}assets/todozzy.png" alt="" width="44" height="44">TODOZZY`,
     "brand",
   );
 }
@@ -165,12 +165,12 @@ function navigation() {
       ? config.ca
       : null;
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
-    ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
+    ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="Todozzy on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  const githubLink = `<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
+  const githubLink = `<a class="social inline" aria-label="Todozzy on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
   sidebar(ca, social, githubLink);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} Todozzy &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {

@@ -97,7 +97,7 @@ function aiReturn() {
     state = params.get("state");
   history.replaceState(null, "", location.pathname);
   document.querySelector("#main").innerHTML =
-    '<div class="loading">Return to your GitZec workbench. You can close this tab.</div>';
+    '<div class="loading">Return to your Todozzy workbench. You can close this tab.</div>';
   if (code && /^[\w-]{43}$/.test(state || "") && window.BroadcastChannel) {
     const ch = new BroadcastChannel("gitzec-" + state);
     ch.postMessage({ code, state });
@@ -158,7 +158,7 @@ const cloudAI = (() => {
       code_challenge_method: "S256",
       limit: "1",
       expiration: "1-hour",
-      key_label: "GitZec workbench",
+      key_label: "Todozzy workbench",
     });
     const target = "https://openrouter.ai/auth?" + query;
     channel.onmessage = async ({ data }) => {

@@ -1,6 +1,6 @@
-# GitZec
+# Todozzy
 
-GitZec is an independent frontend for exploring Zcash repositories, preparing community funding plans and verifying the status of public GitHub work. [Visit GitZec](https://cianmanrun.github.io/gitzec/).
+Todozzy is an independent frontend for exploring Zcash repositories, preparing community funding plans and verifying the status of public GitHub work. [Visit Todozzy](https://cianmanrun.github.io/gitzec/).
 
 ## What the browser does
 
@@ -34,17 +34,17 @@ For QA, install Playwright for Python and Chrome. Run `python tools/check.py` fo
 
 ## Developer intake
 
-The List your project form validates public GitHub metadata and opens a prefilled issue. The user must submit it on GitHub. An issue number in the source project is optional. A GitZec issue is a request for review, not approval.
+The List your project form validates public GitHub metadata and opens a prefilled issue. The user must submit it on GitHub. An issue number in the source project is optional. A Todozzy issue is a request for review, not approval.
 
 1. Inspect the ticket, author, repository, permission to publish and Zcash relevance. Reject spam, unsupported affiliation claims and sensitive information. Use `python tools/review.py NUMBER` to inspect the parsed data and current revision.
 2. Once approved, run `python tools/review.py NUMBER --approved-revision TIMESTAMP` with the exact revision from the preview. This changes only the local reviewed record and cached preview. A matching individual GitHub owner ID is required for an automatic maintainer badge. Organization submissions default to community status.
-3. Run `python tools/build.py`, review the diff, test and publish normally. Submissions without upstream issues link to their GitZec ticket. A subsequent edit to a public ticket does not change the approved snapshot. Withdrawals require removing the record and any obsolete generated route before republishing.
+3. Run `python tools/build.py`, review the diff, test and publish normally. Submissions without upstream issues link to their Todozzy ticket. A subsequent edit to a public ticket does not change the approved snapshot. Withdrawals require removing the record and any obsolete generated route before republishing.
 
 ## Deployment and records
 
 The Pages source is the root of `main`. Commit generated HTML and `assets/site.js` alongside source changes. Set `ca` and `x` in `data/config.json` only after confirming the exact mint and official profile. The site reads this file on page load. The CA accepts a Solana public address and X expects an HTTPS x.com profile. Blank values preserve the placeholders. A repository change requires Pages publication.
 
-Logos and artwork represent GitZec. GitHub avatars and archived media belong to their respective owners. Bricolage Grotesque, DM Sans and Caveat are bundled under their accompanying OFL licenses. Lucide icons are distributed with `assets/lucide-license.txt`. Listed repositories do not imply participation or endorsement.
+Logos and artwork represent Todozzy. GitHub avatars and archived media belong to their respective owners. Bricolage Grotesque, DM Sans and Caveat are bundled under their accompanying OFL licenses. Lucide icons are distributed with `assets/lucide-license.txt`. Listed repositories do not imply participation or endorsement.
 
 
 ## Homepage mascot

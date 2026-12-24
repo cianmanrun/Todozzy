@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 def cache(name):
     dest = Path('repo-media/cards', name.replace('/', '--') + '.png')
     if dest.is_file():return
-    req=Request('https://opengraph.githubassets.com/1/'+name, headers={'User-Agent':'GitZec preview cache'})
+    req=Request('https://opengraph.githubassets.com/1/'+name, headers={'User-Agent':'Todozzy preview cache'})
     try:
         with urlopen(req,timeout=14) as r:
             data=r.read(4000000)

@@ -1,6 +1,6 @@
 const tracker = "https://github.com/cianmanrun/gitzec/issues";
 const trackerSearch =
-  tracker + "?q=" + enc('is:issue in:title "GitZec listing"');
+  tracker + "?q=" + enc('is:issue in:title "Todozzy listing"');
 const supportTypes = [
   "Code contribution",
   "Testing",
@@ -98,8 +98,8 @@ function developers() {
      ) +
      `<div class="actions"><button class="btn black" id="lookup">Check GitHub & preview</button><button type="button" id="saveList" class="btn cream">Save draft</button></div><div id="result" aria-live="polite"></div>`,
  )}
- </form><aside>${panel("From submission to listing", "<h3>1. Check the source</h3><p>GitZec checks for an active public repository with code. A linked issue must be open. You can leave it blank.</p><h3>2. Submit on GitHub</h3><p>Review the prepared request, then submit it using your GitHub account. Your request and username will be public.</p><h3>3. Follow the review</h3><p>After review, accepted projects appear in the directory and on the requests board. Maintainer status is checked separately.</p>" + ext(trackerSearch, "Track submissions"))}
- ${panel("Check a submission", input("requestNumber", "GitZec request number", "Number from your issue URL", "", 'type="number" min="1"') + '<button id="status" class="btn cream">Check status</button><div id="response" role="status"></div>')}
+ </form><aside>${panel("From submission to listing", "<h3>1. Check the source</h3><p>Todozzy checks for an active public repository with code. A linked issue must be open. You can leave it blank.</p><h3>2. Submit on GitHub</h3><p>Review the prepared request, then submit it using your GitHub account. Your request and username will be public.</p><h3>3. Follow the review</h3><p>After review, accepted projects appear in the directory and on the requests board. Maintainer status is checked separately.</p>" + ext(trackerSearch, "Track submissions"))}
+ ${panel("Check a submission", input("requestNumber", "Todozzy request number", "Number from your issue URL", "", 'type="number" min="1"') + '<button id="status" class="btn cream">Check status</button><div id="response" role="status"></div>')}
  ${panel("Protect your information", "<p>Do not submit private keys, credentials or private contact details. Creating a listing does not launch a coin or change a fee route.</p>" + a("docs#privacy", "Privacy guide", "inline"))}</aside></div>`);
   const fields = () => {
     const needs = $("#mode").selectedIndex === 1;
@@ -157,7 +157,7 @@ function developers() {
       const destination =
         tracker +
         "/new?title=" +
-        enc("GitZec listing: " + r.full_name) +
+        enc("Todozzy listing: " + r.full_name) +
         "&body=" +
         enc(body);
       result.innerHTML = `<div class="note"><b>${ext(r.html_url, esc(r.full_name))}</b><p>${esc(r.description)}<br>${r.stargazers_count} stars · ${r.forks_count} forks</p>${i ? ext(i.html_url, esc(i.title)) : ""}<p>${esc(d.need)}</p>${already ? "This repository is already in the directory. You can add a specific help request." : "Confirm on GitHub to send this public request. Nothing has been submitted yet."}</div><div class="actions">${already ? a(detail(existing), "View project", "btn black") + '<button type="button" id="ask" class="btn cream">Request help</button>' : ext(destination, "Continue to GitHub", "btn black")}<button class="inline" type="button" data-copy="${esc(body)}">Copy request</button></div>`;
@@ -178,15 +178,20 @@ function developers() {
   $("#status").onclick = async () => {
     const n = $("#requestNumber").value;
     if (!/^[1-9]\d{0,8}$/.test(n))
-      return ($("#response").innerText = "Enter a valid GitZec issue number.");
+      return ($("#response").innerText = "Enter a valid Todozzy issue number.");
     $("#response").innerText = "Checking…";
     try {
       const r = await github("cianmanrun/gitzec/issues/" + n);
-      if (r.pull_request || !r.title.startsWith("GitZec listing: "))
-        throw Error("This is not a GitZec listing request.");
+      if (
+        r.pull_request ||
+        !["Todozzy listing: ", "GitZec listing: "].some((prefix) =>
+          r.title.startsWith(prefix),
+        )
+      )
+        throw Error("This is not a Todozzy listing request.");
       const listed = requests.some((x) => x.number === +n);
       $("#response").innerHTML =
-        `<p>${listed ? "Listed" : r.state === "closed" ? "Closed · not listed" : "Open · awaiting review"}<br>${ext(r.html_url, esc(r.title))}</p>`;
+        `<p>${listed ? "Listed" : r.state === "closed" ? "Closed · not listed" : "Open · awaiting review"}<br>${ext(r.html_url, esc(r.title.replace(/^GitZec listing: /, "Todozzy listing: ")))}</p>`;
     } catch (e) {
       $("#response").innerText = e.message;
     }
