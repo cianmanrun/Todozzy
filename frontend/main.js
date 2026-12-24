@@ -10,8 +10,11 @@ async function start() {
   navigation();
   const main = $("#main");
   if (!route) {
-    main.innerHTML = hero() + pilotStory() + homeEnd();
-    bindStory();
+    main.innerHTML = hero() + process() + directory(projects) + homeEnd();
+    bindDirectory(projects, true);
+    bindFees();
+  } else if (route === "showcase") {
+    main.innerHTML = showcase();
     bindShowcase();
   } else if (route === "workbench") {
     workbench();

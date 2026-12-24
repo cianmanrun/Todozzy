@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     t.set_default_timeout(16000)
     errors=[]
     t.on("pageerror",lambda e:errors.append(str(e)))
-    t.goto(base)
+    t.goto(base+"how-it-works/")
     for phase, text in enumerate(["Reported on GitHub","1 file changed","6 / 6", "ready for review"]):
         t.click(f'[data-phase="{phase}"]')
         expect(t.locator("#caseText")).to_contain_text(text)

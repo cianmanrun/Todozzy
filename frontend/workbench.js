@@ -32,7 +32,7 @@ const walkthrough = [
 ];
 function pilotStory() {
   return wrap(
-    `<section id="example" class="story"><div class="row storyTop"><h2>What does the AI do?</h2>${a("how-it-works", "How GitZec works " + icon("arrow-right"), "inline")}</div>
+    `<section id="example" class="story"><div class="row storyTop"><h2>How AI helps on issue #503</h2>${a("workbench", "AI workbench " + icon("arrow-right"), "inline")}</div>
  <p>See how four roles work together on a real GitHub issue. A human reviews the draft and the original project decides whether to accept it.</p>
  <div class="folio"><div class="roleRail">${walkthrough.map(([name, action, , , ic], j) => `<button data-phase="${j}" aria-pressed="${j === 0}">${icon(ic, 21)}<span>${name}<small>${action}</small></span></button>`).join("")}</div>
  <div class="caseLeaf">${label("Zcash Grant System &nbsp; / &nbsp; #503")}<h3>A broken link in a payment email</h3><div id="caseText" aria-live="polite"></div>

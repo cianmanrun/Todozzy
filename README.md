@@ -49,7 +49,9 @@ Logos and artwork represent GitZec. GitHub avatars and archived media belong to 
 
 ## AI workbench
 
-The homepage walks through the proposed fix for [Zcash Grant System #503](https://github.com/ZcashFoundation/zcash-grant-system/issues/503). The downloadable patch belongs to this review exercise. It has not been submitted upstream. Reproduce the six targeted URL checks and verify patch application without installing upstream dependencies or changing the checkout.
+The homepage describes all five stages, includes the searchable project directory and lets visitors calculate the proposed fee split. The [GitHub showcase](https://cianmanrun.github.io/gitzec/showcase/) is a separate view of repositories and recent commits.
+
+The [full guide](https://cianmanrun.github.io/gitzec/how-it-works/#example) walks through the proposed fix for [Zcash Grant System #503](https://github.com/ZcashFoundation/zcash-grant-system/issues/503). The downloadable patch belongs to this review exercise. It has not been submitted upstream. Reproduce the six targeted URL checks and verify patch application without installing upstream dependencies or changing the checkout.
 
 ```sh
 git clone https://github.com/ZcashFoundation/zcash-grant-system.git ../grant-source

@@ -117,6 +117,7 @@ const menus = [
     [
       ["", "Home"],
       ["explore", "Explore projects"],
+      ["showcase", "GitHub showcase"],
       ["proposals", "Zcash proposals"],
       ["work", "Work tracker"],
       ["workbench", "AI workbench"],
@@ -166,9 +167,10 @@ function navigation() {
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  sidebar(ca, social);
+  const githubLink = `<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
+  sidebar(ca, social, githubLink);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a></div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {

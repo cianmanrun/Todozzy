@@ -1,5 +1,5 @@
 const sidebarIcons = ["search", "coins", "bot", "code-xml", "book-open"];
-function sidebar(ca, social) {
+function sidebar(ca, social, githubLink) {
   const current =
     route === "project"
       ? "explore"
@@ -24,7 +24,7 @@ function sidebar(ca, social) {
  <div class="railLinks">${menusHTML}</div>
  <div class="railEnd">
  ${a("developers", icon("plus") + " List your project", "btn addRepo")}
- <div class="railSocial">${address}${social}</div><button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button></div></nav>`;
+ <button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button><div class="railSocial">${address}${social}${githubLink}</div></div></nav>`;
   const narrow = matchMedia("(max-width: 980px)");
   const nav = $("#nav"),
     toggle = $("#hamburger");

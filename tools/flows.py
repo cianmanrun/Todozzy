@@ -13,6 +13,16 @@ with sync_playwright() as pw:
   t.goto(base+path,wait_until='domcontentloaded')
   t.wait_for_selector('header .brand:visible')
  go('')
+ assert t.locator('.journey li').count()==5
+ assert not t.locator('#showcase').count()
+ assert t.locator('#results .project').count()==6
+ assert t.locator('#wallet + .railSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
+ t.fill('#feeInput','25')
+ expect(t.locator('#feeReadout')).to_contain_text('Developers: 20 SOL')
+ t.click('.pitch a[href$="#projects"]')
+ t.fill('#query','zebra')
+ assert 'zebra' in t.inner_text('#results').lower()
+ t.click('nav a:text-is("GitHub showcase")')
  t.click('[data-tab="commits"]')
  assert t.locator('#spotlightBody .commit').count()==5
  t.click('[data-step="1"]')

@@ -2000,9 +2000,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  margin-bottom: 15px;
+  margin-top: 15px;
 }
 .railSocial .ca {
+  margin-right: auto;
   font-size: 12px;
   padding: 6px 8px;
 }
@@ -2209,7 +2210,7 @@ body {
     padding-block: 12px;
   }
   .railSocial {
-    margin-bottom: 10px;
+    margin-top: 10px;
   }
 }
 @media (max-width: 980px) {
@@ -2683,6 +2684,209 @@ body {
     white-space: normal;
   }
   .benchTitle {
+    margin-top: 22px;
+  }
+}
+
+.railSocial .social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+}
+.railSocial .social svg {
+  width: 19px;
+  height: 19px;
+}
+.railSocial a.social:hover {
+  background: var(--gold);
+}
+.journey {
+  padding: 46px 0 32px;
+  border-bottom: var(--heavy);
+}
+.journeyHead {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.journey ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 30px 0 0;
+  gap: clamp(16px, 1.9vw, 32px);
+}
+.journey li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.journey li:not(:last-child):before {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 50px;
+  right: -5px;
+  border-top: 2px dashed #b4ab99;
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border: var(--heavy);
+  border-radius: 50% 48% 46% 51%;
+  font: 800 21px/1 Grotesque;
+  background: var(--gold);
+  transform: rotate(-5deg);
+  box-shadow: 1.5px 2px var(--ink);
+}
+.journey li:nth-child(even) .stepNumber {
+  transform: rotate(4deg);
+}
+.journey li > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+.journey li h3 {
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.13;
+  margin: 19px 0 0;
+  letter-spacing: -0.04em;
+}
+.journey li p {
+  font-size: 15px;
+  line-height: 1.48;
+  margin: 10px 0 16px;
+  color: #4a473e;
+}
+.journey li a {
+  margin-top: auto;
+  font-size: 14px;
+}
+.planNotice {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 26px 0 0;
+  color: #585345;
+}
+.journey + .pilot {
+  padding-top: 44px;
+}
+.feeLab {
+  border-top: var(--heavy);
+}
+.feeLab .actions {
+  align-items: flex-end;
+  gap: 24px;
+}
+.feeLab .actions a {
+  margin-bottom: 10px;
+}
+.feeLab label {
+  margin-bottom: 0;
+  max-width: 180px;
+}
+#feeReadout {
+  display: block;
+  margin-top: 26px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#projects,
+#funding,
+#how,
+#example {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 1210px) and (min-width: 981px), (max-width: 930px) {
+  .journey ol {
+    display: block;
+    margin-top: 24px;
+  }
+  .journey li {
+    flex-direction: row;
+    gap: 20px;
+    padding-bottom: 23px;
+  }
+  .journey li:not(:last-child):before {
+    left: 19px;
+    top: 47px;
+    bottom: 8px;
+    border-left: 2px dashed #b4ab99;
+    border-top: none;
+    right: auto;
+  }
+  .journey li > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .journey li h3 {
+    margin: 5px 0 0;
+    font-size: 21px;
+  }
+  .journey li p {
+    margin: 5px 0 0;
+    grid-column: 1;
+  }
+  .journey li a {
+    grid-column: 2;
+    grid-row: 1/3;
+    margin: 0;
+  }
+  .journey li:last-child {
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 980px) {
+  #projects,
+  #funding,
+  #how,
+  #example {
+    scroll-margin-top: 77px;
+  }
+}
+@media (max-width: 660px) {
+  .journey {
+    padding: 32px 0 26px;
+  }
+  .journey li > div {
+    display: flex;
+    align-items: flex-start;
+  }
+  .journey li {
+    gap: 14px;
+  }
+  .journey li a {
+    margin-top: 7px;
+  }
+  .journeyHead h2 {
+    font-size: 30px;
+  }
+  .journeyHead .inline {
+    font-size: 14px;
+  }
+  .feeLab .split {
+    gap: 32px;
+  }
+  .feeLab .splitbar div {
+    padding: 16px;
+  }
+  .journey li p {
+    font-size: 15px;
+  }
+  .planNotice {
     margin-top: 22px;
   }
 }

@@ -207,6 +207,7 @@ const menus = [
     [
       ["", "Home"],
       ["explore", "Explore projects"],
+      ["showcase", "GitHub showcase"],
       ["proposals", "Zcash proposals"],
       ["work", "Work tracker"],
       ["workbench", "AI workbench"],
@@ -256,9 +257,10 @@ function navigation() {
   const social = /^https:\/\/x\.com\/\w{1,15}$/.test(config.x)
     ? `<a href="${config.x}" target="_blank" rel="noopener" class="social" aria-label="GitZec on X">${xlogo}</a>`
     : `<span class="social" title="X account to be announced" aria-label="X account to be announced">${xlogo}</span>`;
-  sidebar(ca, social);
+  const githubLink = `<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a>`;
+  sidebar(ca, social, githubLink);
   $("footer").innerHTML =
-    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}<a class="social inline" aria-label="GitZec on GitHub" href="https://github.com/cianmanrun/gitzec" target="_blank" rel="noopener noreferrer">${gitLogo}</a></div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
+    `<div class="wrap"><div class="footgrid"><div>${brand()}<p>Community funding for open-source Zcash work.</p><div class="footerSocial">${social}${githubLink}</div></div>${menus.map(([n, items]) => `<div><strong>${n}</strong>${items.map(([s, l]) => a(s, l)).join("")}</div>`).join("")}</div><div class="fine">© ${new Date().getFullYear()} GitZec &nbsp; · &nbsp; Independent of Zcash, the Zcash Foundation and the listed developers. Listing a repository does not imply endorsement. &nbsp; ${a("docs#privacy", "Privacy & risks", "inline")}</div></div>`;
   $("#wallet").onclick = wallet;
 }
 async function wallet() {
@@ -369,7 +371,7 @@ document.addEventListener(
 );
 
 const sidebarIcons = ["search", "coins", "bot", "code-xml", "book-open"];
-function sidebar(ca, social) {
+function sidebar(ca, social, githubLink) {
   const current =
     route === "project"
       ? "explore"
@@ -394,7 +396,7 @@ function sidebar(ca, social) {
  <div class="railLinks">${menusHTML}</div>
  <div class="railEnd">
  ${a("developers", icon("plus") + " List your project", "btn addRepo")}
- <div class="railSocial">${address}${social}</div><button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button></div></nav>`;
+ <button id="wallet" aria-label="Connect wallet" class="btn black">${icon("wallet")} <span>Connect wallet</span></button><div class="railSocial">${address}${social}${githubLink}</div></div></nav>`;
   const narrow = matchMedia("(max-width: 980px)");
   const nav = $("#nav"),
     toggle = $("#hamburger");
@@ -775,8 +777,8 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>Pick a GitHub issue or list your own Zcash project. Use AI to draft a fix and plan a Solana coin to fund the work through creator fees.</p>
-<div class="actions">${a("launch", icon("rocket", 21) + " Plan a coin", "btn black")}${a("explore", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
+<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, plan a Solana coin to support the developers and use AI to help write the code.</p>
+<div class="actions">${a("launch", icon("rocket", 21) + " Plan a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
 <div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
@@ -941,44 +943,61 @@ document.addEventListener("click", (e) => {
 });
 const steps = [
   [
-    "search",
-    "Find the gap",
-    "Pick a public Zcash issue. Read the discussion and check whether someone is already working on it.",
+    "Pick a project",
+    "Find an unfinished task on GitHub or list your own Zcash project. Decide what a successful fix looks like.",
     "explore",
-    "Explore projects",
+    "Browse projects",
   ],
   [
-    "git-branch",
-    "Define the work",
-    "Set one small milestone and a way to test it. Attach a GitHub issue and keep your research in a project room.",
-    "agents/research",
-    "Research a task",
-  ],
-  [
-    "rocket",
     "Plan a coin",
-    "Choose the name, artwork, developer recipients and first buy. Inspect the 80/20 creator-fee plan before signing.",
+    "Link the task to a proposed Pump.fun coin on Solana. Choose its name, artwork and developer recipients.",
     "launch",
-    "Prepare a launch",
+    "Plan a coin",
   ],
   [
-    "git-pull-request",
-    "Review the AI draft",
-    "Review the proposed changes, run tests, then ask the repository maintainer to review a pull request. Only they can accept it.",
+    "Share the fees",
+    "The plan assigns 80% of creator fees to developers and 20% to AI costs. This only applies if the coin earns fees.",
+    "docs#fees",
+    "See the split",
+  ],
+  [
+    "Build with AI",
+    "Use AI to investigate the issue, draft code and suggest tests. Review the changes and run the tests yourself.",
     "workbench",
-    "Open AI workbench",
+    "See a real fix",
+  ],
+  [
+    "Get it reviewed",
+    "Send the fix to the original project on GitHub. Its maintainers decide whether to merge it. Then pick the next task.",
+    "work",
+    "Track a fix",
   ],
 ];
-const process = () =>
-  `<section class="paper"><div class="wrap section"><h2>From issue to release.</h2><div class="steps">${steps.map(([ic, n, d, l, t], i) => `<div><div class="row">${icon(ic, 31)}${label("0" + (i + 1))}</div><h3>${n}</h3><p>${d}</p>${a(l, t + " " + icon("arrow-right", 16), "inline")}</div>`).join("")}</div></div></section>`;
+const process =
+  () => `<section class="wrap journey" id="how"><div class="row journeyHead"><h2>How GitZec works</h2>${route ? a("workbench", "Open AI workbench " + icon("arrow-right", 16), "inline") : a("how-it-works", "Full guide " + icon("arrow-right", 16), "inline")}</div>
+ <ol>${steps.map(([title, copy, page, action], j) => `<li><span class="stepNumber" aria-hidden="true">${j + 1}</span><div><h3>${title}</h3><p>${copy}</p>${a(!route && j === 0 ? "#projects" : !route && j === 2 ? "#funding" : page, action + " " + icon("arrow-right", 15), "inline")}</div></li>`).join("")}</ol>
+ <p class="planNotice">You can prepare a coin and review code here today. Token launches and automatic payouts are not live.</p></section>`;
 function homeEnd() {
   return (
-    wrap(
-      `<div id="funding" class="split"><div><h2>Who gets the fees?</h2><p>The plan uses a Pump.fun coin on Solana. For every $1 in creator fees, 80 cents would support developers and 20 cents would cover AI costs. You can review the split here. Launches and payouts are not live.</p>${cta("docs#fees", "Read the fee policy")}</div><div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div></div>`,
-    ) +
-    showcase() +
+    `<section class="wrap section feeLab" id="funding"><div class="split"><div><h2>Where do the fees go?</h2><p>Try a different amount to see the proposed split. Only creator fees count, not the total value of trades.</p>
+<div class="actions"><label for="feeInput">Creator fees in SOL<input type="number" inputmode="decimal" min="0" step="any" id="feeInput" value="1"></label>${a("docs#fees", "Fee policy " + icon("arrow-right", 16), "inline")}</div></div>
+<div><div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div><output for="feeInput" id="feeReadout" aria-live="polite"></output></div></div></section>` +
     `<div class="yellow">${wrap(`<div class="row call"><div><h2>Building on Zcash?</h2><p>Share an open issue, a testing need or your next milestone.</p></div>${cta("developers", "List your project", "plus")}</div>`)}</div>`
   );
+}
+function bindFees() {
+  const input = $("#feeInput"),
+    out = $("#feeReadout");
+  const format = (n) =>
+    n.toLocaleString("en-US", { maximumSignificantDigits: 12 });
+  input.oninput = () => {
+    const n = input.valueAsNumber;
+    out.textContent =
+      Number.isFinite(n) && input.validity.valid
+        ? `Developers: ${format(n * 0.8)} SOL   /   AI: ${format(n * 0.2)} SOL`
+        : "Enter a non-negative amount in SOL.";
+  };
+  input.oninput();
 }
 function showProject() {
   const p = projects.find((p) => p.name === project);
@@ -1989,7 +2008,7 @@ const walkthrough = [
 ];
 function pilotStory() {
   return wrap(
-    `<section id="example" class="story"><div class="row storyTop"><h2>What does the AI do?</h2>${a("how-it-works", "How GitZec works " + icon("arrow-right"), "inline")}</div>
+    `<section id="example" class="story"><div class="row storyTop"><h2>How AI helps on issue #503</h2>${a("workbench", "AI workbench " + icon("arrow-right"), "inline")}</div>
  <p>See how four roles work together on a real GitHub issue. A human reviews the draft and the original project decides whether to accept it.</p>
  <div class="folio"><div class="roleRail">${walkthrough.map(([name, action, , , ic], j) => `<button data-phase="${j}" aria-pressed="${j === 0}">${icon(ic, 21)}<span>${name}<small>${action}</small></span></button>`).join("")}</div>
  <div class="caseLeaf">${label("Zcash Grant System &nbsp; / &nbsp; #503")}<h3>A broken link in a payment email</h3><div id="caseText" aria-live="polite"></div>
@@ -2432,6 +2451,7 @@ function community() {
         cta("docs", "Full documentation", "book-open"),
       ) +
       process() +
+      pilotStory() +
       wrap(
         `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
       ) +
@@ -2441,6 +2461,7 @@ function community() {
         "Creator fees are shared only if a coin launches and generates fees. Project plans are unsigned and carry no promise of payment.",
         cta("docs#fees", "Try the fee calculator"),
       );
+    bindStory();
     return;
   }
   if (route === "proposals") {
@@ -2514,8 +2535,11 @@ async function start() {
   navigation();
   const main = $("#main");
   if (!route) {
-    main.innerHTML = hero() + pilotStory() + homeEnd();
-    bindStory();
+    main.innerHTML = hero() + process() + directory(projects) + homeEnd();
+    bindDirectory(projects, true);
+    bindFees();
+  } else if (route === "showcase") {
+    main.innerHTML = showcase();
     bindShowcase();
   } else if (route === "workbench") {
     workbench();

@@ -243,6 +243,7 @@ function community() {
         cta("docs", "Full documentation", "book-open"),
       ) +
       process() +
+      pilotStory() +
       wrap(
         `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
       ) +
@@ -252,6 +253,7 @@ function community() {
         "Creator fees are shared only if a coin launches and generates fees. Project plans are unsigned and carry no promise of payment.",
         cta("docs#fees", "Try the fee calculator"),
       );
+    bindStory();
     return;
   }
   if (route === "proposals") {
