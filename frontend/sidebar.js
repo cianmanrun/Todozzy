@@ -3,9 +3,7 @@ function sidebar(ca, social, githubLink) {
   const current =
     route === "project"
       ? "explore"
-      : route === "agents/automatic"
-        ? "agents"
-        : route;
+      : route;
   const menusHTML = menus
     .map(([name, items], i) => {
       const active = items.some(([s]) => s === current);

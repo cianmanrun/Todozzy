@@ -137,6 +137,7 @@ const menus = [
     [
       ["agents", "Agent studio"],
       ["agents/research", "Research workspace"],
+      ["agents/automatic","Issue watch"],
       ["rooms", "Project rooms"],
     ],
   ],

@@ -209,6 +209,8 @@ function community() {
       );
       $("#confirmClear").onclick = () => {
         [
+          "monitor",
+          "watchLog",
           "receipts",
           "routing",
           "rooms",
@@ -272,7 +274,7 @@ function community() {
         "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit=findClaims;
     return;

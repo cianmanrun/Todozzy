@@ -62,3 +62,61 @@ function invitation(){
   }catch(e){out.textContent=scanError(e)}
  };
 }
+function monitorIssues(){
+ const policy=get("search",get("agent",{})),q=String(policy.task||"").trim().toLowerCase();
+ const saved=get("rooms",{}),stars=get("stars",[]);
+ const names=new Set(projects.map(p=>p.name));
+ const tasks=new Map();
+ for(const r of Object.values(saved))if(names.has(r.repo)&&/^\d+$/.test(r.issue))tasks.set(r.repo+"#"+r.issue,{repo:r.repo,num:r.issue,title:r.task,pinned:true});
+ for(const p of projects){
+  if(!stars.includes(p.name)&&((policy.group&&policy.group!==modes[0]&&policy.group!==p.group)||p.stars<Number(policy.min||0)||(policy.max&&p.stars>Number(policy.max))))continue;
+  for(const i of p.issues){
+    const key=p.name+"#"+i.num;
+    if(i.listing||tasks.has(key)||(!stars.includes(p.name)&&![p.name,p.desc,i.title,...(i.labels||[])].join(" ").toLowerCase().includes(q)))continue;
+    tasks.set(key,{repo:p.name,num:i.num,title:i.title,updated:i.updated,pinned:stars.includes(p.name)});
+  }
+ }
+ const rows=[...tasks.values()].sort((a,b)=>Number(b.pinned)-Number(a.pinned)||Date.parse(b.updated||0)-Date.parse(a.updated||0));
+ const seen=get("monitor",{}),total=Math.ceil(rows.length/4);
+ $("#main").innerHTML=intro("Agents · Issue watch","Watch the work.","Track status and comment changes on GitHub. Open a change in the AI workbench to review it before running a model.",cta("agents/research","Edit research filters","search")+cta("rooms","Your rooms","folder-git-2","cream"))+
+ wrap('<div class="columns"><div>'+panel("Watch queue",'<div class="row"><span id="range"></span><button id="poll" class="btn black">Check now</button></div><div id="issueQueue"></div><div class="actions"><button class="btn mini" id="prevBatch">Previous</button><button class="btn mini" id="nextBatch">Next</button></div>')+'</div><aside>'+panel("Automatic checks",'<p>Check up to four visible issues every five minutes while this tab is active. Saved rooms and starred projects come first. GitHub rate limits apply.</p><button class="btn cream" id="startWatch">Start watching</button><p id="watchState" role="status">Paused</p>')+panel("Activity log",'<div id="issueLog"></div>')+'</aside></div>');
+ let offset=0,timer,busy=false;
+ const events=get("watchLog",[]);
+ const render=()=>{
+   $("#range").textContent=rows.length+" issues · "+(total?offset+1:0)+" / "+total;
+   $("#prevBatch").disabled=busy||offset===0;
+   $("#nextBatch").disabled=busy||offset+1>=total;
+   $("#poll").disabled=busy||!total;
+   $("#startWatch").disabled=!total;
+   $("#issueQueue").innerHTML=rows.slice(offset*4,offset*4+4).map(r=>{
+    const key=r.repo+"#"+r.num,record=seen[key];
+    return '<div class="record"><div><small>'+ext("https://github.com/"+r.repo+"/issues/"+r.num,esc(key))+'</small><h3>'+esc(record?.title||r.title)+'</h3><p>'+esc(r.error||(record?record.state+" · "+record.comments+" comments · checked "+record.time:"Awaiting first check"))+'</p>'+a("workbench?repo="+enc(r.repo)+"&issue="+r.num,"Review in AI workbench","inline")+'</div></div>';
+   }).join("")||"<p>Change your research filters or save a project room to watch an issue.</p>";
+   $("#issueLog").innerHTML=events.map(v=>'<div class="record"><div class="break"><b>'+esc(v.key)+'</b><p>'+esc(v.change)+'</p><small>'+esc(v.time)+'</small></div></div>').join("")||"<p>Changes after the first check will appear here. The last 20 are stored on this device.</p>";
+ };
+ const pause=()=>{clearInterval(timer);timer=null;$("#startWatch").textContent="Start watching";$("#watchState").textContent="Paused"};
+ async function check(){
+   if(busy||!total)return;
+   busy=true;render();$("#watchState").textContent="Reading GitHub…";
+   let failed=0;
+   try{
+    await Promise.all(rows.slice(offset*4,offset*4+4).map(async r=>{
+     try{
+      const i=await github(r.repo+"/issues/"+r.num);
+      if(i.pull_request)throw Error("This item is a pull request.");
+      const key=r.repo+"#"+r.num,old=seen[key],time=new Date().toISOString().slice(0,19).replace('T',' ')+" UTC";
+      if(old&&old.updated!==i.updated_at)events.unshift({key,change:old.state+" → "+i.state+" · "+old.comments+" → "+i.comments+" comments",time});
+      seen[key]={title:i.title,state:i.state,updated:i.updated_at,comments:i.comments,time};delete r.error;
+     }catch(e){failed++;r.error=e.message}
+    }));
+    events.splice(20);save("watchLog",events);save("monitor",seen);
+    if(failed)pause();
+    $("#watchState").textContent=failed?failed+" unavailable. Retry manually.":timer?"Watching current page · 5 min":"Check complete · paused";
+   }finally{busy=false;render()}
+ }
+ $("#poll").onclick=check;
+ $("#prevBatch").onclick=()=>{offset--;render()};
+ $("#nextBatch").onclick=()=>{offset++;render()};
+ $("#startWatch").onclick=()=>{if(timer)return pause();timer=setInterval(()=>{if(!document.hidden)check()},300000);$("#startWatch").textContent="Stop watching";check()};
+ render();
+}

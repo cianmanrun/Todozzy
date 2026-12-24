@@ -511,7 +511,8 @@ function work() {
   if (params.has("pr")) $("#form").requestSubmit();
 }
 function studio() {
-  if (route === "launch") launch();
+  if (route === "agents/automatic") monitorIssues();
+  else if (route === "launch") launch();
   else if (route === "rooms") rooms();
   else if (route === "developers") developers();
   else if (route === "work") work();

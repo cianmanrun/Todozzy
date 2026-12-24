@@ -33,6 +33,8 @@ if __name__=='__main__':
         updated=list(pool.map(refresh,old))
     if sum(v is None for v in updated)>len(old)//4:
         raise SystemExit('Too many missing responses. Retaining published directory.')
+    if sum(len(p['prs']) for p in updated if p)<5:
+        raise SystemExit('Incomplete GitHub pull request response.')
     catalog['projects']=[new if new else dict(prev,retainedAt=prev.get('retainedAt',catalog['checked'])) for new,prev in zip(updated,old)]
     catalog['checked']=datetime.now(timezone.utc).isoformat()
     store('catalog',catalog)

@@ -12,6 +12,12 @@ async function start() {
       if(r.sourceIssue && issue && !p.issues.some(i=>i.num===issue.num))p.issues.push(issue);
     }
   }
+  // Keep saved room links valid when an issue rotates out of a snapshot.
+  const room=get("rooms",{})[params.get("repo")+"#"+params.get("issue")];
+  if(room && /^\d+$/.test(room.issue) && ["rooms","workbench","launch"].includes(route)){
+    const p=projects.find(p=>p.name===room.repo);
+    if(p&&!p.issues.some(i=>String(i.num)===String(room.issue)))p.issues.push({num:Number(room.issue),title:room.task,labels:[]});
+  }
   navigation();
   const main = $("#main");
   if (!route) {

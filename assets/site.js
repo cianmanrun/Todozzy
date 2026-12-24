@@ -227,6 +227,7 @@ const menus = [
     [
       ["agents", "Agent studio"],
       ["agents/research", "Research workspace"],
+      ["agents/automatic","Issue watch"],
       ["rooms", "Project rooms"],
     ],
   ],
@@ -376,9 +377,7 @@ function sidebar(ca, social, githubLink) {
   const current =
     route === "project"
       ? "explore"
-      : route === "agents/automatic"
-        ? "agents"
-        : route;
+      : route;
   const menusHTML = menus
     .map(([name, items], i) => {
       const active = items.some(([s]) => s === current);
@@ -1621,7 +1620,8 @@ function work() {
   if (params.has("pr")) $("#form").requestSubmit();
 }
 function studio() {
-  if (route === "launch") launch();
+  if (route === "agents/automatic") monitorIssues();
+  else if (route === "launch") launch();
   else if (route === "rooms") rooms();
   else if (route === "developers") developers();
   else if (route === "work") work();
@@ -1815,6 +1815,7 @@ document.addEventListener('click',async e=>{
  }catch(err){output.textContent=scanError(err)}
  finally{b.disabled=false}
 });
+
 function sourceTools(p,task,put){
  const box=$("#sourceTools");
  box.innerHTML='<summary>Inspect a repository file & test a patch</summary><p>Read public text at a pinned commit. No source is sent to AI until you review a run.</p>'+input("filePath","Repository file path","README.md","README.md", 'maxlength="260"')+'<button type="button" class="btn mini" id="fetchSource">Load source</button><div id="sourceOutput" role="status"></div>';
@@ -1878,6 +1879,64 @@ function invitation(){
     out.innerHTML='<pre class="agentText">'+esc(body)+'</pre><p>Use only a published business address. Review and send in your email app. No address is stored.</p><div class="actions"><a class="btn black" href="mailto:?subject='+enc(subject)+'&body='+enc(body)+'">Open mail app</a><button type="button" class="btn cream" data-copy="'+esc(body)+'">Copy draft</button></div>';
   }catch(e){out.textContent=scanError(e)}
  };
+}
+function monitorIssues(){
+ const policy=get("search",get("agent",{})),q=String(policy.task||"").trim().toLowerCase();
+ const saved=get("rooms",{}),stars=get("stars",[]);
+ const names=new Set(projects.map(p=>p.name));
+ const tasks=new Map();
+ for(const r of Object.values(saved))if(names.has(r.repo)&&/^\d+$/.test(r.issue))tasks.set(r.repo+"#"+r.issue,{repo:r.repo,num:r.issue,title:r.task,pinned:true});
+ for(const p of projects){
+  if(!stars.includes(p.name)&&((policy.group&&policy.group!==modes[0]&&policy.group!==p.group)||p.stars<Number(policy.min||0)||(policy.max&&p.stars>Number(policy.max))))continue;
+  for(const i of p.issues){
+    const key=p.name+"#"+i.num;
+    if(i.listing||tasks.has(key)||(!stars.includes(p.name)&&![p.name,p.desc,i.title,...(i.labels||[])].join(" ").toLowerCase().includes(q)))continue;
+    tasks.set(key,{repo:p.name,num:i.num,title:i.title,updated:i.updated,pinned:stars.includes(p.name)});
+  }
+ }
+ const rows=[...tasks.values()].sort((a,b)=>Number(b.pinned)-Number(a.pinned)||Date.parse(b.updated||0)-Date.parse(a.updated||0));
+ const seen=get("monitor",{}),total=Math.ceil(rows.length/4);
+ $("#main").innerHTML=intro("Agents · Issue watch","Watch the work.","Track status and comment changes on GitHub. Open a change in the AI workbench to review it before running a model.",cta("agents/research","Edit research filters","search")+cta("rooms","Your rooms","folder-git-2","cream"))+
+ wrap('<div class="columns"><div>'+panel("Watch queue",'<div class="row"><span id="range"></span><button id="poll" class="btn black">Check now</button></div><div id="issueQueue"></div><div class="actions"><button class="btn mini" id="prevBatch">Previous</button><button class="btn mini" id="nextBatch">Next</button></div>')+'</div><aside>'+panel("Automatic checks",'<p>Check up to four visible issues every five minutes while this tab is active. Saved rooms and starred projects come first. GitHub rate limits apply.</p><button class="btn cream" id="startWatch">Start watching</button><p id="watchState" role="status">Paused</p>')+panel("Activity log",'<div id="issueLog"></div>')+'</aside></div>');
+ let offset=0,timer,busy=false;
+ const events=get("watchLog",[]);
+ const render=()=>{
+   $("#range").textContent=rows.length+" issues · "+(total?offset+1:0)+" / "+total;
+   $("#prevBatch").disabled=busy||offset===0;
+   $("#nextBatch").disabled=busy||offset+1>=total;
+   $("#poll").disabled=busy||!total;
+   $("#startWatch").disabled=!total;
+   $("#issueQueue").innerHTML=rows.slice(offset*4,offset*4+4).map(r=>{
+    const key=r.repo+"#"+r.num,record=seen[key];
+    return '<div class="record"><div><small>'+ext("https://github.com/"+r.repo+"/issues/"+r.num,esc(key))+'</small><h3>'+esc(record?.title||r.title)+'</h3><p>'+esc(r.error||(record?record.state+" · "+record.comments+" comments · checked "+record.time:"Awaiting first check"))+'</p>'+a("workbench?repo="+enc(r.repo)+"&issue="+r.num,"Review in AI workbench","inline")+'</div></div>';
+   }).join("")||"<p>Change your research filters or save a project room to watch an issue.</p>";
+   $("#issueLog").innerHTML=events.map(v=>'<div class="record"><div class="break"><b>'+esc(v.key)+'</b><p>'+esc(v.change)+'</p><small>'+esc(v.time)+'</small></div></div>').join("")||"<p>Changes after the first check will appear here. The last 20 are stored on this device.</p>";
+ };
+ const pause=()=>{clearInterval(timer);timer=null;$("#startWatch").textContent="Start watching";$("#watchState").textContent="Paused"};
+ async function check(){
+   if(busy||!total)return;
+   busy=true;render();$("#watchState").textContent="Reading GitHub…";
+   let failed=0;
+   try{
+    await Promise.all(rows.slice(offset*4,offset*4+4).map(async r=>{
+     try{
+      const i=await github(r.repo+"/issues/"+r.num);
+      if(i.pull_request)throw Error("This item is a pull request.");
+      const key=r.repo+"#"+r.num,old=seen[key],time=new Date().toISOString().slice(0,19).replace('T',' ')+" UTC";
+      if(old&&old.updated!==i.updated_at)events.unshift({key,change:old.state+" → "+i.state+" · "+old.comments+" → "+i.comments+" comments",time});
+      seen[key]={title:i.title,state:i.state,updated:i.updated_at,comments:i.comments,time};delete r.error;
+     }catch(e){failed++;r.error=e.message}
+    }));
+    events.splice(20);save("watchLog",events);save("monitor",seen);
+    if(failed)pause();
+    $("#watchState").textContent=failed?failed+" unavailable. Retry manually.":timer?"Watching current page · 5 min":"Check complete · paused";
+   }finally{busy=false;render()}
+ }
+ $("#poll").onclick=check;
+ $("#prevBatch").onclick=()=>{offset--;render()};
+ $("#nextBatch").onclick=()=>{offset++;render()};
+ $("#startWatch").onclick=()=>{if(timer)return pause();timer=setInterval(()=>{if(!document.hidden)check()},300000);$("#startWatch").textContent="Stop watching";check()};
+ render();
 }
 // Only identifiers are persisted. Credentials never enter a task, local storage or an export.
 const aiModels = [
@@ -3268,6 +3327,8 @@ function community() {
       );
       $("#confirmClear").onclick = () => {
         [
+          "monitor",
+          "watchLog",
           "receipts",
           "routing",
           "rooms",
@@ -3331,7 +3392,7 @@ function community() {
         "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/", "Visit Pump")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit=findClaims;
     return;
@@ -3365,6 +3426,12 @@ async function start() {
       const issue=r.repo.issues[0];
       if(r.sourceIssue && issue && !p.issues.some(i=>i.num===issue.num))p.issues.push(issue);
     }
+  }
+  // Keep saved room links valid when an issue rotates out of a snapshot.
+  const room=get("rooms",{})[params.get("repo")+"#"+params.get("issue")];
+  if(room && /^\d+$/.test(room.issue) && ["rooms","workbench","launch"].includes(route)){
+    const p=projects.find(p=>p.name===room.repo);
+    if(p&&!p.issues.some(i=>String(i.num)===String(room.issue)))p.issues.push({num:Number(room.issue),title:room.task,labels:[]});
   }
   navigation();
   const main = $("#main");
