@@ -287,7 +287,9 @@ function bindIssues() {
             r.comments +
             (r.comments === 1 ? " comment" : " comments");
         } catch (e) {
-          el.textContent = "Unavailable · retry";
+          const p=projects.find(p=>p.name===project);
+            const i=p?.issues.find(i=>String(i.num)===el.dataset.issue);
+            el.textContent=i?"Snapshot · "+day(p.retainedAt||catalog.checked)+" · "+i.comments+" comments · Retry":"Unavailable · retry";
           toast(e.message);
         } finally {
           el.disabled = false;

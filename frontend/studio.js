@@ -428,7 +428,24 @@ const roles = [
     "Choose a single milestone and define what counts as done. Request review before submitting a draft pull request.",
   ],
 ];
+const pendingReads = new Map();
 async function github(path) {
+  const key="gitzec:public-read:"+path;
+  let cached;
+  try{cached=JSON.parse(sessionStorage.getItem(key))}catch{}
+  if(cached && Date.now()-cached.at<60000)return cached.value;
+  if(pendingReads.has(key))return pendingReads.get(key);
+  const read=readGithub(path).then(value=>{
+    try{
+      const text=JSON.stringify({at:Date.now(),value});
+      if(text.length<90000)sessionStorage.setItem(key,text)
+    }catch{}
+    return value;
+  }).finally(()=>pendingReads.delete(key));
+  pendingReads.set(key,read);
+  return read;
+}
+async function readGithub(path) {
   const r = await fetch("https://api.github.com/repos/" + path, {
     headers: { Accept: "application/vnd.github+json" },
     signal: AbortSignal.timeout(12000),

@@ -107,11 +107,16 @@ function monitorIssues(){
       const key=r.repo+"#"+r.num,old=seen[key],time=new Date().toISOString().slice(0,19).replace('T',' ')+" UTC";
       if(old&&old.updated!==i.updated_at)events.unshift({key,change:old.state+" → "+i.state+" · "+old.comments+" → "+i.comments+" comments",time});
       seen[key]={title:i.title,state:i.state,updated:i.updated_at,comments:i.comments,time};delete r.error;
-     }catch(e){failed++;r.error=e.message}
+     }catch(e){
+        failed++;
+        const project=projects.find(p=>p.name===r.repo);
+        const snapshot=project?.issues.find(i=>String(i.num)===String(r.num));
+        r.error=e.message+" "+(snapshot?"Directory snapshot · "+new Date(project.retainedAt||catalog.checked).toISOString().slice(0,16).replace('T',' ')+" UTC · "+snapshot.comments+" comments.":"Open GitHub for current status.");
+     }
     }));
     events.splice(20);save("watchLog",events);save("monitor",seen);
     if(failed)pause();
-    $("#watchState").textContent=failed?failed+" unavailable. Retry manually.":timer?"Watching current page · 5 min":"Check complete · paused";
+    $("#watchState").textContent=failed?failed+" live checks unavailable. Showing dated records where available.":timer?"Watching current page · 5 min":"Check complete · paused";
    }finally{busy=false;render()}
  }
  $("#poll").onclick=check;

@@ -1076,7 +1076,9 @@ function bindIssues() {
             r.comments +
             (r.comments === 1 ? " comment" : " comments");
         } catch (e) {
-          el.textContent = "Unavailable · retry";
+          const p=projects.find(p=>p.name===project);
+            const i=p?.issues.find(i=>String(i.num)===el.dataset.issue);
+            el.textContent=i?"Snapshot · "+day(p.retainedAt||catalog.checked)+" · "+i.comments+" comments · Retry":"Unavailable · retry";
           toast(e.message);
         } finally {
           el.disabled = false;
@@ -1537,7 +1539,24 @@ const roles = [
     "Choose a single milestone and define what counts as done. Request review before submitting a draft pull request.",
   ],
 ];
+const pendingReads = new Map();
 async function github(path) {
+  const key="gitzec:public-read:"+path;
+  let cached;
+  try{cached=JSON.parse(sessionStorage.getItem(key))}catch{}
+  if(cached && Date.now()-cached.at<60000)return cached.value;
+  if(pendingReads.has(key))return pendingReads.get(key);
+  const read=readGithub(path).then(value=>{
+    try{
+      const text=JSON.stringify({at:Date.now(),value});
+      if(text.length<90000)sessionStorage.setItem(key,text)
+    }catch{}
+    return value;
+  }).finally(()=>pendingReads.delete(key));
+  pendingReads.set(key,read);
+  return read;
+}
+async function readGithub(path) {
   const r = await fetch("https://api.github.com/repos/" + path, {
     headers: { Accept: "application/vnd.github+json" },
     signal: AbortSignal.timeout(12000),
@@ -1925,11 +1944,16 @@ function monitorIssues(){
       const key=r.repo+"#"+r.num,old=seen[key],time=new Date().toISOString().slice(0,19).replace('T',' ')+" UTC";
       if(old&&old.updated!==i.updated_at)events.unshift({key,change:old.state+" → "+i.state+" · "+old.comments+" → "+i.comments+" comments",time});
       seen[key]={title:i.title,state:i.state,updated:i.updated_at,comments:i.comments,time};delete r.error;
-     }catch(e){failed++;r.error=e.message}
+     }catch(e){
+        failed++;
+        const project=projects.find(p=>p.name===r.repo);
+        const snapshot=project?.issues.find(i=>String(i.num)===String(r.num));
+        r.error=e.message+" "+(snapshot?"Directory snapshot · "+new Date(project.retainedAt||catalog.checked).toISOString().slice(0,16).replace('T',' ')+" UTC · "+snapshot.comments+" comments.":"Open GitHub for current status.");
+     }
     }));
     events.splice(20);save("watchLog",events);save("monitor",seen);
     if(failed)pause();
-    $("#watchState").textContent=failed?failed+" unavailable. Retry manually.":timer?"Watching current page · 5 min":"Check complete · paused";
+    $("#watchState").textContent=failed?failed+" live checks unavailable. Showing dated records where available.":timer?"Watching current page · 5 min":"Check complete · paused";
    }finally{busy=false;render()}
  }
  $("#poll").onclick=check;
@@ -1938,6 +1962,7 @@ function monitorIssues(){
  $("#startWatch").onclick=()=>{if(timer)return pause();timer=setInterval(()=>{if(!document.hidden)check()},300000);$("#startWatch").textContent="Stop watching";check()};
  render();
 }
+
 // Only identifiers are persisted. Credentials never enter a task, local storage or an export.
 const aiModels = [
   ["auto", "Auto"],
@@ -3340,8 +3365,9 @@ function community() {
           "listing",
         ].forEach((k) => localStorage.removeItem("gitzec:" + k));
         $("#modal").close();
+        try{for(const k of Object.keys(sessionStorage))if(k.startsWith("gitzec:public-read:"))sessionStorage.removeItem(k)}catch{}
         for (const k of Object.keys(localStorage))
-          if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes."))
+          if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes.") || k.startsWith("gitzec:lookup."))
             localStorage.removeItem(k);
         toast("Local Todozzy data removed");
       };

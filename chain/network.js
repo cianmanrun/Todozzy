@@ -26,16 +26,21 @@ export function lamports(input) {
   const [whole,fraction='']=input.split('.');
   return new BN(whole+fraction.padEnd(9,'0'));
 }
+function requireQuota(r){
+ if(r.status!==429&&r.status!==403)return r;
+ const reset=Number(r.headers.get('x-ratelimit-reset'));
+ throw Error("GitHub live verification unavailable. No signature requested. "+(reset?"Retry after "+new Date(reset*1000).toISOString().slice(11,19)+" UTC.":"Retry later."));
+}
 export async function identity(name) {
   if(!/^[\w-]{1,39}$/.test(name))throw Error("Check the GitHub username.");
-  const r=await fetch('https://api.github.com/users/'+name,{signal:AbortSignal.timeout(10000)});
+  const r=await fetch('https://api.github.com/users/'+name,{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(requireQuota);
   if(!r.ok)throw Error('GitHub could not verify @'+name+'. Check the username or retry later.');
   const x=await r.json();
   if(x.type!=='User'||x.login.toLowerCase()!==name.toLowerCase()||!Number.isSafeInteger(x.id))throw Error("Use an individual GitHub account: @"+name);
   return {id:String(x.id),user:x.login};
 }
 export async function resolve(d,users){
-  const [i,...people]=await Promise.all([fetch('https://api.github.com/repos/'+d.repo+'/issues/'+d.issue,{signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null),...[...users.map(u=>u.user),'cianmanrun'].map(identity)]);
+  const [i,...people]=await Promise.all([fetch('https://api.github.com/repos/'+d.repo+'/issues/'+d.issue,{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(requireQuota).then(r=>r.ok?r.json():null),...[...users.map(u=>u.user),'cianmanrun'].map(identity)]);
   if(!i||i.state!=='open'||i.pull_request||i.locked||i.html_url.toLowerCase()!==('https://github.com/'+d.repo+'/issues/'+d.issue).toLowerCase())throw Error('Choose an open, unlocked issue in its original repository.');
   if(people.at(-1).id!==operator)throw Error("The operations account has changed. Launch stopped.");
   return shares(people.slice(0,-1).map(p=>p.id)).map((x,i)=>({...x,user:people[i].user}));

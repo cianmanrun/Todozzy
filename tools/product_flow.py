@@ -6,6 +6,8 @@ exec(Path('tools/check.py').read_text().split('async def run')[0])
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
  t=b.new_page(viewport={'width':390,'height':844})
+ from public_qa import public_reads
+ public_reads(t)
  t.set_default_timeout(25000)
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))

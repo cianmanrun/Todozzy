@@ -79,3 +79,12 @@ Run `python tools/model_flow.py` for isolated provider and authorization tests, 
 Local inference. On devices with the [browser Prompt API](https://developer.chrome.com/docs/ai/prompt-api), a role can generate an English draft after a user action. The browser may need to download a model. Other browsers can export prompts and import external drafts. Inspect all text before sharing it with an assistant. Treat suggested changes as untrusted. Never include credentials or private code.
 
 Inspect a PR to see the first 30 files and up to 100 check runs for the head commit. Changes from GitHub can be passed to Reviewer as a text excerpt. Watching is opt-in every five minutes while the workbench tab is visible and ends on navigation. The last five differing PR summaries and per-role drafts are local to the selected issue. Export includes those drafts. Clear them individually or through the privacy controls. Only humans submit changes and upstream maintainers control acceptance.
+
+
+## Verification and limits
+
+Run `python tools/check.py --live` for all published routes. Run `tools/flows.py`, `tools/product_flow.py` and `tools/bench_flow.py` with Python and optionally `--live --gh` to exercise published browser flows with authenticated, read-only public GitHub lookups through the local GitHub CLI. This opt-in QA adapter never passes a CLI credential to the site. Normal visitors use the anonymous API. Directory checks retain dated snapshots when rate limited. Live identity and issue checks for launches fail closed.
+
+Issue watch polls up to four visible tickets every five minutes while active. It stops on a failed poll. Personal watches, patch text and saved rooms are browser-specific. Repository directory and activity refreshes run separately in GitHub Actions. The website cannot sign for a visitor, submit a GitHub pull request on its own or send an email without the visitor's mail client.
+
+The dependency lock includes transitive advisories in the Solana and storage SDK trees. Check `npm audit --omit=dev` before a release, distinguish native Node paths from browser artifacts and retest both transaction simulation and upload signing when changing these SDKs. Do not use automatic major-version downgrades as a substitute for testing.

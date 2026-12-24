@@ -222,8 +222,9 @@ function community() {
           "listing",
         ].forEach((k) => localStorage.removeItem("gitzec:" + k));
         $("#modal").close();
+        try{for(const k of Object.keys(sessionStorage))if(k.startsWith("gitzec:public-read:"))sessionStorage.removeItem(k)}catch{}
         for (const k of Object.keys(localStorage))
-          if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes."))
+          if (k.startsWith("gitzec:drafts.") || k.startsWith("gitzec:changes.") || k.startsWith("gitzec:lookup."))
             localStorage.removeItem(k);
         toast("Local Todozzy data removed");
       };
