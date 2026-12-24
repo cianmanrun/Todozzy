@@ -739,7 +739,7 @@ footer {
   font-size: 14px;
 }
 .footgrid strong,
-.footgrid a:not(.brand, .inline) {
+.footgrid a:not(.brand, .inline, .social) {
   display: block;
   margin-bottom: 10px;
 }

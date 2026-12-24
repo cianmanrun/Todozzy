@@ -14,6 +14,9 @@ with sync_playwright() as pw:
     page.evaluate('document.fonts.ready')
     for width in [1440,1024,820,390,360]:
         page.set_viewport_size({'width':width,'height':900})
+        social=page.locator('.footerSocial .social svg').all()
+        assert len(social)==2
+        assert abs(social[0].bounding_box()['y']-social[1].bounding_box()['y'])<1
         left,right=page.locator('.guidePair .panel').all()
         a,b=left.bounding_box(),right.bounding_box()
         if width>700:
