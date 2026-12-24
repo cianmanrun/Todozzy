@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24T11:47:10.096930+00:00",
+  "checked": "2026-12-24T21:22:52.629002+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -171,44 +171,44 @@
     ],
     "zcash/librustzcash": [
       {
-        "sha": "3d45a60930c4c59b28ad95ea2a92d4cb6437928f",
-        "title": "Merge pull request #3777 from zcash/zip48/pq-policy-ranges",
-        "date": "2026-12-23T18:39:42Z"
+        "sha": "bdc8af924dce0f31b6f05de8d34d649c186d0f99",
+        "title": "Merge pull request #3865 from zcash/deps/rusqlite-0.42",
+        "date": "2026-12-24T19:08:16Z"
       },
       {
-        "sha": "f091a4096cfff5d997a7bdea499980030cbf10e1",
-        "title": "Merge pull request #3835 from zcash/dw/pool-migration-generic-engine",
-        "date": "2026-12-23T15:14:45Z"
+        "sha": "5a878d179170737bce3638766efb2e39266d3a1b",
+        "title": "Merge pull request #3863 from zcash/deps/arti-0.49",
+        "date": "2026-12-24T19:08:16Z"
       },
       {
-        "sha": "2db1a6a4afea78ede04ceed8f8f5ecd05d2423da",
-        "title": "Merge pull request #3838 from zcash/dw/test-harness-internal-sapling-nullifier",
-        "date": "2026-12-23T15:04:09Z"
+        "sha": "37fb5d11fdee830c64702b13bdb04268e285ee7d",
+        "title": "zcash_client_sqlite: Document that extension transactions replace the authorizer",
+        "date": "2026-12-24T17:46:21Z"
       },
       {
-        "sha": "93a9ab24be6b81e9e1d24d183302795806503a47",
-        "title": "zcash_client_backend: Fix the nullifier of generated internal Sapling notes",
-        "date": "2026-12-23T11:40:26Z"
+        "sha": "5a244cc48fde34c40245451406d4cb503b2141b7",
+        "title": "zcash_client_sqlite: Migrate to `rusqlite 0.42`",
+        "date": "2026-12-24T17:17:48Z"
       },
       {
-        "sha": "b1b6d55f9c8d8445f3dba60fbe4ecd370990b2ff",
-        "title": "zcash_pool_migration: Take the crossing from the backend in the engine",
-        "date": "2026-12-23T11:33:28Z"
+        "sha": "52112be5fa6392b12b57f969a30e34c1d8b10f9f",
+        "title": "Merge pull request #3861 from zcash/fix/clippy-1.102-recursion-limit",
+        "date": "2026-12-24T16:53:28Z"
       },
       {
-        "sha": "d1b60ab73de11a8d3ae8302d9f818974c961d55f",
-        "title": "Merge pull request #3818 from zcash/dw/pool-migration-sapling-source",
-        "date": "2026-12-23T11:06:55Z"
+        "sha": "f659ba50d1575941045649fd7cc1efe0bc4eac6d",
+        "title": "zcash_client_backend: Migrate to `arti-client 0.49`",
+        "date": "2026-12-24T16:51:42Z"
       },
       {
-        "sha": "4cd82cec0d77f79ab38bc565d817bd2851051d1f",
-        "title": "zcash_pool_migration: Test derivations and pre-ZIP 212 Sapling notes",
-        "date": "2026-12-23T10:28:11Z"
+        "sha": "e7bcc6e255299cf25e5aec8ba6f8e4ea49f811ed",
+        "title": "Update MSRV to 1.92",
+        "date": "2026-12-24T16:51:42Z"
       },
       {
-        "sha": "9bc08581d9383c97ceeed20161e62fad02771a2a",
-        "title": "zcash_pool_migration: Add the Sapling to Ironwood transfer",
-        "date": "2026-12-23T10:28:11Z"
+        "sha": "f838388bfcb3f5c80dc18849f7a804e932c700c2",
+        "title": "zcash_client_backend: Raise the recursion limit for the Tor HTTP futures",
+        "date": "2026-12-24T16:27:54Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -255,6 +255,11 @@
     ],
     "ZcashFoundation/frost-tools": [
       {
+        "sha": "ac61c198e3614cee80f75513c4d700c0e3ef47d8",
+        "title": "docs: mark frost-tools as no longer supported (#617)",
+        "date": "2026-12-24T18:44:01Z"
+      },
+      {
         "sha": "53df99c2bd61f7cb60a0d1f634822a76be3799cf",
         "title": "frost-client: refactor participant to make it easier to use as library (#579)",
         "date": "2026-10-14T19:36:17Z"
@@ -288,11 +293,6 @@
         "sha": "602a21b30f057f41ea96d67627b86e41ef321fef",
         "title": "build(deps): bump codecov/codecov-action from 5.5.1 to 5.5.2 (#571)",
         "date": "2026-08-11T21:22:00Z"
-      },
-      {
-        "sha": "ca4c1ead6873f665fea34fb237e8017204170dcc",
-        "title": "build(deps): bump reviewdog/action-actionlint from 1.68.0 to 1.71.0 (#585)",
-        "date": "2026-08-11T21:21:45Z"
       }
     ],
     "zingolabs/zexcavator": [
@@ -717,44 +717,44 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "4defef016f7c5abb8d830a421ca5f8f16f61cb68",
-        "title": "Merge pull request #3189 from bloxster/i18n/sync-3c0a4e90-partial-20261224",
-        "date": "2026-12-24T08:10:11Z"
+        "sha": "62fb5202db0eb99716124c7390c9e8ca5fe3a6ac",
+        "title": "Merge pull request #3196 from bloxster/i18n/sync-run7-repairs",
+        "date": "2026-12-24T13:29:58Z"
       },
       {
-        "sha": "7bcff7f18ee109c25e3622910d69ac9899d6c47e",
-        "title": "fix CI round 2: record sync passes in manifest tool field (48 entries), regen 4 stale menu-titles, restore Corona de Brillitos entry (ja Top",
-        "date": "2026-12-24T08:02:34Z"
+        "sha": "48efa01235f2fc8ee6644fa91a9679ae31315965",
+        "title": "manifest: record ko handfix pass",
+        "date": "2026-12-24T12:11:30Z"
       },
       {
-        "sha": "8e8dd2fef36d7070ea7b1585afcf647d47b3ee43",
-        "title": "fix CI: restore empty '****' separator line in Top_10 ja/ig (model-reply check)",
-        "date": "2026-12-24T07:53:27Z"
+        "sha": "0b3c182da0359c5e80f1367f880d9202276cffdd",
+        "title": "run 7 scope-reduction: revert ja/ig/ee Top_10 rewrites (regressions vs main), keep only ko/tr Lightwallet handfixes with +handfix provenance",
+        "date": "2026-12-24T12:10:28Z"
       },
       {
-        "sha": "f78d9b7f78b8c82d3b7e120cb7e081a7e43482d8",
-        "title": "fix CI: protected terms + manifest invariant in Top_10 ja/ig, revert stray ko Custodial whitespace",
-        "date": "2026-12-24T07:53:26Z"
+        "sha": "0f9c64215f501b883fb4f118b8fd4df2eb5488d1",
+        "title": "i18n sync a9142278 — 1 unit: 0 pages complete, 1 partial",
+        "date": "2026-12-24T12:05:52Z"
       },
       {
-        "sha": "0c596c2a299576c0f35f5d5cb6503bde0acdad56",
-        "title": "i18n sync 3c0a4e90 — 49 units: 1 page complete, 5 partial",
-        "date": "2026-12-24T07:53:26Z"
+        "sha": "a9142278a8d4b8e708f8774ec22e8923cac9a1e8",
+        "title": "run 7 repairs: ee Top_10 'Valles del Tuy' place-name stop split, ja Top_10 Corona de Brillitos splice (number 16)",
+        "date": "2026-12-24T12:02:38Z"
       },
       {
-        "sha": "9290d198b538a1cb6569c082f77da2eb4a28b6ec",
-        "title": "Merge pull request #3190 from bloxster/i18n/maintenance-20261224T070124Z-711dd5da",
-        "date": "2026-12-24T07:42:45Z"
+        "sha": "1626a2f53f662c6f2d78704e7fcba6ef672d57fa",
+        "title": "i18n sync 2266ed5c — 2 units: 0 pages complete, 1 partial",
+        "date": "2026-12-24T12:01:04Z"
       },
       {
-        "sha": "97c58b0ceb45ae6da11f5613fc4d1598d2e32ab1",
-        "title": "i18n sync 633cdece — 8 units: 0 pages complete, 1 partial",
-        "date": "2026-12-24T07:39:45Z"
+        "sha": "2266ed5ca12336748d8f57bb99b04a94c77d27a3",
+        "title": "ko/tr Lightwallet_Nodes: sentence-boundary nbsp before protected identifiers (mechanical gate fix)",
+        "date": "2026-12-24T11:55:57Z"
       },
       {
-        "sha": "633cdece675c65b7b29483227df442b7b643d015",
-        "title": "i18n sync 3c0a4e90 — 11 units: 2 pages complete, 3 partial",
-        "date": "2026-12-24T07:21:01Z"
+        "sha": "2119f365ff7c0e27478815e16943fb3aacfe4277",
+        "title": "Merge pull request #3194 from bloxster/i18n/sync-4defef01-shards",
+        "date": "2026-12-24T11:50:03Z"
       }
     ],
     "zcash/zips": [
@@ -1221,6 +1221,11 @@
     ],
     "ZcashFoundation/frost": [
       {
+        "sha": "2fcb787c2d4075d087a5b4e63a43760d744f03cb",
+        "title": "docs: add minimal maintenance notice (#1112)",
+        "date": "2026-12-24T18:11:53Z"
+      },
+      {
         "sha": "0966bd1529aa062ad3b621af99e277f976b1c0f0",
         "title": "chore: migrate to 2024 edition (#1076)",
         "date": "2026-07-21T11:22:07Z"
@@ -1254,11 +1259,6 @@
         "sha": "c78dbd362bf5f4bdb97eb4013cc31727a68afc75",
         "title": "feat: bump MSRV to Rust 1.86 & update RustCrypto crates + dependencies (#903)",
         "date": "2026-07-15T18:09:58Z"
-      },
-      {
-        "sha": "2016e44ba4a4757a996300350063b937a2ad33e8",
-        "title": "Add explicit release-drafter permissions (#1061)",
-        "date": "2026-04-23T13:53:04Z"
       }
     ]
   }
