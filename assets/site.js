@@ -296,7 +296,7 @@ async function wallet(afterConnect) {
   ];
   dialog(
     "Connect wallet",
-    `<p>Connect a Solana wallet to see your public address. This step requests no transfer or signature. Drafts stay on this device.</p>${choices.map(([n, w, href], i) => (w?.connect ? `<button class="choice" data-wallet="${i}">${n} <small>Connect</small></button>` : ext(href, n + " <small>Get wallet</small>", "choice"))).join("")}<p id="walletError" role="status"></p>`,
+    `<p>Connect your Solana wallet to use mainnet. Connecting is free. Uploads and transactions require separate approval. On mobile, open this page in your wallet’s browser.</p>${choices.map(([n, w, href], i) => (w?.connect ? `<button class="choice" data-wallet="${i}">${n} <small>Connect</small></button>` : ext(href, n + " <small>Get wallet</small>", "choice"))).join("")}<p id="walletError" role="status"></p>`,
   );
   $$("[data-wallet]").forEach(
     (el) =>
@@ -1053,7 +1053,7 @@ function showProject() {
      )
      .join("")}${ext(gh(p) + "/graphs/contributors", "Contributor history")}`,
  )}
- ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
+ ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Check which GitHub accounts receive a share of creator fees. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
  </aside></div>`)
   );
 }
@@ -1143,7 +1143,7 @@ function bindProject(fn) {
 }
 const validRepo = /^[\w.-]+\/[\w.-]+$/;
 const login = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
-const verifiedURL = (s) => /^https:\/\/[^\s]+$/i.test(s);
+const verifiedURL = s => {try{const u=new URL(s);return s.startsWith("https://")&&!u.username&&!u.password&&!/\s/.test(s)}catch{return false}};
 const getForm = () => Object.fromEntries(new FormData($("#form")));
 function recipients(raw) {
   const users = [
@@ -1174,6 +1174,27 @@ const allocation = (users) =>
     )
     .join("") +
   '<div class="record"><strong>Todozzy AI · @cianmanrun</strong><strong>20%</strong></div>';
+async function prepareArtwork(file) {
+  const img=await createImageBitmap(file);
+  try {
+    if(!img.width||!img.height||img.width*img.height>25000000)throw Error("Choose a smaller image, up to 25 megapixels.");
+    if(file.size<=96*1024 && Math.max(img.width,img.height)<=1200)return file;
+    const canvas=document.createElement("canvas");
+    const ctx=canvas.getContext("2d");
+    for(const edge of [1024,800,640,512,384,256]){
+      const scale=Math.min(1,edge/Math.max(img.width,img.height));
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      ctx.imageSmoothingQuality="high";
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(const quality of [0.94,0.83,0.72]){
+        const output=await new Promise(r=>canvas.toBlob(r,"image/webp",quality));
+        if(output?.size&&output.size<=96*1024)return output;
+      }
+    }
+    throw Error("Use a smaller PNG, JPEG or WebP image.");
+  }finally{img.close()}
+}
 function launch() {
   const draft = get("launch", {}),
     d = params.has("repo") && draft.repo !== params.get("repo") ? {} : draft;
@@ -1182,9 +1203,9 @@ function launch() {
     : "";
   $("#main").innerHTML =
     intro(
-      "Solana · Launch studio",
+      "Solana mainnet · Launch studio",
       "Launch a coin.",
-      "Choose an open GitHub issue and launch on pump.fun. Review your SOL costs and permanent creator fee split in your wallet.",
+      "Choose an open GitHub issue and launch on pump.fun. Check the permanent fee split here, then approve each transaction in your Solana wallet.",
     ) +
     wrap(`<div class="columns"><form id="form">
  ${panel("01 · Choose the project", projectFields(params.get("repo") || d.repo, params.get("issue") || d.issue) + `<p>Missing a project? ${a("developers", "Suggest a public repository", "inline")}</p>`)}
@@ -1195,10 +1216,10 @@ function launch() {
    `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
  <input hidden type="file" id="art" accept="image/png,image/jpeg,image/webp">
  <div class="artPicker"><button type="button" id="pickArtwork" class="btn cream" aria-describedby="artHint artStatus">${icon("folder-git-2")} Choose file</button><span id="artStatus" role="status">${art ? "Saved artwork" : "No file selected"}</span></div>
- <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
+ <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB. Larger images are optimized on this device to fit 96 KB. Check the preview before publishing. Storage quotas may still apply.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
  )}
- ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Zero is allowed. A first buy would go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
- ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Confirm the final simulation before signing the launch.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
+ ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Enter 0 to skip the first buy. Purchased tokens go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
+ ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Review the final SOL debit in the mainnet preflight before signing. Approval sends a real transaction.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
  </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Creator fees are shared through Pump. Revenue depends on trading. The split is permanent.</p><p class="fine">Save or export without a wallet. A live launch requires your own Solana wallet and SOL.</p></aside></div>`);
   const preview = () => {
     const d = getForm(),
@@ -1207,7 +1228,7 @@ function launch() {
       ? allocation(users)
       : "<small>Enter individual GitHub usernames to preview shares.</small>";
     $("#preview").innerHTML =
-      `<div class="portrait">${art ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong></div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
+      `<div class="portrait">${art && !d.uri ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong>${d.uri?"<small>Image from metadata URL</small>":""}</div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
   };
   bindProject((p, i, changed) => {
     if (
@@ -1280,16 +1301,21 @@ function launch() {
     if (!f) return;
     $("#uri").value="";art="";preview();
     const request = ++selection;
+    $("#artStatus").textContent="No file selected";
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 1048576) {
       e.target.value = "";
       return toast("Choose a PNG, JPEG or WebP under 1 MB.");
     }
+    let output;
     try {
-      const img = await createImageBitmap(f);
-      img.close();
-    } catch {
+      $("#artStatus").textContent="Preparing preview…";
+      output=await prepareArtwork(f);
+      if(request!==selection)return;
+    } catch (err) {
+      if(request!==selection)return;
+      $("#artStatus").textContent="No file selected";
       e.target.value = "";
-      return toast("That artwork could not be decoded.");
+      return toast(err.name==="Error"?err.message:"That artwork could not be decoded.");
     }
     const reader = new FileReader();
     reader.onload = () => {
@@ -1297,14 +1323,14 @@ function launch() {
       art = reader.result;
       preview();
       $("#artStatus").textContent =
-        f.type.split("/")[1].toUpperCase() +
+        (output!==f?"Optimized · ":"")+output.type.split("/")[1].toUpperCase() +
         " \u00b7 " +
-        Math.ceil(f.size / 1024) +
+        Math.ceil(output.size / 1024) +
         " KB";
     };
     reader.onerror = () =>
       toast("Unable to read this file. Choose another image.");
-    reader.readAsDataURL(f);
+    reader.readAsDataURL(output);
   };
   $("#save").onclick = () => {
     save("launch", { ...getForm(), art });
@@ -1322,11 +1348,15 @@ function launch() {
     }
     if (current()[1]?.listing) return toast("Select an open upstream issue before launch.");
     if (!art && !d.uri) return toast("Add your token artwork first.");
+    if (!d.description.trim() || !d.mission.trim() || !d.test.trim())return toast("Complete the description, milestone and acceptance check.");
     if (!d.name.trim() || new TextEncoder().encode(d.name).length > 32) return toast("Use a token name of 1–32 UTF-8 bytes.");
     if (d.social && !verifiedURL(d.social)) return toast("Use an HTTPS link.");
+    if(d.uri&&(!verifiedURL(d.uri)||new TextEncoder().encode(d.uri).length>200))return toast("Use an HTTPS metadata URL up to 200 bytes.");
+    if(!d.uri&&art.length>132000)return toast("Reselect your saved artwork to optimize it before uploading.");
+    if(users.some(u=>u.user==="cianmanrun"))return toast("The AI account already has its own share. Choose other developers.");
     dialog(
       "Review allocation",
-      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
+      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>First buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
     );
     $("#realLaunch").onclick=()=>reviewLaunch(d,users,art);
     $("#export").onclick = () => {
@@ -1651,10 +1681,17 @@ const network = () => import("./chain/network.js");
 const sol = n => (n/1e9).toFixed(9)+" SOL";
 const txLink = sig => ext("https://solscan.io/tx/"+enc(sig), "Inspect transaction");
 const acct = key => ext("https://solscan.io/account/"+enc(key),esc(key));
-const scanError = e => /rejected|declined|cancel/i.test(e.message) ? "Wallet request declined. Check Launch history for any earlier steps." : String(e.message||e).slice(0,380);
-function saveSubmission(kind,sig,height,mint){
-  const rows=get("receipts",[]);
-  save("receipts",[{kind,sig,height,mint:String(mint),at:new Date().toISOString()},...rows].slice(0,100));
+const scanError = e => e.code===4001||/user rejected|user declined|request declined|user cancel/i.test(e.message) ? "Wallet request declined. Check Launch history for any earlier steps." : String(e.message||e).slice(0,380);
+function saveSubmission(kind,sig,height,mint,payer){
+  const rows=get("receipts",[]).filter(r=>r.sig!==sig);
+  save("receipts",[{kind,sig,height,payer,mint:String(mint),at:new Date().toISOString()},...rows].slice(0,100));
+}
+async function withLaunchLock(payer,run){
+ if(!navigator.locks)return run();
+ return navigator.locks.request("todozzy-launch:"+payer,{ifAvailable:true},lock=>{
+  if(!lock)throw Error("A launch is already in progress in another tab.");
+  return run();
+ });
 }
 async function reviewLaunch(d,users,art){
   const modal=$("#modal"),w=provider;
@@ -1677,16 +1714,20 @@ async function reviewLaunch(d,users,art){
     view.innerHTML='<p role="status">Checking GitHub identities and the open issue…</p>';
     const net=await network();
     net.lamports(d.buy);
-    const people=await net.resolve(d,users);
-    if(!active())return;
-    const pending=get("receipts",[]).find(r=>r.kind==="submitted");
+    const [people,check]=await Promise.all([net.resolve(d,users),net.preflight(w,d.buy)]);
+    if(!d.uri&&!w.signMessage)throw Error("This wallet cannot sign upload messages. Enter an existing HTTPS metadata URL.");
+    if(!active())throw Error("The connected account changed. Start a new review.");
+    async function checkPrior(){
+    const pending=get("receipts",[]).find(r=>r.kind==="submitted"&&(!r.payer||r.payer===payer));
     if(pending){
       const state=await net.status(pending.sig,pending.height);
-      if(!["failed","finalized"].includes(state))throw Error("Your last launch is "+state+". Inspect the saved signature in Launch history before another submission.");
+      if(!["failed","finalized","expired"].includes(state))throw Error("Your last launch is "+state+". Inspect the saved signature in Launch history before another submission.");
     }
-    const brief='<p><b>'+esc(d.name)+' · $'+esc(d.ticker)+'</b><br>'+esc(d.repo)+' #'+esc(d.issue)+' · '+esc(d.buy)+' SOL first buy</p><small class="break">Payer · '+esc(payer)+'</small>';
+    }
+    await checkPrior();
+    const brief='<p class="fine">Solana mainnet · Balance at review: '+sol(check.balance)+'</p><p><b>' +esc(d.name)+' · $'+esc(d.ticker)+'</b><br>'+esc(d.repo)+' #'+esc(d.issue)+' · '+esc(d.buy)+' SOL first buy</p><small class="break">Payer · '+esc(payer)+'</small>';
     const routes=people.map(p=>'<div class="record"><div class="break">'+ext("https://github.com/"+p.user,"@"+esc(p.user))+' · ID '+p.id+'<br><small>'+acct(p.address)+'</small></div><b>'+p.shareBps/100+'%</b></div>').join("");
-    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will read and compare your existing public metadata.':'Publish your artwork and token details to Arweave. Two separate wallet messages sign permanent uploads. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':'Publish artwork & metadata',async()=>{
+    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will check your public metadata. The milestone and acceptance check stay on this device unless already in your metadata. The issue reference will be on Solana.':'Publish your artwork and token details to Arweave. Two wallet messages sign permanent uploads, including your milestone and acceptance check. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':'Publish artwork & metadata',async()=>{
       const progress=s=>view.textContent=s;
       let uri=d.uri;
       if(uri){
@@ -1703,20 +1744,24 @@ async function reviewLaunch(d,users,art){
         uri=await uploader.publish(w,{...d,symbol:d.ticker,...(/^https:\/\/x\.com\//i.test(d.social)?{x:d.social}:{website:d.social})},blob,s=>{if(!active())throw Error('Review stopped.');progress(s)});
         if(active()){$("#uri").value=uri;save("launch",{...d,art,uri})}
       }
-      if(!active())return;
+      if(!active())throw Error("Review closed or account changed.");
       progress("Reading Solana mainnet and calculating setup costs…");
       const ctx=await net.prepare(w,d,people,uri);
-      if(!active())return;
-      next("02 · Solana mainnet",brief+'<p class="break">Mint · '+String(ctx.mint.publicKey)+'<br>'+ext(uri,"Public metadata")+'</p><p>First buy output · '+(Number(ctx.amount.toString())/1e6).toLocaleString("en-US",{maximumFractionDigits:6})+' tokens<br>Wallet balance · '+sol(ctx.balance)+'<br>Network fees · '+sol(ctx.networkFee)+'<br>Lookup table rent · '+sol(ctx.rent)+'</p><p>'+ctx.setup.length+' setup transaction(s), then one atomic launch. Setup rent can be spent even if you cancel later. The final simulation includes mint and account rent.</p>',"Simulate transaction",async()=>{
-        view.textContent="Simulating on Solana mainnet…";
+      if(!active())throw Error("Wallet changed. Please review again.");
+      next("02 · Solana mainnet",brief+'<p class="break">Mint · '+String(ctx.mint.publicKey)+'<br>'+ext(uri,"Public metadata")+'</p><p>First buy output · '+(Number(ctx.amount.toString())/1e6).toLocaleString("en-US",{maximumFractionDigits:6})+' tokens<br>Wallet balance · '+sol(ctx.balance)+'<br>Network fees · '+sol(ctx.networkFee)+'<br>Lookup table rent · '+sol(ctx.rent)+(ctx.rewardSetup?'<br>Reward account rent · '+sol(ctx.rewardRent):'')+'</p><p>'+(ctx.setup.length+Number(!!ctx.rewardSetup))+' setup transaction(s), then one atomic launch. Setup rent can be spent even if you cancel later. The final simulation includes mint and account rent.</p>',"Check costs & continue",()=>withLaunchLock(payer,async()=>{
+        view.textContent="Checking the transaction on Solana mainnet…";
+        await checkPrior();
+        if(!active())throw Error("Review closed or wallet changed.");
+        const current=await net.resolve(d,users);
+        if(current.some((r,i)=>r.id!==people[i].id))throw Error("A GitHub account changed. Start a new review.");
         const receipt=await net.execute(ctx,w,(kind,sig,height)=>{
-          saveSubmission(kind,sig,height,ctx.mint.publicKey);
+          saveSubmission(kind,sig,height,ctx.mint.publicKey,payer);
           view.innerHTML='<p>Waiting for confirmation… '+txLink(sig)+'</p>';
-        },(sim,isLaunch)=>new Promise(resolve=>{
+        },(sim,isLaunch,kind)=>new Promise(resolve=>{
           if(!active())return resolve(false);
           const cancel=()=>resolve(false);
           modal.addEventListener("close",cancel,{once:true});
-          next(isLaunch?"03 · Sign launch":"Sign lookup table setup",brief+'<p class="note">Simulated wallet debit including fees and rent<br><strong>'+sol(sim.cost)+'</strong></p>'+(isLaunch?'<p>Simulation verified permanent shares.</p>'+routes:'<p>This step creates or extends an address table only. Wait for the separate launch review.</p>'),"Review in wallet",()=>{
+          next(isLaunch?"03 · Sign launch":kind==="rewards"?"Set up Pump reward accounts":"Sign lookup table setup",brief+'<p class="note">Estimated mainnet debit including fees and rent<br><strong>'+sol(sim.cost)+'</strong></p>'+(isLaunch?'<p>Mainnet preflight verified the permanent shares. Signing submits the launch.</p>'+routes:kind==='rewards'?'<p>This step pays rent to open missing GitHub reward accounts. The coin is created separately.</p>'+routes:'<p>This step creates or extends an address table only. Wait for the separate launch review.</p>'),"Review in wallet",()=>{
             modal.removeEventListener("close",cancel);
             view.textContent="Waiting for wallet approval…";
             resolve(true);
@@ -1724,7 +1769,7 @@ async function reviewLaunch(d,users,art){
         }));
         if(!active())return;
         view.innerHTML='<h3>Transaction confirmed</h3><p class="break">Mint · '+ctx.mint.publicKey+'</p><p>'+txLink(receipt)+'</p><p>Public indexing waits for finalization and a second check of the fee allocation.</p>'+cta("launches?sig="+receipt,"Verify launch");
-      });
+      }));
     });
   }catch(e){stop(e)}
 }
@@ -1741,6 +1786,7 @@ async function markets(rows){
   const pairs=await r.json();
   for(const c of batch){
    const best=pairs.filter(p=>p.chainId==='solana'&&p.baseToken?.address===c.mint&&["So11111111111111111111111111111111111111112","EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"].includes(p.quoteToken?.address)).sort((a,b)=>Number(b.volume?.h24||0)-Number(a.volume?.h24||0))[0];
+   delete c.volume;delete c.observed;
    if(best){c.observed=new Date().toISOString();c.volume={"24h":best.volume?.h24,"1h":best.volume?.h1,"5m":best.volume?.m5}}
   }
  }
@@ -1758,7 +1804,9 @@ function syncBoard(coins,draw){
      for(const r of page.records)if(!rows.some(c=>c.mint===r.mint))rows.push(r);
      coins.splice(0,coins.length,...rows);
      cursor=page.before;more.hidden=!cursor;
-     if(route==="trending"&&coins.length)await markets(coins);
+     if(route==="trending"&&coins.length)try{await markets(coins)}catch{
+      draw();note.textContent="Launch receipts verified. Market volume is temporarily unavailable.";return;
+     }
      note.textContent="Finalized · "+coins.length+" verified in loaded pages · "+new Date().toISOString().slice(11,19)+" UTC"+(page.failed?" · "+page.failed+" receipts unavailable. Retry.":"");
      draw();
    }catch(e){note.textContent="Live check unavailable. "+scanError(e);if(!coins.length)$("#coins").innerHTML=blank("Could not verify launches","Retry the mainnet lookup. An unavailable feed does not mean zero launches.")}
@@ -1772,14 +1820,24 @@ function receiptTools(){
  const target=$("#receiptTools");
  if(!target)return;
  const rows=get("receipts",[]);
- target.innerHTML=panel("Verify a launch",'<form id="checkReceipt">'+input("signature","Solana transaction signature","Paste a launch signature",params.get("sig"),"required")+'<button class="btn black">Verify on mainnet</button></form><div id="verified" role="status"></div>')+ (rows.length?panel("Submitted on this device",rows.map(r=>'<div class="record"><div>'+esc(r.kind==='setup'?'Lookup table':r.kind==='distribution'?'Distribution':'Launch')+' · '+day(r.at)+'<br>'+txLink(r.sig)+'</div>'+(r.kind!=='submitted'?'':a('launches?sig='+enc(r.sig),'Check status','inline'))+'</div>').join('')):'');
+ target.innerHTML=panel("Verify a launch",'<form id="checkReceipt">'+input("signature","Solana transaction signature","Paste a launch signature",params.get("sig"),"required")+'<button class="btn black">Verify on mainnet</button></form><div id="verified" role="status"></div>')+ (rows.length?panel("Submitted on this device",rows.map(r=>'<div class="record"><div>'+esc(r.kind==='rejected'?'Preflight rejected':r.kind==='rewards'?'Reward accounts':r.kind==='setup'?'Lookup table':r.kind==='distribution'?'Distribution':'Launch')+' · '+day(r.at)+'<br>'+txLink(r.sig)+'</div>'+(r.kind!=='submitted'?'':a('launches?sig='+enc(r.sig),'Check status','inline'))+'</div>').join('')):'');
  $("#checkReceipt").onsubmit=async e=>{
    e.preventDefault();const el=$("#verified"),sig=$("#signature").value.trim();
    el.textContent="Verifying…";
    try{
     const net=await network(),row=rows.find(r=>r.sig===sig);
-    if(row){const state=await net.status(sig,row.height);if(state!=='finalized'){el.textContent='Transaction status: '+state+'. Check the explorer before retrying.';return}}
+    if(row){
+      for(let attempt=0;attempt<12;attempt++){
+        const state=row.kind==="rejected"?"preflight rejected":await net.status(sig,row.height);
+        if($("#signature").value.trim()!==sig)return;
+        if(state==="finalized")break;
+        el.textContent="Transaction status: "+state+". Check the explorer before retrying.";
+        if(!["confirming","pending"].includes(state)||attempt===11)return;
+        await new Promise(r=>setTimeout(r,2400));
+      }
+    }
     const result=await net.verify(sig);
+    if($("#signature").value.trim()!==sig)return;
     el.innerHTML=result?receiptCard(result):'<p>No matching successful Todozzy launch with locked shares.</p>';
    }catch(e){el.textContent=scanError(e)}
  };
@@ -1823,8 +1881,9 @@ document.addEventListener('click',async e=>{
    if(!can){output.textContent+=' · Pump distribution threshold not met.';return}
    if(!w?.publicKey){output.textContent+=' · Connect a wallet to review distribution costs.';return}
    if(!w.signTransaction||!context||provider!==w)throw Error("Connect a signing wallet and retry.");
-   await net.execute(context,w,(_,signature,height)=>{
-     saveSubmission('distribution',signature,height,record.mint);
+   await net.execute(context,w,(kind,signature,height)=>{
+     saveSubmission(kind==='rejected'?'rejected':'distribution',signature,height,record.mint, String(context.payer));
+     if(kind==='rejected')return;
      output.innerHTML="Submitted · "+txLink(signature);
    },sim=>new Promise(resolve=>{
       dialog("Distribute creator fees",'<p class="break">Mint · '+esc(record.mint)+'</p><p>Move up to '+total+' to the locked Pump accounts. Your wallet pays the network costs. This does not withdraw anyone’s rewards.</p>'+record.recipients.map(r=>'<div class="record"><div class="break">'+acct(r.address)+'</div><b>'+r.shareBps/100+'%</b></div>').join('')+'<p>Simulated debit · '+sol(sim.cost)+'</p><button class="btn black" id="signFees">Review in wallet</button>');
@@ -3178,14 +3237,14 @@ function documentation() {
    "discovery",
    "How projects get listed",
    `<p>The directory covers wallets, node infrastructure, development tools and research. It includes established repositories with open work as well as early projects. Stars are a discovery aid, never a measure of safety or developer consent.</p>
- <p>The snapshot tool reads public repositories and recent GitHub activity. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
+ <p>The directory refresh runs twice daily at 04:23 and 16:23 UTC. Project pages also support live GitHub checks. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
  <p>Featured projects are editorial selections. Check the current state on GitHub before working on an issue. A recent comment, existing pull request or milestone may change the scope.</p>
  <p>Developers can ${a("developers", "request a listing")} with a public repository and a description of the work. A linked issue and acceptance check are optional. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
  )}
  ${doc(
    "roles",
    "Four roles, one task",
-   `<p>Use these roles to divide responsibility in a project room. They form a brief that can be handed to a team or AI coding tool. A role in a brief does not establish that an agent ran.</p>${roles.map(([role, text]) => `<h3>${role}</h3><p>${text}</p>`).join("")}
+   `<p>Use these roles to divide responsibility in a project room. They form a brief that can be handed to a team or AI coding tool. In the AI workbench, load a public source file at its commit, run a role, then check a proposed single-file patch. A clean patch still needs upstream tests.</p>${roles.map(([role, text]) => `<h3>${role}</h3><p>${text}</p>`).join("")}
  <p>When reviewing a proposal, inspect the actual changes and test results. Ask permission before posting a draft pull request. An open draft can change or close without being merged. Only the original maintainers can accept the work.</p>${a("agents/research", "Prepare a research brief", "inline")}`,
  )}
  ${doc(
@@ -3199,22 +3258,22 @@ function documentation() {
    "Where creator fees go",
    `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
  <p>Todozzy locks a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The launch divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
- <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
- <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
+ <h3>AI and API costs</h3><p>The remaining 20% goes to the Pump GitHub rewards account for @cianmanrun (ID 301593180) to support AI operations. A fee allocation alone cannot prove that any of those tasks happened.</p>
+ <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. Exporting a brief does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
  ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
  ${doc(
    "launch",
    "Before a wallet signs",
    `<p>Project coins launch on Solana mainnet paired with SOL. Research and planning need no wallet. A wallet connection only shares a public account. Signing and sending a transaction are separate decisions.</p>
- <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>Where accounts need preparation, inspect that step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} can export an unsigned plan or request wallet approval. Uploaded images and metadata are public on Arweave. The GitHub account @cianmanrun receives the AI allocation via Pump. Verify the account and amount at each step.</p>`,
+ <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>A large launch may require setup for Pump reward accounts or a Solana address lookup table. Review each step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} can export an unsigned plan or request wallet approval. Uploaded images and metadata are public on Arweave. The GitHub account @cianmanrun receives the AI allocation via Pump. Verify the account and amount at each step. Before signing, Todozzy checks the transaction against Solana mainnet. This check spends no SOL. After approval, track the signature in Launch history.</p>`,
  )}
  ${doc(
    "outreach",
    "An invitation, not an endorsement",
-   `<p>The intended onboarding process starts only after a launch and fee allocation have been verified. An invitation should name the source repository, exact mint, mission, developer share and a way to inspect the route through Pump. It should ask for corrections and include a clear opt-out.</p>
+   `<p>Use Developer emails to check a finalized receipt and prepare an invitation for a verified recipient. An invitation should name the source repository, exact mint, mission, developer share and a way to inspect the route through Pump. It should ask for corrections and include a clear opt-out.</p>
  <p>Use a public business contact supplied by the developer. Never guess an address, publish personal contact information or send automated social messages. Limit introductions to one per developer per day and one per developer and project per 30 days. Do not retry an uncertain delivery automatically.</p>
- <p>A developer can decline or ignore an invitation. Email provider acceptance does not prove that a message was read. See ${a("outreach", "developer emails")} for public records.</p>`,
+ <p>You review and send invitations in your own email app. Todozzy does not automatically deliver email or track opens. See ${a("outreach", "developer emails")} for public records.</p>`,
  )}
  ${doc("verify", "Verify three separate records", `<h3>Work</h3><p>Inspect the source repository, issue, pull request, test logs and merge commit. Look for the change in a release if you need proof that it shipped.</p><h3>Allocation</h3><p>Compare the exact mint, fee accounts and percentages in the confirmed transaction with the published plan. A ticker alone cannot identify a coin.</p><h3>Receipt</h3><p>Use the account owner’s official claim process to check available rewards. A fee route shows an intended destination. Only a separate finalized payout proves funds moved. No developer needs to promote or buy a coin to inspect it.</p>${cta("claim", "Look up a GitHub account")}`)}
  ${doc(
@@ -3269,10 +3328,10 @@ function funding() {
           ? "Trending coins."
           : "Coins with a purpose.",
       history
-        ? "Keep personal plans separate from confirmed public launches."
+        ? "Find your wallet submissions, check a signature and inspect finalized launches."
         : trend
           ? "Rank confirmed project coins by observed trading volume over the chosen window."
-          : "Follow the mission, funding allocation and development record behind each confirmed community coin.",
+          : "Open the linked GitHub issue, check the permanent fee split and inspect the Solana receipt for each launch.",
       cta("launch", "Launch studio", "rocket") +
         cta(
           trend ? "scope" : "trending",
@@ -3289,7 +3348,7 @@ function funding() {
       .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
       .join("")}</div>
  ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
- <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Recent activity", "Name A–Z"], "", "Order")}</div>
+ <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Oldest", "Name A–Z"], "", "Order")}</div>
  <div class="actions"><button id="refreshChain" class="btn cream">Refresh</button><span class="fine" role="status" id="chainStatus"></span></div><div id="coins"><p>Loading mainnet receipts…</p></div><button class="btn cream" id="older" hidden>Load older receipts</button>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
   const draw = () => {
     const key = $("#order").value;
@@ -3306,8 +3365,7 @@ function funding() {
       : [...coins].sort((a, b) =>
           key === "Name A–Z"
             ? a.name.localeCompare(b.name)
-            : Date.parse(key === "Newest" ? b.created : b.updated) -
-              Date.parse(key === "Newest" ? a.created : a.updated),
+            : (key === "Newest" ? 1 : -1) * (b.slot-a.slot),
         );
     $("#coins").innerHTML =
       rows
@@ -3418,7 +3476,7 @@ function community() {
         "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>A verified allocation identifies a Pump rewards account. Distribution and withdrawal are separate steps. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit=findClaims;
     return;
@@ -3428,7 +3486,7 @@ function community() {
       intro(
         "Developer outreach",
         "Follow each invitation.",
-        "Review the connection between a project coin and its original contributors. Contact details are kept private.",
+        "Verify a developer’s allocation and draft an invitation. You control whether to send it.",
         cta("developers", "Request support") +
           cta("claim", "Creator claims", "search", "cream"),
       ) +

@@ -206,7 +206,7 @@ async function wallet(afterConnect) {
   ];
   dialog(
     "Connect wallet",
-    `<p>Connect a Solana wallet to see your public address. This step requests no transfer or signature. Drafts stay on this device.</p>${choices.map(([n, w, href], i) => (w?.connect ? `<button class="choice" data-wallet="${i}">${n} <small>Connect</small></button>` : ext(href, n + " <small>Get wallet</small>", "choice"))).join("")}<p id="walletError" role="status"></p>`,
+    `<p>Connect your Solana wallet to use mainnet. Connecting is free. Uploads and transactions require separate approval. On mobile, open this page in your wallet’s browser.</p>${choices.map(([n, w, href], i) => (w?.connect ? `<button class="choice" data-wallet="${i}">${n} <small>Connect</small></button>` : ext(href, n + " <small>Get wallet</small>", "choice"))).join("")}<p id="walletError" role="status"></p>`,
   );
   $$("[data-wallet]").forEach(
     (el) =>

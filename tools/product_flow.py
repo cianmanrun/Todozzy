@@ -1,7 +1,7 @@
 """Exercise real web data, with a refusing provider. Never sign or send."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
-import sys,json
+import sys,json,subprocess
 exec(Path('tools/check.py').read_text().split('async def run')[0])
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
@@ -11,8 +11,9 @@ with sync_playwright() as pw:
  t.set_default_timeout(25000)
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
+ public_key=subprocess.check_output(["node","-e","console.log(require('@solana/web3.js').Keypair.generate().publicKey.toBase58())"],text=True).strip()
  t.add_init_script("""window.testCalls=[];
- window.phantom={solana:{publicKey:'11111111111111111111111111111111',connect:async()=>{testCalls.push('connect');return {publicKey:'11111111111111111111111111111111'}},signMessage:async()=>{testCalls.push('reject');throw Error('User rejected')},signTransaction:async()=>{throw Error('No transaction allowed')}}};""")
+ window.phantom={solana:{publicKey:'11111111111111111111111111111111',connect:async()=>{testCalls.push('connect');return {publicKey:'11111111111111111111111111111111'}},signMessage:async()=>{testCalls.push('reject');throw Error('User rejected')},signTransaction:async()=>{throw Error('No transaction allowed')}}};""".replace("11111111111111111111111111111111",public_key))
  def go(p):
   t.goto(base+p,wait_until='domcontentloaded')
   t.wait_for_selector('#main .wrap')
@@ -62,6 +63,21 @@ with sync_playwright() as pw:
  t.check('#pledge')
  t.click('#form button:not([type])')
  t.click('#realLaunch')
+ expect(t.locator('#settle')).to_contain_text('Insufficient SOL',timeout=35000)
+ assert t.evaluate('testCalls')==['connect']
+ assert t.evaluate("document.querySelector('#preview img').src.length < 132000")
+ t.keyboard.press('Escape')
+ # Isolate the refusing-wallet path. Only this ephemeral test address gets a balance fixture.
+ def funded(route):
+  if route.request.method!='POST':return route.continue_()
+  req=route.request.post_data_json
+  if req.get('method')=='getAccountInfo' and req['params'][0]==public_key:
+   return route.fulfill(status=200,content_type='application/json',json={'jsonrpc':'2.0','id':req['id'],'result':{'context':{'slot':1},'value':{'data':['','base64'],'executable':False,'lamports':100000000,'owner':'11111111111111111111111111111111','rentEpoch':1}}},headers={'access-control-allow-origin':'*'})
+  if req.get('method')=='sendTransaction':raise AssertionError('Refusing wallet must never submit a transaction')
+  return route.continue_()
+ for endpoint in ('https://solana-rpc.publicnode.com/**','https://solana.api.pocket.network/**'):t.route(endpoint,funded)
+ t.click('#form button:not([type])')
+ t.click('#realLaunch')
  expect(t.locator('#settle')).to_contain_text('301593180')
  assert '6041133' in t.inner_text('#settle')
  assert t.evaluate("document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+2")
@@ -74,5 +90,5 @@ with sync_playwright() as pw:
  go('launch/?repo=zingolabs%2Fzingo-pc')
  t.screenshot(path='D:/todo-launch.png')
  assert not errors,errors
- print("Repository source, patch, pending requests, finalized feed, bad signature, identity resolution, mobile review and refused upload passed.")
+ print("Repository source, patch, pending requests, finalized feed, bad signature, identity resolution, artwork size, empty-wallet stop, mobile review and refused upload passed.")
  b.close()

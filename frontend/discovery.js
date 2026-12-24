@@ -264,7 +264,7 @@ function showProject() {
      )
      .join("")}${ext(gh(p) + "/graphs/contributors", "Contributor history")}`,
  )}
- ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Explore proposed shares for individual GitHub contributors. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
+ ${i ? teamBrief(p, i) + panel("Next milestone", `<p>${esc(i.title)}</p><div class="actions">${cta(link("agents/research", p, i.num), "Research", "search", "cream")}${cta(link("rooms", p, i.num), "Project room")}</div>`) + panel("Project funding", "<p>Check which GitHub accounts receive a share of creator fees. No developer endorsement is assumed.</p>" + a("claim", "Look up fee routes", "inline")) : ""}
  </aside></div>`)
   );
 }

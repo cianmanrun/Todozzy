@@ -31,6 +31,8 @@ async def run():
                     body=await t.locator('main').inner_text()
                     if len(body)<115 or 'Could not open this page' in body: failures.add((path,'Missing content: '+body[:75]))
                     if 'Todozzy' not in await t.title() or 'GitZec' in body or 'Githook' in body or 'HATCH' in body: failures.add((path,'Legacy branding'))
+                    for phrase in ('Planning only. This site', 'Token launches and automatic payouts are not live', 'This page does not yet issue tokens', 'No coin or transaction will be created'):
+                        if phrase in body:failures.add((path,'Stale copy: '+phrase))
                     for w in [1440,820,390,360]:
                         await t.set_viewport_size(dict(width=w,height=860))
                         width=await t.evaluate("document.documentElement.scrollWidth")

@@ -32,7 +32,7 @@ function bindProject(fn) {
 }
 const validRepo = /^[\w.-]+\/[\w.-]+$/;
 const login = /^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i;
-const verifiedURL = (s) => /^https:\/\/[^\s]+$/i.test(s);
+const verifiedURL = s => {try{const u=new URL(s);return s.startsWith("https://")&&!u.username&&!u.password&&!/\s/.test(s)}catch{return false}};
 const getForm = () => Object.fromEntries(new FormData($("#form")));
 function recipients(raw) {
   const users = [
@@ -63,6 +63,27 @@ const allocation = (users) =>
     )
     .join("") +
   '<div class="record"><strong>Todozzy AI · @cianmanrun</strong><strong>20%</strong></div>';
+async function prepareArtwork(file) {
+  const img=await createImageBitmap(file);
+  try {
+    if(!img.width||!img.height||img.width*img.height>25000000)throw Error("Choose a smaller image, up to 25 megapixels.");
+    if(file.size<=96*1024 && Math.max(img.width,img.height)<=1200)return file;
+    const canvas=document.createElement("canvas");
+    const ctx=canvas.getContext("2d");
+    for(const edge of [1024,800,640,512,384,256]){
+      const scale=Math.min(1,edge/Math.max(img.width,img.height));
+      canvas.width=Math.max(1,Math.round(img.width*scale));
+      canvas.height=Math.max(1,Math.round(img.height*scale));
+      ctx.imageSmoothingQuality="high";
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      for(const quality of [0.94,0.83,0.72]){
+        const output=await new Promise(r=>canvas.toBlob(r,"image/webp",quality));
+        if(output?.size&&output.size<=96*1024)return output;
+      }
+    }
+    throw Error("Use a smaller PNG, JPEG or WebP image.");
+  }finally{img.close()}
+}
 function launch() {
   const draft = get("launch", {}),
     d = params.has("repo") && draft.repo !== params.get("repo") ? {} : draft;
@@ -71,9 +92,9 @@ function launch() {
     : "";
   $("#main").innerHTML =
     intro(
-      "Solana · Launch studio",
+      "Solana mainnet · Launch studio",
       "Launch a coin.",
-      "Choose an open GitHub issue and launch on pump.fun. Review your SOL costs and permanent creator fee split in your wallet.",
+      "Choose an open GitHub issue and launch on pump.fun. Check the permanent fee split here, then approve each transaction in your Solana wallet.",
     ) +
     wrap(`<div class="columns"><form id="form">
  ${panel("01 · Choose the project", projectFields(params.get("repo") || d.repo, params.get("issue") || d.issue) + `<p>Missing a project? ${a("developers", "Suggest a public repository", "inline")}</p>`)}
@@ -84,10 +105,10 @@ function launch() {
    `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
  <input hidden type="file" id="art" accept="image/png,image/jpeg,image/webp">
  <div class="artPicker"><button type="button" id="pickArtwork" class="btn cream" aria-describedby="artHint artStatus">${icon("folder-git-2")} Choose file</button><span id="artStatus" role="status">${art ? "Saved artwork" : "No file selected"}</span></div>
- <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
+ <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB. Larger images are optimized on this device to fit 96 KB. Check the preview before publishing. Storage quotas may still apply.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
  )}
- ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Zero is allowed. A first buy would go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
- ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Confirm the final simulation before signing the launch.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
+ ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Enter 0 to skip the first buy. Purchased tokens go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
+ ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Review the final SOL debit in the mainnet preflight before signing. Approval sends a real transaction.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
  </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Creator fees are shared through Pump. Revenue depends on trading. The split is permanent.</p><p class="fine">Save or export without a wallet. A live launch requires your own Solana wallet and SOL.</p></aside></div>`);
   const preview = () => {
     const d = getForm(),
@@ -96,7 +117,7 @@ function launch() {
       ? allocation(users)
       : "<small>Enter individual GitHub usernames to preview shares.</small>";
     $("#preview").innerHTML =
-      `<div class="portrait">${art ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong></div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
+      `<div class="portrait">${art && !d.uri ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong>${d.uri?"<small>Image from metadata URL</small>":""}</div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
   };
   bindProject((p, i, changed) => {
     if (
@@ -169,16 +190,21 @@ function launch() {
     if (!f) return;
     $("#uri").value="";art="";preview();
     const request = ++selection;
+    $("#artStatus").textContent="No file selected";
     if (!/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 1048576) {
       e.target.value = "";
       return toast("Choose a PNG, JPEG or WebP under 1 MB.");
     }
+    let output;
     try {
-      const img = await createImageBitmap(f);
-      img.close();
-    } catch {
+      $("#artStatus").textContent="Preparing preview…";
+      output=await prepareArtwork(f);
+      if(request!==selection)return;
+    } catch (err) {
+      if(request!==selection)return;
+      $("#artStatus").textContent="No file selected";
       e.target.value = "";
-      return toast("That artwork could not be decoded.");
+      return toast(err.name==="Error"?err.message:"That artwork could not be decoded.");
     }
     const reader = new FileReader();
     reader.onload = () => {
@@ -186,14 +212,14 @@ function launch() {
       art = reader.result;
       preview();
       $("#artStatus").textContent =
-        f.type.split("/")[1].toUpperCase() +
+        (output!==f?"Optimized · ":"")+output.type.split("/")[1].toUpperCase() +
         " \u00b7 " +
-        Math.ceil(f.size / 1024) +
+        Math.ceil(output.size / 1024) +
         " KB";
     };
     reader.onerror = () =>
       toast("Unable to read this file. Choose another image.");
-    reader.readAsDataURL(f);
+    reader.readAsDataURL(output);
   };
   $("#save").onclick = () => {
     save("launch", { ...getForm(), art });
@@ -211,11 +237,15 @@ function launch() {
     }
     if (current()[1]?.listing) return toast("Select an open upstream issue before launch.");
     if (!art && !d.uri) return toast("Add your token artwork first.");
+    if (!d.description.trim() || !d.mission.trim() || !d.test.trim())return toast("Complete the description, milestone and acceptance check.");
     if (!d.name.trim() || new TextEncoder().encode(d.name).length > 32) return toast("Use a token name of 1–32 UTF-8 bytes.");
     if (d.social && !verifiedURL(d.social)) return toast("Use an HTTPS link.");
+    if(d.uri&&(!verifiedURL(d.uri)||new TextEncoder().encode(d.uri).length>200))return toast("Use an HTTPS metadata URL up to 200 bytes.");
+    if(!d.uri&&art.length>132000)return toast("Reselect your saved artwork to optimize it before uploading.");
+    if(users.some(u=>u.user==="cianmanrun"))return toast("The AI account already has its own share. Choose other developers.");
     dialog(
       "Review allocation",
-      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>Developer buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
+      `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>First buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
     );
     $("#realLaunch").onclick=()=>reviewLaunch(d,users,art);
     $("#export").onclick = () => {

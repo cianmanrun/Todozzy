@@ -1,7 +1,8 @@
 import './shim.js';
-import {PublicKey,Keypair,Connection,TransactionInstruction,TransactionMessage,VersionedTransaction,SystemProgram,ComputeBudgetProgram,AddressLookupTableProgram,AddressLookupTableAccount} from "@solana/web3.js";
+import {PublicKey,Keypair,Connection,SendTransactionError,TransactionInstruction,TransactionMessage,VersionedTransaction,SystemProgram,ComputeBudgetProgram,AddressLookupTableProgram,AddressLookupTableAccount} from "@solana/web3.js";
 import {TOKEN_2022_PROGRAM_ID} from "@solana/spl-token";
 import {OnlinePumpSdk,PUMP_SDK,PUMP_PROGRAM_ID,PUMP_FEE_PROGRAM_ID,socialFeePda,Platform,creatorVaultPda,feeSharingConfigPda,bondingCurvePda,isSharingConfigEditable,newBondingCurve,getBuyV3TokenAmountFromQuoteAmount} from "@pump-fun/pump-sdk";
+import {ed25519} from '@noble/curves/ed25519';
 import BN from "bn.js";
 import bs58 from "bs58";
 export const operator = "301593180";
@@ -57,6 +58,7 @@ export async function instructions(c,payer,mint,d,ids,uri) {
     if(!accounts[idx])ixs.push(await PUMP_SDK.createSocialFeePda({payer,userId:row.id,platform:Platform.GitHub}));
     else if(!accounts[idx].owner.equals(PUMP_FEE_PROGRAM_ID))throw Error("Unexpected owner for a reward account.");
   }
+  const rewardCount=ixs.length-1;
   ixs.push(await PUMP_SDK.createV2Instruction({mint,name:d.name,symbol:d.ticker,uri,creator:payer,user:payer,mayhemMode:false}),
     await PUMP_SDK.createFeeSharingConfig({creator:payer,mint,pool:null}),
     await PUMP_SDK.updateFeeShares({authority:payer,mint,currentShareholders:[payer],newShareholders:list.map(({address,shareBps})=>({address,shareBps})),bondingCurveComplete:false}));
@@ -70,12 +72,26 @@ export async function instructions(c,payer,mint,d,ids,uri) {
     ixs.push(...await PUMP_SDK.buyExactQuoteInV3Instructions({buybackFeeRecipient:global.buybackFeeRecipients[0],bondingCurve:curve,associatedUserAccountInfo:null,mint,user:payer,amount,quoteAmount:budget,slippage:0,tokenProgram:TOKEN_2022_PROGRAM_ID}));
   }
   ixs.push(SystemProgram.transfer({fromPubkey:payer,toPubkey:INDEX,lamports:0}),new TransactionInstruction({programId:MEMO,keys:[],data:Buffer.from(prefix+[d.repo,d.issue,ids.join(',')].join('|'))}));
-  return {ixs,amount};
+  return {ixs,amount,rewardCount};
+}
+export async function preflight(wallet,buy){
+ const payer=new PublicKey(String(wallet.publicKey));
+ if(!PublicKey.isOnCurve(payer.toBytes()))throw Error('Connect a standard Solana signing account.');
+ return read(async c=>{
+   const [account,block,minRent]=await Promise.all([c.getAccountInfo(payer),c.getLatestBlockhash(),c.getMinimumBalanceForRentExemption(82)]);
+   const fee=(await c.getFeeForMessage(mk(payer,[],block.blockhash).message)).value;
+   if(!fee)throw Error('Could not verify the network fee. Please retry.');
+   const balance=account?.lamports||0;
+   if(account&&(!account.owner.equals(SystemProgram.programId)||account.executable||account.data.length))throw Error("Select a standard Solana wallet as fee payer.");
+   const minimum=lamports(buy).toNumber()+fee*2+minRent;
+   if(balance<minimum)throw Error("Insufficient SOL for the first buy, network fee and mint rent. Mainnet balance: "+balance/1e9+" SOL. No upload started.");
+   return {balance,fee:fee*2};
+ });
 }
 export async function prepare(wallet,d,people,uri){
  const payer=new PublicKey(wallet.publicKey.toString()),mint=Keypair.generate(),ids=people.slice(0,-1).map(p=>p.id);
  return read(async c=>{
- const {ixs,amount}=await instructions(c,payer,mint.publicKey,d,ids,uri);
+ const {ixs,amount,rewardCount}=await instructions(c,payer,mint.publicKey,d,ids,uri);
  const {blockhash}=await c.getLatestBlockhash();
  const ctx={c,payer,mint,ids,ixs,amount,uri,tables:[],setup:[],rent:0};
  const key='gitzec:lookup.'+payer;
@@ -94,6 +110,14 @@ export async function prepare(wallet,d,people,uri){
    for(const ix of ixs)for(const k of ix.keys)if(!k.isSigner&&!programs.has(String(k.pubkey))&&!k.pubkey.equals(mint.publicKey))keys.set(String(k.pubkey),k.pubkey);
    const all=[...keys.values()];
    const placeholder=new AddressLookupTableAccount({key:address,state:{authority:payer,deactivationSlot:2n**64n-1n,lastExtendedSlot:0,lastExtendedSlotStartIndex:0,addresses:all}});
+   // Large groups may need their empty Pump reward accounts provisioned first.
+   // Mint creation, the permanent split, the buy and the index must stay atomic.
+   if(!fits(mk(payer,ixs,blockhash,[placeholder]))&&rewardCount){
+     ctx.rewardSetup=[ixs[0],...ixs.splice(1,rewardCount)];
+     const extra=mk(payer,ctx.rewardSetup,blockhash);
+     if(!fits(extra))throw Error("The reward setup exceeds the Solana transaction limit.");
+     ctx.rewardCost=(await simulate(c,extra,payer)).cost;
+   }
    if(!fits(mk(payer,ixs,blockhash,[placeholder])))throw Error("Packet too large. Shorten the metadata URL or reduce the recipient count.");
    if(all.length>25){
      placeholder.state.addresses=all.slice(0,25);
@@ -111,9 +135,10 @@ export async function prepare(wallet,d,people,uri){
  }
  const fee=(await c.getFeeForMessage(mk(payer,[],blockhash).message)).value;
  if(fee==null) throw Error('Quote expired. Retry.');
- ctx.networkFee=fee*(ctx.setup.length+2);
+ ctx.networkFee=fee*(ctx.setup.length+2+Number(!!ctx.rewardSetup));
+ ctx.rewardRent=Math.max(0,(ctx.rewardCost||0)-fee);
  ctx.balance=await c.getBalance(payer);
- if(ctx.balance<=ctx.networkFee+ctx.rent+lamports(d.buy).toNumber())throw Error("Insufficient SOL for the first buy, network fees and account rent. Balance: "+ctx.balance/1e9+" SOL.");
+ if(ctx.balance<=ctx.networkFee+ctx.rent+ctx.rewardRent+lamports(d.buy).toNumber()+await c.getMinimumBalanceForRentExemption(82))throw Error("Insufficient SOL for the first buy, network fees and account rent. Balance: "+ctx.balance/1e9+" SOL.");
  return ctx;
  });
 }
@@ -133,29 +158,48 @@ export async function simulate(c,tx,payer,mint,ids){
 }
 export async function execute(ctx,wallet,progress,approve){
  const {c,payer,mint,ids}=ctx;
- async function send(ixs,launch){
+ async function send(ixs,launch,kind="setup"){
    if(wallet.publicKey?.toString()!==payer.toString())throw Error('Wallet changed. Review again.');
    const block=await c.getLatestBlockhash();
    const tx=mk(payer,ixs,block.blockhash,launch||ctx.distribution?ctx.tables:[]);
    if(!fits(tx))throw Error('Transaction exceeds the packet limit.');
    const sim=await simulate(c,tx,payer,launch?mint.publicKey:null,ids);
-   if(!await approve(sim,launch))throw Error('Stopped before signing.');
+   if(!await approve(sim,launch,kind))throw Error('Stopped before signing.');
    if(wallet.publicKey?.toString()!==payer.toString()||!await c.isBlockhashValid(block.blockhash).then(r=>r.value))throw Error("Wallet changed or review expired. Prepare again.");
    if(launch)tx.sign([mint]);
    const bytes=Buffer.from(tx.message.serialize());
-   const signed=await wallet.signTransaction(tx);
-   if(!bytes.equals(Buffer.from(signed.message.serialize()))||!signed.signatures[0].some(Boolean))throw Error('Wallet did not return the reviewed transaction.');
+   const response=await wallet.signTransaction(tx);
+   if(wallet.publicKey?.toString()!==payer.toString())throw Error('The wallet changed. Nothing was sent.');
+   const result=Array.isArray(response)?response[0]:response;
+   const signed=result?.signedTransaction?VersionedTransaction.deserialize(result.signedTransaction):result;
+   if(!signed?.message || !bytes.equals(Buffer.from(signed.message.serialize())))throw Error('Wallet did not return the reviewed transaction.');
+   // Some injected wallets return only their own signature. Restore the mint
+   // signature only after checking every byte against the reviewed message.
+   if(launch)signed.sign([mint]);
+   const signerKeys=signed.message.staticAccountKeys.slice(0,signed.message.header.numRequiredSignatures);
+   if(signerKeys.length!==signed.signatures.length||signerKeys.some((key,i)=>!ed25519.verify(signed.signatures[i],bytes,key.toBytes())))throw Error('A required signature is invalid. Nothing was sent.');
+   if(await c.getBlockHeight('confirmed')>block.lastValidBlockHeight)throw Error('Wallet approval took too long. Review again. Nothing was sent.');
    const sig=bs58.encode(signed.signatures[0]);
-   progress(launch?'submitted':'setup',sig,block.lastValidBlockHeight);
-   await c.sendRawTransaction(signed.serialize(),{skipPreflight:false,maxRetries:2});
+   progress(launch?'submitted':kind,sig,block.lastValidBlockHeight);
+   try{
+     const accepted=await c.sendRawTransaction(signed.serialize(),{skipPreflight:false,preflightCommitment:'confirmed',maxRetries:2});
+     if(accepted!==sig)throw Error('Unexpected RPC receipt.');
+   }catch(err){
+     if(err instanceof SendTransactionError&&Array.isArray(err.logs)){
+       progress('rejected',sig,block.lastValidBlockHeight);
+       throw Error("Solana rejected preflight. No transaction landed. "+err.logs.filter(s=>/insufficient|failed|Error Message/i.test(s)).slice(-2).join(' ').slice(0,180));
+     }
+     // A timeout after send is ambiguous. Query the exact signature, never mint twice.
+   }
    for(let i=0;i<65;i++){
-     const state=(await c.getSignatureStatuses([sig],{searchTransactionHistory:true})).value[0];
+     const state=await c.getSignatureStatuses([sig],{searchTransactionHistory:true}).then(r=>r.value[0]).catch(()=>null);
      if(state?.err)throw Error("Transaction failed. Inspect the receipt before retrying.");
      if(state&&['finalized','confirmed'].includes(state.confirmationStatus))return sig;
      await delay(1400);
    }
    throw Error("Confirmation pending. Check the signature in Launch history before retrying.");
  }
+ if(ctx.rewardSetup)await send(ctx.rewardSetup,false,"rewards");
  for(const batch of ctx.setup)await send(batch,false);
  if(ctx.setup.length){
    localStorage.setItem(ctx.key,String(ctx.address));
@@ -220,12 +264,18 @@ export async function vaultInfo(id){
  });
 }
 export async function status(sig,lastHeight){
- return read(async c=>{
-  const r=(await c.getSignatureStatuses([sig],{searchTransactionHistory:true})).value[0];
-  if(r)return r.err?'failed':r.confirmationStatus;
-  if(await c.getBlockHeight("finalized")<=lastHeight)return 'pending';
-  return 'unknown';
- });
+ const states=await Promise.allSettled(connections.map(async c=>{
+   if(await c.getGenesisHash()!==chain)throw Error("Invalid cluster");
+   const r=(await c.getSignatureStatuses([sig],{searchTransactionHistory:true})).value[0];
+   if(r)return r.err?'failed':r.confirmationStatus;
+   return await c.getBlockHeight('finalized')>lastHeight+32?'expired':'pending';
+ }));
+ const values=states.filter(v=>v.status==='fulfilled').map(v=>v.value);
+ if(values.includes('finalized'))return 'finalized';
+ if(values.some(v=>v==='processed'||v==='confirmed'))return 'confirming';
+ if(values.includes('failed'))return 'failed';
+ if(values.length===connections.length&&values.every(v=>v==='expired'))return 'expired';
+ return values.includes('pending')?'pending':'unknown';
 }
 
 export async function distribution(sig,wallet) {

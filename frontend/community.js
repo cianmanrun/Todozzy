@@ -35,14 +35,14 @@ function documentation() {
    "discovery",
    "How projects get listed",
    `<p>The directory covers wallets, node infrastructure, development tools and research. It includes established repositories with open work as well as early projects. Stars are a discovery aid, never a measure of safety or developer consent.</p>
- <p>The snapshot tool reads public repositories and recent GitHub activity. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
+ <p>The directory refresh runs twice daily at 04:23 and 16:23 UTC. Project pages also support live GitHub checks. It skips forks, archived repositories and empty codebases. It separates pull requests from issues and keeps up to eight unlocked issues per repository from a recent activity sample. Counts describe the sample, not every open issue. The sample was last collected on ${day(catalog.checked)} UTC.</p>
  <p>Featured projects are editorial selections. Check the current state on GitHub before working on an issue. A recent comment, existing pull request or milestone may change the scope.</p>
  <p>Developers can ${a("developers", "request a listing")} with a public repository and a description of the work. A linked issue and acceptance check are optional. Requests go to GitHub for manual review. A listing is separate from a launch.</p>`,
  )}
  ${doc(
    "roles",
    "Four roles, one task",
-   `<p>Use these roles to divide responsibility in a project room. They form a brief that can be handed to a team or AI coding tool. A role in a brief does not establish that an agent ran.</p>${roles.map(([role, text]) => `<h3>${role}</h3><p>${text}</p>`).join("")}
+   `<p>Use these roles to divide responsibility in a project room. They form a brief that can be handed to a team or AI coding tool. In the AI workbench, load a public source file at its commit, run a role, then check a proposed single-file patch. A clean patch still needs upstream tests.</p>${roles.map(([role, text]) => `<h3>${role}</h3><p>${text}</p>`).join("")}
  <p>When reviewing a proposal, inspect the actual changes and test results. Ask permission before posting a draft pull request. An open draft can change or close without being merged. Only the original maintainers can accept the work.</p>${a("agents/research", "Prepare a research brief", "inline")}`,
  )}
  ${doc(
@@ -56,22 +56,22 @@ function documentation() {
    "Where creator fees go",
    `<div class="splitbar"><div><b>80%</b>Developers</div><div><b>20%</b>AI costs</div></div>
  <p>Todozzy locks a fixed split of each project coin’s creator fees. The split never applies to all trading volume, the initial buy or the token supply.</p><h3>Developer share</h3><p>The launch divides 80% among the individual GitHub accounts you enter. It uses 10,000 basis points per whole and gives any rounding remainder to the first names in order. Verify eligibility, account ownership and the precise destinations before signing anything. A username is not a payment address.</p>
- <h3>AI and API costs</h3><p>The remaining 20% is intended for project research, discussions, reviews and development proposals. A fee allocation alone cannot prove that any of those tasks happened.</p>
- <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. A planner export does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
+ <h3>AI and API costs</h3><p>The remaining 20% goes to the Pump GitHub rewards account for @cianmanrun (ID 301593180) to support AI operations. A fee allocation alone cannot prove that any of those tasks happened.</p>
+ <label>Try an example · creator fees in SOL<input type="number" min="0" step="0.01" id="example" value="10"></label><div class="note" id="math"></div><p>Each launch keeps its own confirmed allocation. Exporting a brief does not reserve funds or guarantee future revenue. Fees may be zero.</p>`,
  )}
  ${doc("treasury", "The Todozzy token ($TODOZZY)", `<p>The official contract address has not been announced. The proposed treasury policy for the official token would divide its own creator rewards equally between agent operations and open-market purchases followed by a supply lock.</p><p>A lock restricts transfers for a specified term. It does not burn tokens. This policy would have no effect on the 80% project developer pool.</p><p>Activation would require a published mint, treasury addresses, schedule, cost and slippage limits, lock contract, lock period and unlock authority. No current buybacks, locks or price support are claimed.</p>`)}
  ${doc(
    "launch",
    "Before a wallet signs",
    `<p>Project coins launch on Solana mainnet paired with SOL. Research and planning need no wallet. A wallet connection only shares a public account. Signing and sending a transaction are separate decisions.</p>
- <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>Where accounts need preparation, inspect that step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} can export an unsigned plan or request wallet approval. Uploaded images and metadata are public on Arweave. The GitHub account @cianmanrun receives the AI allocation via Pump. Verify the account and amount at each step.</p>`,
+ <ol><li>Inspect the exact GitHub repository, issue and public mission. Verify that the project name and artwork can be used.</li><li>Review every recipient and the full creator-fee split. Require a fresh route check before an actual launch.</li><li>Review your first buy, the expected token amount, network fees, any priority fee and Solana account rent. The buy limit is separate from account setup costs.</li><li>A large launch may require setup for Pump reward accounts or a Solana address lookup table. Review each step separately. Account creation can cost rent even if a later launch is abandoned.</li><li>Require coin creation, final fee routing and the chosen buy to succeed together. Stop if a transaction does not match what you reviewed.</li><li>Check a finalized on-chain receipt and the mint before sharing any coin.</li></ol><p>${a("launch", "Launch studio")} can export an unsigned plan or request wallet approval. Uploaded images and metadata are public on Arweave. The GitHub account @cianmanrun receives the AI allocation via Pump. Verify the account and amount at each step. Before signing, Todozzy checks the transaction against Solana mainnet. This check spends no SOL. After approval, track the signature in Launch history.</p>`,
  )}
  ${doc(
    "outreach",
    "An invitation, not an endorsement",
-   `<p>The intended onboarding process starts only after a launch and fee allocation have been verified. An invitation should name the source repository, exact mint, mission, developer share and a way to inspect the route through Pump. It should ask for corrections and include a clear opt-out.</p>
+   `<p>Use Developer emails to check a finalized receipt and prepare an invitation for a verified recipient. An invitation should name the source repository, exact mint, mission, developer share and a way to inspect the route through Pump. It should ask for corrections and include a clear opt-out.</p>
  <p>Use a public business contact supplied by the developer. Never guess an address, publish personal contact information or send automated social messages. Limit introductions to one per developer per day and one per developer and project per 30 days. Do not retry an uncertain delivery automatically.</p>
- <p>A developer can decline or ignore an invitation. Email provider acceptance does not prove that a message was read. See ${a("outreach", "developer emails")} for public records.</p>`,
+ <p>You review and send invitations in your own email app. Todozzy does not automatically deliver email or track opens. See ${a("outreach", "developer emails")} for public records.</p>`,
  )}
  ${doc("verify", "Verify three separate records", `<h3>Work</h3><p>Inspect the source repository, issue, pull request, test logs and merge commit. Look for the change in a release if you need proof that it shipped.</p><h3>Allocation</h3><p>Compare the exact mint, fee accounts and percentages in the confirmed transaction with the published plan. A ticker alone cannot identify a coin.</p><h3>Receipt</h3><p>Use the account owner’s official claim process to check available rewards. A fee route shows an intended destination. Only a separate finalized payout proves funds moved. No developer needs to promote or buy a coin to inspect it.</p>${cta("claim", "Look up a GitHub account")}`)}
  ${doc(
@@ -126,10 +126,10 @@ function funding() {
           ? "Trending coins."
           : "Coins with a purpose.",
       history
-        ? "Keep personal plans separate from confirmed public launches."
+        ? "Find your wallet submissions, check a signature and inspect finalized launches."
         : trend
           ? "Rank confirmed project coins by observed trading volume over the chosen window."
-          : "Follow the mission, funding allocation and development record behind each confirmed community coin.",
+          : "Open the linked GitHub issue, check the permanent fee split and inspect the Solana receipt for each launch.",
       cta("launch", "Launch studio", "rocket") +
         cta(
           trend ? "scope" : "trending",
@@ -146,7 +146,7 @@ function funding() {
       .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
       .join("")}</div>
  ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
- <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Recent activity", "Name A–Z"], "", "Order")}</div>
+ <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Oldest", "Name A–Z"], "", "Order")}</div>
  <div class="actions"><button id="refreshChain" class="btn cream">Refresh</button><span class="fine" role="status" id="chainStatus"></span></div><div id="coins"><p>Loading mainnet receipts…</p></div><button class="btn cream" id="older" hidden>Load older receipts</button>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
   const draw = () => {
     const key = $("#order").value;
@@ -163,8 +163,7 @@ function funding() {
       : [...coins].sort((a, b) =>
           key === "Name A–Z"
             ? a.name.localeCompare(b.name)
-            : Date.parse(key === "Newest" ? b.created : b.updated) -
-              Date.parse(key === "Newest" ? a.created : a.updated),
+            : (key === "Newest" ? 1 : -1) * (b.slot-a.slot),
         );
     $("#coins").innerHTML =
       rows
@@ -275,7 +274,7 @@ function community() {
         "Check the Todozzy directory for confirmed creator-fee routes naming an individual GitHub account.",
       ) +
       wrap(
-        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>An allocation identifies an intended account. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
+        `<div class="columns">${panel("Find my routes", `<form id="form">${input("handle", "GitHub username", "@username", "", "required")}<button class="btn black">${icon("search")} Search records</button><div aria-live="polite" id="routes"></div></form>`)}<aside>${panel("What can I claim?", "<p>A verified allocation identifies a Pump rewards account. Distribution and withdrawal are separate steps. Revenue depends on actual trading. A verified route and a completed payout are separate records.</p><p>Use Pump’s own identity checks for eligible rewards. Todozzy never asks for a wallet private key or recovery phrase.</p>" + ext("https://pump.fun/rewards", "Open Pump Rewards")) + panel("Independent by default", "<p>You can inspect a project without buying, promoting or endorsing its token.</p>" + a("docs#verify", "Verification guide", "inline"))}</aside></div>`,
       );
     $("#form").onsubmit=findClaims;
     return;
@@ -285,7 +284,7 @@ function community() {
       intro(
         "Developer outreach",
         "Follow each invitation.",
-        "Review the connection between a project coin and its original contributors. Contact details are kept private.",
+        "Verify a developer’s allocation and draft an invitation. You control whether to send it.",
         cta("developers", "Request support") +
           cta("claim", "Creator claims", "search", "cream"),
       ) +

@@ -1,5 +1,6 @@
 import "./shim.js";
 import "@dha-team/arbundles/bundle";
+import { ed25519 } from "@noble/curves/ed25519";
 import { PublicKey } from "@solana/web3.js";
 async function upload(wallet, data, type) {
   const signer = {
@@ -8,12 +9,12 @@ async function upload(wallet, data, type) {
     signatureLength: 64,
     publicKey: new PublicKey(wallet.publicKey.toString()).toBuffer(),
     async sign(bytes) {
-      const result = await wallet.signMessage(
-        Buffer.from(Buffer.from(bytes).toString("hex")),
-        "utf8",
-      );
+      const message=Buffer.from(Buffer.from(bytes).toString("hex"));
+      const result=await wallet.signMessage(message,"utf8");
       const signed = Array.isArray(result) ? result[0] : result;
-      return signed.signature || signed;
+      const signature=signed.signature||signed;
+      if(!ed25519.verify(signature,message,signer.publicKey))throw Error("Artwork signature does not match the selected wallet.");
+      return signature;
     },
   };
   const { createData } = globalThis.arbundles;
@@ -24,12 +25,14 @@ async function upload(wallet, data, type) {
     ],
   });
   await item.sign(signer);
+  if(!signer.publicKey.equals(new PublicKey(String(wallet.publicKey)).toBuffer()))throw Error("Wallet changed. Upload stopped.");
   const r = await fetch("https://turbo.ardrive.io/tx/solana", {
     method: "POST",
     headers: { "Content-Type": "application/octet-stream" },
     body: item.getRaw(),
     signal: AbortSignal.timeout(40000),
   });
+  if(r.status===402||r.status===429)throw Error("Storage quota unavailable. Supply an existing public metadata URL or retry later.");
   if (!r.ok)
     throw Error(
       "Arweave upload returned HTTP " +

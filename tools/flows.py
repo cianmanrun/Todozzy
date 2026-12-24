@@ -84,7 +84,9 @@ with sync_playwright() as pw:
  with t.expect_file_chooser() as pick:
   t.click('#pickArtwork')
  pick.value.set_files('assets/todozzy.png')
- expect(t.locator('#artStatus')).to_contain_text('PNG')
+ expect(t.locator('#artStatus')).to_contain_text('Optimized · WEBP')
+ t.wait_for_function("document.querySelector('#preview img')?.naturalWidth>0")
+ assert t.locator('#preview img').first.evaluate("img=>img.src.startsWith('data:image/webp;base64,')&&atob(img.src.split(',')[1]).length<=96*1024")
  assert t.locator('footer .footerSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
  t.wait_for_selector('#preview img')
  t.check('#pledge')
