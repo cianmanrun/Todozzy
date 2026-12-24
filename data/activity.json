@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T23:14:40.647671+00:00",
+  "checked": "2026-12-24T01:16:09.714549+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -213,44 +213,44 @@
     ],
     "zingolabs/zingolib": [
       {
-        "sha": "7283329cbd412d4dd02f4e1a229f176c5f31e2da",
-        "title": "Merge pull request #3461 from zingolabs/ci/nightly-mutants",
-        "date": "2026-12-22T21:09:41Z"
+        "sha": "9d286ce25870e336f0feb2283aeb6babc8bac079",
+        "title": "Merge pull request #3475 from zingolabs/record/c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
+        "date": "2026-12-24T01:13:23Z"
       },
       {
-        "sha": "b256eadd4c8d284b04cfcda6bec02ece037e077f",
-        "title": "ci: run cargo-mutants each night on the day's change",
-        "date": "2026-12-22T19:28:13Z"
+        "sha": "7d945eb7e05589dd40a996ee5d66e258972e8343",
+        "title": "chore(bindings): record the publication of c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
+        "date": "2026-12-24T00:51:07Z"
       },
       {
-        "sha": "147c44a6fafac88ba757281604497b271cc78004",
-        "title": "Merge pull request #3454 from zingolabs/chore/remove-unused-features",
-        "date": "2026-12-22T05:53:58Z"
+        "sha": "c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
+        "title": "Merge pull request #3450 from zingolabs/fix/indexer-switch-restart",
+        "date": "2026-12-24T00:29:31Z"
       },
       {
-        "sha": "98a94e1db2de660ab8ff834a57021c0f6eda9f74",
-        "title": "chore(netutils)!: remove the ping-very-insecure feature",
-        "date": "2026-12-22T04:35:09Z"
+        "sha": "5e48a90275c7fbf2eb2d446d65d881abafd56904",
+        "title": "Merge pull request #3470 from zingolabs/fix/nym-ready-contract",
+        "date": "2026-12-24T00:27:33Z"
       },
       {
-        "sha": "9bbeaedf51f2655d240ce35459bea5aac4ccd5ad",
-        "title": "chore(zingolib): drop the implicit portpicker and tempfile features",
-        "date": "2026-12-22T04:31:52Z"
+        "sha": "45323e7d3eb5bc0d6a1cbe5c570f2ac64a08a24f",
+        "title": "fix(ffi): NymRequestError::GrpcStatus carries detail, a field named message breaks the Kotlin binding",
+        "date": "2026-12-24T00:23:33Z"
       },
       {
-        "sha": "e84105ddbe7097717fe696f6bb82176ab4cda7e2",
-        "title": "Merge pull request #3453 from zingolabs/chore/remove-obsolete-makers-tasks",
-        "date": "2026-12-22T02:06:08Z"
+        "sha": "4be8c9fed1fce8c38f4d5cb4638b2c497a951c2f",
+        "title": "Merge branch 'fix/indexer-switch-restart' into fix/nym-ready-contract",
+        "date": "2026-12-24T00:06:01Z"
       },
       {
-        "sha": "860c86c590a0c1d2307cd3977c2b344ad2c66de1",
-        "title": "chore: remove three makers tasks that nothing references",
-        "date": "2026-12-22T01:52:59Z"
+        "sha": "dae95161bcd6c71d33829fbf2aef651b248b530b",
+        "title": "feat(ffi): requests to any server over Nym: nym_http_get, nym_http_post, nym_grpc_call with JSON in and out",
+        "date": "2026-12-24T00:04:38Z"
       },
       {
-        "sha": "5f9b89a39d7ce4fddddb9191b84656b3b0e166a3",
-        "title": "Merge pull request #3361 from 0xOucan/feat/unrecognized-v7-bundles",
-        "date": "2026-12-21T17:33:55Z"
+        "sha": "7e1d66752c4f37bf512ab2b9e87baa5558f23024",
+        "title": "fix(netutils): a slow link's send rate follows the bytes its gateway acknowledges, pings only prove the mixnet alive",
+        "date": "2026-12-24T00:04:30Z"
       }
     ],
     "ZcashFoundation/frost-tools": [
