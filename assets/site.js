@@ -1784,8 +1784,104 @@ async function reviewLaunch(d,users,art){
 }
 
 function receiptCard(c){
-  return panel(esc(c.name)+" · $"+esc(c.symbol),
+  return panel('<span class="receiptTitle">'+coinLogo(c)+'<span>'+esc(c.name)+" · $"+esc(c.symbol)+"</span></span>",
    '<small>Finalized · '+day(c.created)+' · Slot '+c.slot+'</small><p>'+ext("https://github.com/"+c.repo+"/issues/"+c.issue,esc(c.repo)+" #"+c.issue)+'</p><p class="break">'+ext("https://solscan.io/token/"+c.mint,esc(c.mint))+'</p><div class="actions">'+ext("https://pump.fun/coin/"+c.mint,"View on pump.fun","btn black")+txLink(c.signature)+'<button class="btn cream" data-payout="'+esc(c.signature)+'">Check & distribute fees</button></div><p role="status"></p><details><summary>Verified fee split</summary>'+c.recipients.map(r=>'<div class="record"><div>'+ext("https://api.github.com/user/"+r.id,"GitHub ID "+r.id)+(r.id==="301593180"?" · AI":"")+'<br><small class="break">'+acct(r.address)+'</small></div><b>'+r.shareBps/100+'%</b></div>').join("")+'</details>');
+}
+const coinArtwork=new Map();
+const coinMoney=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2});
+function marketUSD(value){
+  if(!Number.isFinite(value)||value<0)return "Unavailable";
+  return value>0&&value<0.01?"<$0.01":coinMoney.format(value);
+}
+function mediaURL(raw){
+  try{
+    if(typeof raw!=="string"||raw.length>1500)return "";
+    const url=new URL(raw.replace(/^ipfs:\/\/(?:ipfs\/)?/,"https://ipfs.io/ipfs/"));
+    const hosts=["arweave.net","ipfs.io","gateway.pinata.cloud","nftstorage.link","dweb.link","cloudflare-ipfs.com","cdn.dexscreener.com","dd.dexscreener.com","ipfs.decentralized-content.com","ipfs.pump.fun","cf-ipfs.com","pump.mypinata.cloud"];
+    if(url.protocol==="https:"&&!url.username&&!url.password&&!url.port&&hosts.some(h=>url.hostname===h||url.hostname.endsWith("."+h)))return url.href;
+  }catch{}
+  return "";
+}
+async function coinImage(c){
+  const url=mediaURL(c.uri);
+  if(!url)return "";
+  if(!coinArtwork.has(url)){
+    const load=async()=>{
+      const r=await fetch(url,{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(7500)});
+      if(!r.ok||!mediaURL(r.url)||Number(r.headers.get("content-length"))>131072)return "";
+      const reader=r.body.getReader(),text=new TextDecoder();
+      let bytes=0,json="";
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        bytes+=value.byteLength;
+        if(bytes>131072){await reader.cancel();return ""}
+        json+=text.decode(value,{stream:true});
+      }
+      const data=JSON.parse(json+text.decode());
+      return mediaURL(data.image);
+    };
+    coinArtwork.set(url,load().catch(()=>{coinArtwork.delete(url);return ""}));
+    if(coinArtwork.size>120)coinArtwork.delete(coinArtwork.keys().next().value);
+  }
+  return coinArtwork.get(url);
+}
+async function fillArt(box,c){
+  const src=await coinImage(c);
+  if(!box.isConnected)return;
+  const paths=[...new Set([src,mediaURL(c.image)].filter(Boolean))];
+  for(const path of paths){
+    const img=new Image(54,54);
+    img.alt=c.symbol+" token artwork";
+    img.referrerPolicy="no-referrer";img.decoding="async";img.src=path;
+    try{await img.decode()}catch{continue}
+    if(box.isConnected&&img.naturalWidth&&img.naturalHeight){
+      box.replaceChildren(img); box.title="Token artwork";box.removeAttribute("aria-label");
+    }
+    break;
+  }
+}
+function coinLogo(c){
+  const p=projects.find(p=>p.name.toLowerCase()===c.repo.toLowerCase());
+  const hasRepo=p&&avatars[p.owner];
+  const desc=hasRepo?"GitHub avatar for "+c.repo:"Token initials";
+  const art=hasRepo?avatar(p)+'<span class="repoMark">'+gitLogo+'</span>':esc(Array.from(c.symbol).slice(0,2).join("").toUpperCase());
+  return `<span class="coinArt" title="${esc(desc)}" aria-label="${esc(desc)}">${art}</span>`;
+}
+function coinTile(c,period){
+  const mint=esc(c.mint),sig=esc(c.signature);
+  return `<article class="coinTile" data-mint="${mint}">
+    <div class="coinHeading">
+      ${coinLogo(c)}
+      <div><h3 title="${esc(c.name)}">${esc(c.name)}</h3><b>$${esc(c.symbol)}</b></div>
+      <button class="copyMint" data-copy="${mint}" title="Copy mint · ${mint}" aria-label="Copy mint for ${esc(c.symbol)}">${icon("copy",16)}</button>
+    </div>
+    <a class="coinRepo" href="https://github.com/${esc(c.repo)}/issues/${esc(c.issue)}" target="_blank" rel="noopener noreferrer" title="${esc(c.repo)} #${esc(c.issue)}">${gitLogo}<span>${esc(c.repo)}</span><b>#${esc(c.issue)}</b></a>
+    <div class="coinFacts">${coinFacts(c,period)}</div>
+    <div class="coinFoot">${ext("https://pump.fun/coin/"+mint,"pump.fun","coinTrade")}<button type="button" class="coinMore" aria-expanded="false" aria-controls="receipt-${sig}">Details ${icon("chevron-down",15)}</button></div>
+    <div id="receipt-${sig}" class="coinReceipt" hidden>
+      <small>Finalized · ${day(c.created)}<br>Slot ${Number(c.slot).toLocaleString("en-US")}</small>
+      <div class="break">${ext("https://solscan.io/token/"+mint,mint)}</div>
+      <div>${txLink(sig)}</div>
+      <h4>Verified fee split</h4>
+      ${c.recipients.map(r=>`<div class="coinShare">${ext("https://api.github.com/user/"+r.id,(r.id==="301593180"?"AI · ":"")+"ID "+esc(r.id))}<strong>${r.shareBps/100}%</strong><small class="break">${acct(r.address)}</small></div>`).join("")}
+      <div><button type="button" class="btn cream" data-payout="${sig}">Check & distribute fees</button></div><p role="status"></p>
+    </div>
+  </article>`;
+}
+function coinFacts(c,period){
+  const fresh=Date.now()-Date.parse(c.observed)<90000;
+  if(fresh&&(Number.isFinite(c.marketCap)||Number.isFinite(c.volume?.[period])))return `<div><small>Market cap</small><b>${marketUSD(c.marketCap)}</b></div><div><small>${period} volume</small><b>${marketUSD(c.volume?.[period])}</b></div>`;
+  return `<div><small>Launched</small><b>${day(c.created)}</b></div><div><small>Devs / AI</small><b>80% / 20%</b></div>`;
+}
+function wireTiles(rows){
+  for(const tile of $$("#coins .coinTile, #matching .coinTile")){
+    const c=rows.find(r=>r.mint===tile.dataset.mint);
+    if(!c)continue;
+    fillArt(tile.querySelector(".coinArt"),c);
+    const btn=tile.querySelector(".coinMore"),more=tile.querySelector(".coinReceipt");
+    btn.onclick=()=>{more.hidden=!more.hidden;btn.setAttribute("aria-expanded",String(!more.hidden))};
+  }
 }
 async function markets(rows){
  for(let offset=0;offset<rows.length;offset+=30){
@@ -1795,16 +1891,41 @@ async function markets(rows){
   const pairs=await r.json();
   for(const c of batch){
    const best=pairs.filter(p=>p.chainId==='solana'&&p.baseToken?.address===c.mint&&["So11111111111111111111111111111111111111112","EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"].includes(p.quoteToken?.address)).sort((a,b)=>Number(b.volume?.h24||0)-Number(a.volume?.h24||0))[0];
-   delete c.volume;delete c.observed;
-   if(best){c.observed=new Date().toISOString();c.volume={"24h":best.volume?.h24,"1h":best.volume?.h1,"5m":best.volume?.m5}}
+   delete c.volume;delete c.observed;delete c.marketCap;delete c.image;
+   if(best){c.marketCap=best.marketCap;c.image=best.info?.imageUrl;c.observed=new Date().toISOString();c.volume={"24h":best.volume?.h24,"1h":best.volume?.h1,"5m":best.volume?.m5}}
   }
  }
 }
-function syncBoard(coins,draw){
- const note=$("#chainStatus"),more=$("#older"),btn=$("#refreshChain");
- let cursor=null,busy=false;
+function syncBoard(coins,render,redraw){
+ const note=$("#chainStatus"),market=$("#marketStatus"),more=$("#older"),btn=$("#refreshChain");
+ let cursor=null,busy=false,version=0;
+ async function prices(id){
+   const snapshot=coins.map(c=>({...c}));
+   try{
+     await markets(snapshot);
+     if(version!==id)return;
+     for(const c of coins){
+       const data=snapshot.find(x=>x.mint===c.mint);
+       if(data)Object.assign(c,{volume:data.volume,marketCap:data.marketCap,observed:data.observed,image:data.image});
+     }
+     market.textContent=coins.some(c=>c.observed)?"USD · Dexscreener":"";
+   }catch{
+     if(version!==id)return;
+     for(const c of coins){delete c.observed}
+     market.textContent="Market feed unavailable";
+   }
+   if(version!==id)return;
+   if(route==="trending")return;
+   for(const el of $$("#coins .coinTile")){
+     const c=coins.find(x=>x.mint===el.dataset.mint);
+     if(!c)continue;
+     el.querySelector(".coinFacts").innerHTML=coinFacts(c,"24h");
+     if(c.image&&!el.querySelector(".coinArt img:not(.avatar)"))fillArt(el.querySelector(".coinArt"),c);
+   }
+ }
  async function refresh(older=false){
    if(busy)return;
+   const id=++version,oldCount=coins.length;
    busy=more.disabled=btn.disabled=true;
    note.textContent="Checking finalized Solana launches…";
    try{
@@ -1812,18 +1933,24 @@ function syncBoard(coins,draw){
      const rows=older?[...coins]:[];
      for(const r of page.records)if(!rows.some(c=>c.mint===r.mint))rows.push(r);
      coins.splice(0,coins.length,...rows);
-     cursor=page.before;more.hidden=!cursor;
-     if(route==="trending"&&coins.length)try{await markets(coins)}catch{
-      draw();note.textContent="Launch receipts verified. Market volume is temporarily unavailable.";return;
-     }
-     note.textContent="Finalized · "+coins.length+" verified in loaded pages · "+new Date().toISOString().slice(11,19)+" UTC"+(page.failed?" · "+page.failed+" receipts unavailable. Retry.":"");
-     draw();
+     cursor=page.before;
+     market.textContent="";
+     if(!coins.length&&page.failed)throw Error("Receipts unavailable. Please retry.");
+     if(route==="trending"&&coins.length)await prices(id);
+     note.textContent="Finalized · "+coins.length+" verified"+(cursor?" so far":"")+" · "+new Date().toISOString().slice(11,19)+" UTC"+(page.failed?" · "+page.failed+" unavailable. Retry.":"");
+     render(older,!!cursor,oldCount);
+     if(route!=="trending"&&coins.length)void prices(id);
    }catch(e){note.textContent="Live check unavailable. "+scanError(e);if(!coins.length)$("#coins").innerHTML=blank("Could not verify launches","Retry the mainnet lookup. An unavailable feed does not mean zero launches.")}
    finally{busy=more.disabled=btn.disabled=false}
  }
  btn.onclick=()=>refresh();more.onclick=()=>refresh(true);
  refresh();
- if(route==='trending')setInterval(()=>{if(!document.hidden&&!busy&&coins.length)markets(coins).then(draw).catch(()=>{draw();note.textContent='Market refresh failed. Stale volumes are excluded.'})},60000);
+ setInterval(async()=>{
+   if(document.hidden||busy||!coins.length)return;
+   const id=++version;
+   await prices(id);
+   if(id===version&&route==="trending"&&!$("#coins .coinMore[aria-expanded=true]"))redraw();
+ },60000);
 }
 function receiptTools(){
  const target=$("#receiptTools");
@@ -1848,6 +1975,7 @@ function receiptTools(){
     const result=await net.verify(sig);
     if($("#signature").value.trim()!==sig)return;
     el.innerHTML=result?receiptCard(result):'<p>No matching successful Todozzy launch with locked shares.</p>';
+    if(result)fillArt(el.querySelector(".coinArt"),result);
    }catch(e){el.textContent=scanError(e)}
  };
  if(params.has('sig'))$("#checkReceipt").requestSubmit();
@@ -1867,7 +1995,10 @@ async function findClaims(e){
     more.disabled=true;more.textContent='Scanning finalized launches…';
     try{
      const page=await net.board(cursor);
-     for(const c of page.records.filter(c=>c.recipients.some(r=>r.id===u.id))){matching.insertAdjacentHTML('beforeend',receiptCard(c));count++}
+     if(!matching.isConnected)return;
+     const matches=page.records.filter(c=>c.recipients.some(r=>r.id===u.id));
+     for(const c of matches){matching.insertAdjacentHTML('beforeend',coinTile(c,"24h"));count++}
+     wireTiles(matches);
      cursor=page.before;
      more.hidden=!cursor;
      more.textContent='Scan older launches';
@@ -3311,7 +3442,7 @@ const questions = () =>
     ],
     [
       "Will an AI merge code on its own?",
-      "No. This workspace prepares a review brief. Repository maintainers control merges.",
+      "No. The team can draft changes and review code in the workbench. Repository maintainers decide what gets merged.",
     ],
     [
       "Can I remove my listing?",
@@ -3349,16 +3480,24 @@ function funding() {
           "cream",
         ),
     ) +
-    wrap(`<div class="grid stats">${[
-      ["Confirmed launches", coins.length],
-      ["Repositories", count],
-      ["Developer IDs", new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size],
+    wrap(`<div class="grid stats launchStats">${[
+      ["Launches", coins.length],
+      ["Repos", count],
+      ["Developers", new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size],
     ]
       .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
       .join("")}</div>
  ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
- <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Oldest", "Name A–Z"], "", "Order")}</div>
- <div class="actions"><button id="refreshChain" class="btn cream">Refresh</button><span class="fine" role="status" id="chainStatus"></span></div><div id="coins"><p>Loading mainnet receipts…</p></div><button class="btn cream" id="older" hidden>Load older receipts</button>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+ <div class="coinBar">
+   <h2>${trend ? "Volume ranking" : "Public records"}</h2>
+   <div class="coinSearch">${icon("search",17)}<input type="search" id="coinQuery" placeholder="Name, ticker, repo or mint" aria-label="Search loaded coins" autocomplete="off"></div>
+   ${select("order",trend?["24h","1h","5m"]:["Newest","Oldest","Name A–Z"],"",trend?"Volume window":"Order")}
+   <button id="refreshChain" class="square" title="Refresh records" aria-label="Refresh records">${icon("refresh-cw",17)}</button>
+ </div>
+ <div class="coinStatus"><span class="fine" role="status" id="chainStatus"></span><span class="fine" id="marketStatus"></span></div>
+ <div id="coins" class="coinGrid"><p>Loading mainnet receipts…</p></div>
+ <div class="coinPage"><div id="coinPager"></div><button class="btn cream" id="older" hidden>Load older receipts</button></div>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+  let page=0,hasOlder=false;
   const draw = () => {
     const key = $("#order").value;
     const stats=[coins.length,new Set(coins.map(c=>c.repo)).size,new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size];
@@ -3376,21 +3515,41 @@ function funding() {
             ? a.name.localeCompare(b.name)
             : (key === "Newest" ? 1 : -1) * (b.slot-a.slot),
         );
-    $("#coins").innerHTML =
-      rows
-        .map(c=> (trend?'<p class="note">'+esc(key)+' volume · $'+Number(c.volume[key]).toLocaleString()+'</p>':'')+receiptCard(c))
-        .join("") ||
+    const term=$("#coinQuery").value.trim().toLowerCase().replace(/^\$/,"");
+    const filtered=term?rows.filter(c=>[c.name,c.symbol,c.repo,c.mint,"#"+c.issue].some(v=>v.toLowerCase().includes(term))):rows;
+    const pages=Math.ceil(filtered.length/12);
+    page=Math.max(0,Math.min(page,pages-1));
+    const visible=filtered.slice(page*12,page*12+12);
+    const period=trend?key:"24h";
+    const container=$("#coins");
+    const opened=new Set($$("#coins .coinMore[aria-expanded=true]").map(btn=>btn.closest("article").dataset.mint));
+    container.innerHTML=visible.map(c=>coinTile(c,period)).join("") ||
+      (term?blank("No matches in loaded coins","Try another ticker, mint or repository.",'<button class="btn cream" id="clearCoinQuery">Clear search</button>'):
       blank(
         trend ? "No eligible markets for " + key : "No confirmed launches yet",
-        trend
-          ? "The catalogue has no fresh market records for this interval."
-          : "When a launch is confirmed, its project, mint and fee records belong here. Personal drafts stay private.",
-        cta("explore", "Explore projects"),
-      );
+        trend ? "No fresh trading volume is available for this interval." : "New coins appear here after their Solana transactions are finalized.",
+        cta("explore","Explore projects"),
+      ));
+    wireTiles(visible);
+    for(const card of $$("#coins .coinTile"))if(opened.has(card.dataset.mint))card.querySelector(".coinMore").click();
+    if($("#clearCoinQuery"))$("#clearCoinQuery").onclick=()=>{$("#coinQuery").value="";draw();$("#coinQuery").focus()};
+    const pager=$("#coinPager");
+    pager.innerHTML=pages>1?`<button class="square" aria-label="Previous page" ${page===0?"disabled":""}>${icon("chevron-left")}</button><span>Page ${page+1} of ${pages}</span><button class="square" aria-label="Next page" ${page>=pages-1?"disabled":""}>${icon("chevron-right")}</button>`:"";
+    pager.querySelectorAll("button").forEach((btn,i)=>btn.onclick=()=>{page+=i?1:-1;draw();$(".coinBar").scrollIntoView({block:"start"});pager.querySelector("button:not(:disabled)")?.focus({preventScroll:true})});
+    $("#older").hidden=!hasOlder||page<pages-1;
   };
-  $("#order").onchange = draw;
+  const queryChange=()=>{page=0;draw()};
+  $("#order").onchange=queryChange;
+  $("#coinQuery").oninput=queryChange;
+  $("#coinQuery").disabled=$("#order").disabled=true;
   $$(".stats .money").forEach(el=>el.textContent="…");
-  syncBoard(coins,draw);receiptTools();
+  syncBoard(coins,(older,more,oldCount)=>{
+    hasOlder=more;
+    if(!older)page=0;
+    else if(!trend&&!$("#coinQuery").value&&$("#order").value==="Newest")page=Math.floor(oldCount/12);
+    $("#coinQuery").disabled=$("#order").disabled=false;
+    draw();
+  },draw);receiptTools();
 }
 const homeFunding = () =>
   `<div class="actions jump">${a("launches", "Launch history", "inline")}${a("claim", "Creator claims", "inline")}${a("docs#fees", "Fee policy", "inline")}</div>`;
@@ -3452,7 +3611,7 @@ function community() {
       process() +
       pilotStory() +
       wrap(
-        `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
+        `<div class="duo guidePair">${panel("Meet the team", roles.map((v) => faq(...v)).join("")+a("workbench","Open workbench "+icon("arrow-up-right",16),"inline guideLink"))}${panel("Before you start", questions())}</div>`,
       ) +
       intro(
         "The fee split",

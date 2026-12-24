@@ -100,7 +100,7 @@ const questions = () =>
     ],
     [
       "Will an AI merge code on its own?",
-      "No. This workspace prepares a review brief. Repository maintainers control merges.",
+      "No. The team can draft changes and review code in the workbench. Repository maintainers decide what gets merged.",
     ],
     [
       "Can I remove my listing?",
@@ -138,16 +138,24 @@ function funding() {
           "cream",
         ),
     ) +
-    wrap(`<div class="grid stats">${[
-      ["Confirmed launches", coins.length],
-      ["Repositories", count],
-      ["Developer IDs", new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size],
+    wrap(`<div class="grid stats launchStats">${[
+      ["Launches", coins.length],
+      ["Repos", count],
+      ["Developers", new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size],
     ]
       .map(([n, v]) => `<div>${label(n)}<span class="money">${v}</span></div>`)
       .join("")}</div>
  ${history && draft ? panel("Saved on this device", `<div class="record"><div><h3>${esc(draft.name || "Untitled plan")}</h3>${esc(draft.repo)} · Unsigned draft</div>${cta("launch", "Resume")}</div>`) : ""}
- <div class="row filters"><h2>${trend ? "Volume ranking" : "Public records"}</h2>${select("order", trend ? ["24h", "1h", "5m"] : ["Newest", "Oldest", "Name A–Z"], "", "Order")}</div>
- <div class="actions"><button id="refreshChain" class="btn cream">Refresh</button><span class="fine" role="status" id="chainStatus"></span></div><div id="coins"><p>Loading mainnet receipts…</p></div><button class="btn cream" id="older" hidden>Load older receipts</button>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+ <div class="coinBar">
+   <h2>${trend ? "Volume ranking" : "Public records"}</h2>
+   <div class="coinSearch">${icon("search",17)}<input type="search" id="coinQuery" placeholder="Name, ticker, repo or mint" aria-label="Search loaded coins" autocomplete="off"></div>
+   ${select("order",trend?["24h","1h","5m"]:["Newest","Oldest","Name A–Z"],"",trend?"Volume window":"Order")}
+   <button id="refreshChain" class="square" title="Refresh records" aria-label="Refresh records">${icon("refresh-cw",17)}</button>
+ </div>
+ <div class="coinStatus"><span class="fine" role="status" id="chainStatus"></span><span class="fine" id="marketStatus"></span></div>
+ <div id="coins" class="coinGrid"><p>Loading mainnet receipts…</p></div>
+ <div class="coinPage"><div id="coinPager"></div><button class="btn cream" id="older" hidden>Load older receipts</button></div>${history ? '<div id="receiptTools"></div>' : ""}${trend ? panel("How rankings work", "<p>Only indexed project mints with positive measured USD volume qualify. The preferred market is the most active eligible SOL or USDC pool by 24-hour volume. Current measurements must be less than 90 seconds old. Unavailable values stay unranked.</p><p>Volume may include automated trading. A ranking is not an investment recommendation. Fully diluted value is never substituted for market cap.</p>") : homeFunding()}</div>`);
+  let page=0,hasOlder=false;
   const draw = () => {
     const key = $("#order").value;
     const stats=[coins.length,new Set(coins.map(c=>c.repo)).size,new Set(coins.flatMap(c=>c.recipients.slice(0,-1).map(r=>r.id))).size];
@@ -165,21 +173,41 @@ function funding() {
             ? a.name.localeCompare(b.name)
             : (key === "Newest" ? 1 : -1) * (b.slot-a.slot),
         );
-    $("#coins").innerHTML =
-      rows
-        .map(c=> (trend?'<p class="note">'+esc(key)+' volume · $'+Number(c.volume[key]).toLocaleString()+'</p>':'')+receiptCard(c))
-        .join("") ||
+    const term=$("#coinQuery").value.trim().toLowerCase().replace(/^\$/,"");
+    const filtered=term?rows.filter(c=>[c.name,c.symbol,c.repo,c.mint,"#"+c.issue].some(v=>v.toLowerCase().includes(term))):rows;
+    const pages=Math.ceil(filtered.length/12);
+    page=Math.max(0,Math.min(page,pages-1));
+    const visible=filtered.slice(page*12,page*12+12);
+    const period=trend?key:"24h";
+    const container=$("#coins");
+    const opened=new Set($$("#coins .coinMore[aria-expanded=true]").map(btn=>btn.closest("article").dataset.mint));
+    container.innerHTML=visible.map(c=>coinTile(c,period)).join("") ||
+      (term?blank("No matches in loaded coins","Try another ticker, mint or repository.",'<button class="btn cream" id="clearCoinQuery">Clear search</button>'):
       blank(
         trend ? "No eligible markets for " + key : "No confirmed launches yet",
-        trend
-          ? "The catalogue has no fresh market records for this interval."
-          : "When a launch is confirmed, its project, mint and fee records belong here. Personal drafts stay private.",
-        cta("explore", "Explore projects"),
-      );
+        trend ? "No fresh trading volume is available for this interval." : "New coins appear here after their Solana transactions are finalized.",
+        cta("explore","Explore projects"),
+      ));
+    wireTiles(visible);
+    for(const card of $$("#coins .coinTile"))if(opened.has(card.dataset.mint))card.querySelector(".coinMore").click();
+    if($("#clearCoinQuery"))$("#clearCoinQuery").onclick=()=>{$("#coinQuery").value="";draw();$("#coinQuery").focus()};
+    const pager=$("#coinPager");
+    pager.innerHTML=pages>1?`<button class="square" aria-label="Previous page" ${page===0?"disabled":""}>${icon("chevron-left")}</button><span>Page ${page+1} of ${pages}</span><button class="square" aria-label="Next page" ${page>=pages-1?"disabled":""}>${icon("chevron-right")}</button>`:"";
+    pager.querySelectorAll("button").forEach((btn,i)=>btn.onclick=()=>{page+=i?1:-1;draw();$(".coinBar").scrollIntoView({block:"start"});pager.querySelector("button:not(:disabled)")?.focus({preventScroll:true})});
+    $("#older").hidden=!hasOlder||page<pages-1;
   };
-  $("#order").onchange = draw;
+  const queryChange=()=>{page=0;draw()};
+  $("#order").onchange=queryChange;
+  $("#coinQuery").oninput=queryChange;
+  $("#coinQuery").disabled=$("#order").disabled=true;
   $$(".stats .money").forEach(el=>el.textContent="…");
-  syncBoard(coins,draw);receiptTools();
+  syncBoard(coins,(older,more,oldCount)=>{
+    hasOlder=more;
+    if(!older)page=0;
+    else if(!trend&&!$("#coinQuery").value&&$("#order").value==="Newest")page=Math.floor(oldCount/12);
+    $("#coinQuery").disabled=$("#order").disabled=false;
+    draw();
+  },draw);receiptTools();
 }
 const homeFunding = () =>
   `<div class="actions jump">${a("launches", "Launch history", "inline")}${a("claim", "Creator claims", "inline")}${a("docs#fees", "Fee policy", "inline")}</div>`;
@@ -241,7 +269,7 @@ function community() {
       process() +
       pilotStory() +
       wrap(
-        `<div class="duo">${panel("Meet the team", roles.map((v) => faq(...v)).join(""))}${panel("Before you start", questions())}</div>`,
+        `<div class="duo guidePair">${panel("Meet the team", roles.map((v) => faq(...v)).join("")+a("workbench","Open workbench "+icon("arrow-up-right",16),"inline guideLink"))}${panel("Before you start", questions())}</div>`,
       ) +
       intro(
         "The fee split",

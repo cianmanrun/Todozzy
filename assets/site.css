@@ -3108,3 +3108,165 @@ body {
 #routes .record,#coins .record,#receiptTools .record {min-width:0}
 #settle button,#sourceTools button,#routes button {white-space:normal}
 @media(max-width:600px){#settle h3{font-size:20px}#settle .record {gap:8px}#settle .record .inline{overflow-wrap:anywhere}#settle .actions .btn{width:100%}}
+
+
+/* A grid owns the gap between its children. Keep vertical margins in stacks only. */
+:is(.duo,.columns,.grid,.benchGrid) > :is(.panel,.blank) + :is(.panel,.blank){margin-block-start:0}
+:is(.duo,.columns,.grid,.benchGrid) > *{min-width:0}
+.duo > label + label{margin-block-start:16px}
+.guidePair{gap:clamp(18px,2vw,28px);align-items:stretch}
+.guidePair .panel{display:flex;flex-direction:column;padding-bottom:clamp(16px,1.7vw,24px)}
+.guidePair .panel h2{line-height:1.15;margin:0 0 20px}
+.guidePair summary{line-height:1.5}
+.guidePair .guideLink{border-block-start:1px solid var(--line);padding-block:17px;display:flex;justify-content:space-between;margin-top:auto;line-height:1.5}
+.guidePair details > div{line-height:1.65;color:#49463f;overflow-wrap:anywhere}
+.guidePair details:last-child{margin-bottom:0}
+.columns .panel h2,.panel .row h2{overflow-wrap:anywhere;text-wrap:balance}
+.panel > .row h2,.panel > .row h3{margin-block:0}
+.panel > .row + :is(p,form,details,.record){margin-top:16px}
+.panel .actions:empty,.panel p[role=status]:empty,.actions:empty{display:none}
+.panel summary{overflow-wrap:anywhere}
+.section > .jump:last-child{margin-bottom:0}
+:is(.section,.panel) > .filters:first-child{margin-top:0}
+:is(.section,.panel) > :is(h2,h3):first-child{margin-top:0}
+.section > .columns > div > .panel:first-child{margin-top:0}
+@media(max-width:700px){
+ .duo:has(>label){gap:14px;margin-block:16px}
+ .duo:has(>label) > label{margin:0}
+ .guidePair{gap:20px}
+ .guidePair .guideLink{padding-bottom:5px}
+ .guidePair .panel h2{margin-bottom:16px}
+ .section > .jump{gap:12px 22px;align-items:flex-start}
+}
+
+/* Launch directory */
+:where(html[data-route=scope],html[data-route=trending],html[data-route=launches]) .intro .wrap{padding-block:clamp(25px,2.4vw,36px)}
+:is([data-route=scope],[data-route=trending],[data-route=launches]) .intro h1{font-size:clamp(38px,4.1vw,60px);margin-block:8px 12px}
+:is([data-route=scope],[data-route=trending],[data-route=launches]) .intro p{font-size:17px;max-width:680px;margin:0}
+:is([data-route=scope],[data-route=trending],[data-route=launches]) .intro .actions{margin-top:20px}
+.section:has(>.launchStats){padding-block:28px 42px}
+.launchStats.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 26px;padding-bottom:24px}
+.launchStats > div{display:flex;gap:14px;align-items:center}
+.launchStats > div+div{border-left:1px solid var(--line);padding-left:clamp(16px,3vw,52px)}
+.launchStats .money{font:800 31px/1.12 Grotesque,sans-serif;order:-1}
+.launchStats .eyebrow{margin:0}
+.launchStats + .panel{margin-bottom:28px}
+.coinBar{display:flex;gap:10px;align-items:center;scroll-margin-top:88px}
+.coinBar h2{font-size:clamp(28px,2.5vw,36px);letter-spacing:-.045em;margin:0 auto 0 0}
+.coinSearch{position:relative;width:clamp(218px,21vw,310px)}
+.coinSearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+.coinBar input,.coinBar select,.coinBar .square{height:41px;min-height:41px;border:1.5px solid var(--ink);border-radius:10px;background:#fffdf8;font-size:14px;padding:7px 12px}
+.coinBar input{padding-left:37px}
+.coinBar select{font-weight:650;max-width:154px}
+.coinBar .square{width:41px;box-shadow:2px 2px var(--ink);padding:0;justify-content:center;flex-shrink:0}
+.coinBar .square:hover{background:var(--gold)}
+.coinStatus{display:flex;gap:4px 12px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin:12px 0 20px}
+.coinStatus #chainStatus,.coinStatus .fine{margin:0;font-size:13px;line-height:1.5;color:#625f57}
+.coinStatus :empty{display:none}
+#coins.coinGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,282px),1fr));align-items:start;gap:20px;margin:0}
+.coinGrid > :not(.coinTile){grid-column:1/-1}
+.coinTile{padding:16px;background:#fffdf8;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);border-radius:16px;min-width:0}
+.coinHeading,.coinRepo,.coinFacts,.coinFoot,.coinTrade,.coinMore,.copyMint,.coinPage,#coinPager{display:flex;align-items:center}
+.coinHeading{gap:12px}
+.coinArt{width:54px;height:54px;flex:none;border:1.5px solid var(--ink);border-radius:13px;background:#ffe8a0;position:relative;display:grid;place-items:center;font:800 20px Grotesque}
+.coinArt>img,.coinArt>.avatar{margin:0;box-shadow:none;display:block;border:none;border-radius:11px;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;background:var(--paper)}
+.repoMark{position:absolute;bottom:-4px;right:-4px;background:#fffdf8;border-radius:50%;padding:2px;display:flex}
+.repoMark svg{width:16px;height:16px}
+.coinHeading>div:nth-child(2){min-width:0;flex:1}
+.coinHeading h3,.coinHeading b,.coinRepo span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.coinHeading h3{font:800 21px/1.17 Grotesque,sans-serif;letter-spacing:-.035em;margin:0}
+.coinHeading b{display:block;font:700 13px/1.4 ui-monospace,monospace;color:#615d55;margin-top:4px}
+.copyMint{height:34px;width:34px;justify-content:center;background:#fff8e8;border:1px solid #d7cebc;border-radius:9px;flex-shrink:0}
+.copyMint:hover{border-color:var(--ink);background:#ffe7a0}
+.coinRepo{gap:6px;margin:14px 0 12px;font-size:13px;line-height:20px;font-weight:650}
+.coinRepo svg{width:15px;height:15px}
+.coinRepo b{font-weight:550;color:#625e57}
+.coinRepo:hover span{text-decoration:underline}
+.coinFacts{padding:11px 0 13px;gap:12px;border-top:1px solid var(--line)}
+.coinFacts>div{min-width:0;flex:1}
+.coinFacts small{display:block;color:#676158;font-size:12px;line-height:17px}
+.coinFacts b{display:block;font:750 17px/1.3 Grotesque,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.coinFoot{gap:10px}
+.coinTrade,.coinMore{border:1.5px solid var(--ink);justify-content:center;flex:1;min-height:36px;gap:6px;border-radius:9px;font-size:14px;font-weight:720}
+.coinTrade{background:var(--gold)}
+.coinTrade:hover,.coinMore:hover,.coinMore[aria-expanded=true]{color:white;background:var(--ink)}
+.coinMore[aria-expanded=true] svg{transform:rotate(180deg)}
+.coinReceipt{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;overflow-wrap:anywhere;font-size:14px}
+.coinReceipt>div{margin:8px 0}
+.coinReceipt h4{margin:17px 0 8px}
+.coinReceipt .break a{font:500 12px/1.5 ui-monospace,monospace;display:inline}
+.coinReceipt .break svg{vertical-align:middle}
+.coinShare{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line);gap:4px;padding:10px 0}
+.coinShare small{grid-column:1/-1}
+.coinReceipt .btn{font-size:14px;min-height:40px;padding:9px 12px;width:100%}
+.coinReceipt [role=status]:empty,.coinPage:has(#coinPager:empty):has(#older[hidden]),#coinPager:empty,#older[hidden]{display:none}
+.coinPage,#coinPager{gap:14px;justify-content:center;flex-wrap:wrap}
+.coinPage{margin:28px 0 0}
+#coinPager span{font-size:14px;font-weight:650}
+#coins + .coinPage + .panel{margin-top:30px}
+#receiptTools > .panel{margin-block:24px}
+#verified:not(:empty){margin-top:22px}
+#verified > .panel{margin:0;box-shadow:none;padding:18px}
+@media(max-width:1080px){
+ .coinBar{flex-wrap:wrap}
+ .coinBar h2{width:100%;margin-bottom:6px}
+ .coinSearch{flex:1;width:auto;min-width:0}
+}
+@media(max-width:700px){
+ .section:has(>.launchStats){padding-block:22px 32px}
+ .launchStats.stats{margin-bottom:20px;padding-bottom:18px}
+ .launchStats > div{flex-direction:column;gap:3px;align-items:center}
+ .launchStats > div+div{padding-left:0}
+ .launchStats .money{font-size:26px}
+ .launchStats .eyebrow{font-size:10px;letter-spacing:.035em}
+ .coinBar{display:grid;grid-template-columns:1fr auto auto;gap:12px 8px}
+ .coinBar h2{width:auto;margin:0;font-size:24px;line-height:1.1}
+ .coinBar select{font-size:13px;max-width:106px;padding-inline:7px}
+ .coinSearch{grid-column:1/-1;grid-row:2;width:100%}
+ .coinSearch input{font-size:16px}
+ .coinStatus #chainStatus,.coinStatus .fine{font-size:12px}
+ .coinStatus{margin-bottom:14px}
+ .coinTrade,.coinMore{min-height:40px}
+ .coinTile{padding:15px}
+ .coinReceipt .break a{font-size:13px}
+ .coinPage{margin-top:22px}
+}
+@media(max-width:380px){.coinBar h2{font-size:21px}.coinBar select{max-width:94px}}
+
+
+/* Shared list and receipt layout */
+.record > .btn,.record > .square{flex-shrink:0;max-width:100%;overflow-wrap:normal;word-break:normal}
+.record > .btn.mini{white-space:nowrap}
+.record > div:first-child:not(.actions){overflow-wrap:anywhere}
+.record .btn.mini svg{flex:none}
+.columns > div > .row.filters:first-child{margin-top:0}
+#reviewed:not(:empty) + .panel,#invitation:empty + .panel + .blank{margin-top:24px}
+#matching:not(:empty){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));align-items:start;gap:18px;margin-block:20px}
+#matching .coinTile{padding:13px}
+#matching .coinHeading h3{font-size:19px;margin-top:0}
+.receiptTitle{display:flex;align-items:center;gap:14px;overflow-wrap:anywhere}
+.panel .receiptTitle .coinArt img,.panel .coinTile .coinArt img{margin:0;width:100%;height:100%;object-fit:cover}
+#routes button[hidden]{display:none}
+#verified .panel>.actions{gap:14px 20px}
+#verified .panel>.actions .inline{font-size:14px}
+#verified .panel>p:empty{display:none}
+#verified .panel>details{margin-top:20px;padding-bottom:0}
+#checkReceipt label{margin:0 0 14px}
+@media(min-width:1260px){
+ footer .footgrid{grid-template-columns:1.55fr repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+ footer .footgrid .brand{font-size:clamp(23px,1.8vw,30px);gap:8px}
+}
+@media(max-width:700px){
+ .section > .jump:last-child{display:flex;justify-content:flex-start;gap:10px 16px}
+ .jump .inline{font-size:14px}
+ #verified > .panel{padding:15px}
+ .receiptTitle{font-size:21px;gap:10px}
+ #receiptTools>.panel{padding:18px}
+ .guidePair .panel h2{font-size:26px}
+}
+@media(min-width:520px) and (max-width:649px){
+ #coins.coinGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px}
+ .coinTile{padding:13px}
+ .coinHeading{gap:9px}
+ .coinHeading h3{font-size:19px}
+}
