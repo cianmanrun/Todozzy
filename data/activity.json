@@ -1,46 +1,46 @@
 {
-  "checked": "2026-12-24T01:21:23.052380+00:00",
+  "checked": "2026-12-24T11:47:10.096930+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
-        "sha": "2417a01d328dc5a183514f7c08234eae36b3cc2e",
-        "title": "fix: new release 3.1.2 (211)",
-        "date": "2026-12-22T21:57:30Z"
+        "sha": "3e8ee7662534848462ec9cb2b29e9c46a2341195",
+        "title": "Merge pull request #552 from zingolabs/fix/zip321-unknown-params",
+        "date": "2026-12-24T03:05:49Z"
       },
       {
-        "sha": "475555153f2e0f2b1ec74d9a461f25f75a83357d",
-        "title": "Merge pull request #546 from 0xOucan/zns-recheck-hardening",
-        "date": "2026-12-22T21:28:38Z"
+        "sha": "68e58f5bd6b7b11935f8ab40aec09e3453395012",
+        "title": "Merge pull request #551 from zingolabs/feat/merge-server-lists",
+        "date": "2026-12-24T03:05:33Z"
       },
       {
-        "sha": "18273f32157daf6334d28d329efc4d1f861aa3e3",
-        "title": "Document the history check and the review without a checkbox",
-        "date": "2026-12-22T19:54:15Z"
+        "sha": "5a3dcbe938957261a3917d547ae28a4a230d4717",
+        "title": "Merge pull request #550 from zingolabs/fix/discreet-contact-names",
+        "date": "2026-12-24T03:05:17Z"
       },
       {
-        "sha": "4475f44fa8a4098d4f43c3708a9d768d9d928a26",
-        "title": "Answer review of the ZNS recheck hardening",
-        "date": "2026-12-22T19:54:15Z"
+        "sha": "2d130936a61664d7aa5e150bf0b44e46c90ba319",
+        "title": "feat(servers): keep a list server offline at launch, pause the return check offline and during spends",
+        "date": "2026-12-23T22:35:43Z"
       },
       {
-        "sha": "5350ff7504c85de181d37fea392bcf0b87101958",
-        "title": "Merge pull request #536 from aphelionz/zcash-zero-indexer-nodes",
-        "date": "2026-12-22T18:38:50Z"
+        "sha": "83dc7bbbc5d403427f0b66b33745290d168118ae",
+        "title": "refactor(servers): drop the unused pickRecommended, pin one default per network",
+        "date": "2026-12-23T22:23:21Z"
       },
       {
-        "sha": "0c3bec50ed6569b14c0d6b714320285b88c1419c",
-        "title": "Merge pull request #548 from zingolabs/fix/i18n-lengths",
-        "date": "2026-12-22T17:43:05Z"
+        "sha": "4c0b5cb29c51c06b4ac9d3b237a49a200fe368a2",
+        "title": "docs(readme): describe when a list server goes back to Auto",
+        "date": "2026-12-23T22:15:46Z"
       },
       {
-        "sha": "44f7429ea4b70494f16ebd161c9892d12aaa86a1",
-        "title": "Keep the scrollbar off the rounded corners of modals and the Add wallet card",
-        "date": "2026-12-22T16:54:00Z"
+        "sha": "c1b90529bd5be0ab6c0a54dc5fc28303ef7a9852",
+        "title": "feat(servers): offer the way back to our server, checked every ten minutes in Auto",
+        "date": "2026-12-23T22:15:30Z"
       },
       {
-        "sha": "62b2615e6b3c892093a9e905b17c6c51ad4a8f62",
-        "title": "Fit long translations and unify the shield verb with mobile",
-        "date": "2026-12-22T16:28:30Z"
+        "sha": "ebd813e14f30757a6b6945c73d7537461abf6b78",
+        "title": "test(app): a payment request's znsAlias is ignored, not refused",
+        "date": "2026-12-23T21:57:04Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -507,6 +507,26 @@
     ],
     "ShieldedLabs/crosslink_monolith": [
       {
+        "sha": "d3e79b7d4d928c375806709bd244418472e72637",
+        "title": "Tests: Give the slash fork recovery fuzzer's random byte a type",
+        "date": "2026-12-24T10:45:01Z"
+      },
+      {
+        "sha": "bb753dd7a5ba6823d8adb40aa5ecc175313ec5cd",
+        "title": "Crosslink: Drop BFT state made under other slash fork rules at start, so a slash fork needs no resync",
+        "date": "2026-12-24T09:58:53Z"
+      },
+      {
+        "sha": "531add3e2e902c4f7ed2fc6be517a39d73a02f37",
+        "title": "Crosslink: Count end of support from release height 292,450",
+        "date": "2026-12-24T09:58:27Z"
+      },
+      {
+        "sha": "234377a3cdb1d1a8fc9a5200ed167317b7d00606",
+        "title": "Crosslink: Halt a release two weeks after its release height and warn after one",
+        "date": "2026-12-24T09:06:16Z"
+      },
+      {
         "sha": "21782f00fcc8304b5f2e45c630a60831c40164e2",
         "title": "Docs: Describe the fat pointer by where it is",
         "date": "2026-12-21T20:03:31Z"
@@ -525,26 +545,6 @@
         "sha": "72a7d7300edee1174d61927b0139318d74097dab",
         "title": "Docs: Carry the fat pointer outside the block header, so a TFC holds plain Zcash headers (#540, #550)",
         "date": "2026-12-21T18:22:01Z"
-      },
-      {
-        "sha": "813877b6bb20d93ff07d07fb2fe217bb49aad466",
-        "title": "Dev: Have agents write a rule into a ZIP only when the code does it or a designer decided it",
-        "date": "2026-12-21T17:59:33Z"
-      },
-      {
-        "sha": "76f195b9204cab4034cd65ef7b05965ec2c88d8a",
-        "title": "Mempool: Hold the relaying peer to a transaction whose transparent script fails",
-        "date": "2026-12-21T14:06:30Z"
-      },
-      {
-        "sha": "deb6a0ed1cfef7c9f84bc7a1ae0384f71c4cae80",
-        "title": "Merge commit 'a3a4061b2e4eb2e162f6c23e43b814ce18c90901'",
-        "date": "2026-12-21T14:01:59Z"
-      },
-      {
-        "sha": "a3a4061b2e4eb2e162f6c23e43b814ce18c90901",
-        "title": "Squashed 'crosslink_book/' changes from 282a8f122..66ce3412f",
-        "date": "2026-12-21T14:01:59Z"
       }
     ],
     "zcash/zcash-devtool": [
@@ -717,86 +717,86 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "3c0a4e905329a47c25750be94954d7caa0d28bcd",
-        "title": "Merge pull request #3186 from bloxster/i18n/maintenance-20261223T091730Z-61089403",
-        "date": "2026-12-23T10:04:54Z"
+        "sha": "4defef016f7c5abb8d830a421ca5f8f16f61cb68",
+        "title": "Merge pull request #3189 from bloxster/i18n/sync-3c0a4e90-partial-20261224",
+        "date": "2026-12-24T08:10:11Z"
       },
       {
-        "sha": "cf3649d5dbe3296c96afd00149d320a4ade9e3e8",
-        "title": "repair: regen ja menu title (Shielded Pools) to match reverted tree",
-        "date": "2026-12-23T09:59:46Z"
+        "sha": "7bcff7f18ee109c25e3622910d69ac9899d6c47e",
+        "title": "fix CI round 2: record sync passes in manifest tool field (48 entries), regen 4 stale menu-titles, restore Corona de Brillitos entry (ja Top",
+        "date": "2026-12-24T08:02:34Z"
       },
       {
-        "sha": "059834deddb9e59cfe947329e550e02cabaf4f38",
-        "title": "repair: revert truncated ja Top_10 page + bogus ko Custodial_Exchanges stamp to base",
-        "date": "2026-12-23T09:59:11Z"
+        "sha": "8e8dd2fef36d7070ea7b1585afcf647d47b3ee43",
+        "title": "fix CI: restore empty '****' separator line in Top_10 ja/ig (model-reply check)",
+        "date": "2026-12-24T07:53:27Z"
       },
       {
-        "sha": "3fe5e362ff0309d14839f9a097a2b5d2362a3e0c",
-        "title": "i18n sync 2b75b925 — 23 units: 1 page complete, 3 partial",
-        "date": "2026-12-23T09:54:21Z"
+        "sha": "f78d9b7f78b8c82d3b7e120cb7e081a7e43482d8",
+        "title": "fix CI: protected terms + manifest invariant in Top_10 ja/ig, revert stray ko Custodial whitespace",
+        "date": "2026-12-24T07:53:26Z"
       },
       {
-        "sha": "2b75b925224ff4b0c3e18d4ba1911e06308d4dd6",
-        "title": "i18n sync c1bdbdce — 21 units: 0 pages complete, 3 partial",
-        "date": "2026-12-23T09:35:58Z"
+        "sha": "0c596c2a299576c0f35f5d5cb6503bde0acdad56",
+        "title": "i18n sync 3c0a4e90 — 49 units: 1 page complete, 5 partial",
+        "date": "2026-12-24T07:53:26Z"
       },
       {
-        "sha": "c1bdbdceec8d330d6888689ac96b2e3b0857f651",
-        "title": "Merge pull request #3185 from bloxster/i18n/maintenance-20261223T083000Z-9b69d42b",
-        "date": "2026-12-23T09:10:55Z"
+        "sha": "9290d198b538a1cb6569c082f77da2eb4a28b6ec",
+        "title": "Merge pull request #3190 from bloxster/i18n/maintenance-20261224T070124Z-711dd5da",
+        "date": "2026-12-24T07:42:45Z"
       },
       {
-        "sha": "0b8bdad9a64a96127ca2b4b1159ae8f271dc0c05",
-        "title": "i18n sync 4b203338 — 10 units: 0 pages complete, 2 partial",
-        "date": "2026-12-23T09:07:47Z"
+        "sha": "97c58b0ceb45ae6da11f5613fc4d1598d2e32ab1",
+        "title": "i18n sync 633cdece — 8 units: 0 pages complete, 1 partial",
+        "date": "2026-12-24T07:39:45Z"
       },
       {
-        "sha": "4b20333827c1746be92b990ae2f824fb449b0f64",
-        "title": "i18n sync 1fd1f528 — 9 units: 1 page complete, 2 partial",
-        "date": "2026-12-23T08:49:27Z"
+        "sha": "633cdece675c65b7b29483227df442b7b643d015",
+        "title": "i18n sync 3c0a4e90 — 11 units: 2 pages complete, 3 partial",
+        "date": "2026-12-24T07:21:01Z"
       }
     ],
     "zcash/zips": [
       {
-        "sha": "f6b052c5ce755ad1d37e3b192c42c1e302b39a09",
-        "title": "Merge pull request #1590 from nuttycom/zip-316-pq-viewing-keys",
-        "date": "2026-12-22T23:29:06Z"
+        "sha": "57c24cc83f12579d291c7c4ffcb58ace6a9affc9",
+        "title": "Merge pull request #1618 from aphelionz/fix-zip-typos",
+        "date": "2026-12-24T01:30:33Z"
       },
       {
-        "sha": "0f9c3619d78b188eedc97ac80ed9984b3cda3a1d",
-        "title": "Merge pull request #1586 from valargroup/roman/mac/codex/shared-pq-authorization",
-        "date": "2026-12-22T22:01:36Z"
+        "sha": "ee61952e515b970499dbda58136cb14fc94a7b45",
+        "title": "ZIP 2005: fix typo \"Sinemilla\" -> \"Sinsemilla\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "e579a70813331c451cd31e177a5cc3f1fa6c03cc",
-        "title": "Merge pull request #1609 from Kenbak/zecblock-zip219-links",
-        "date": "2026-12-22T21:37:39Z"
+        "sha": "fead0716142ab54f214ad6a12511024e87fff439",
+        "title": "ZIP 2005: fix typo \"Sinsimilla\" -> \"Sinsemilla\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "a978e911f07ff6c7b016fc77abc1b12387056bfb",
-        "title": "Merge pull request #1612 from zcash/dependabot/github_actions/actions/create-github-app-token-3.5.0",
-        "date": "2026-12-22T21:16:09Z"
+        "sha": "100f56caa02f18768fc3ea4576590ea3efbcfb0f",
+        "title": "ZIP 2005: fix typo \"procotol\" -> \"protocol\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "8272a5e979689faf14008a6731241bbea5cbc759",
-        "title": "Merge pull request #1611 from zcash/dependabot/github_actions/actions/upload-pages-artifact-5.0.1",
-        "date": "2026-12-22T21:15:38Z"
+        "sha": "fc4b6af8699ca040d825e4ccc06e14982403643e",
+        "title": "ZIP 324: fix typo \"many not know\" -> \"may not know\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "813a05cdd4e9a513f30ad4342dfd7ae5e235a69c",
-        "title": "Bump actions/create-github-app-token from 3.4.0 to 3.5.0",
-        "date": "2026-12-21T16:21:49Z"
+        "sha": "8311f83ba2e80ef9974dcc10b3d6ae5743e5d762",
+        "title": "ZIP 324: fix typo \"nodes\" -> \"notes\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "9d315e88d5852fb223cbc1081035f37c7e45876e",
-        "title": "Bump actions/upload-pages-artifact from 5.0.0 to 5.0.1",
-        "date": "2026-12-21T16:21:42Z"
+        "sha": "bf912e336ad4f0b45a0cdfc3b6ffe3b261da7415",
+        "title": "ZIP 316: fix typo \"leage\" -> \"leakage\"",
+        "date": "2026-12-23T13:22:46Z"
       },
       {
-        "sha": "8d803fcc0757fe7f73d0b4a5541a5402ecc465a4",
-        "title": "ZIP 219: Update CipherScan API reference links to api.zecblock.com",
-        "date": "2026-12-21T06:25:57Z"
+        "sha": "470fc6453d053163e10984ba9818317c0181f67c",
+        "title": "ZIP 312: fix typo \"Roune One\" -> \"Round One\"",
+        "date": "2026-12-23T13:22:46Z"
       }
     ],
     "zcash/zcash_script": [
