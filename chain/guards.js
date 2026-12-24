@@ -13,6 +13,10 @@ export async function guards(){
     // Compute a local data-item ID from the signature to exercise receipt matching.
     const raw=new Uint8Array(init.body);
     const hash=await crypto.subtle.digest("SHA-256",raw.slice(2,66));
+    if(uploads===2){
+      const text=new TextDecoder().decode(raw);
+      if(!text.endsWith(JSON.stringify({name:"Plain",symbol:"PLN",description:"Text only"}))||text.includes("Todozzy")||text.includes("App-Name"))throw Error("Unexpected metadata fields");
+    }
     uploads++;
     return Response.json({id:btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')});
   };
@@ -21,6 +25,8 @@ export async function guards(){
     const wallet={publicKey:payer,signMessage:async msg=>({signature:ed25519.sign(msg,key.secretKey.slice(0,32))})};
     const uri=await publish(wallet,{name:'Test',symbol:'QA',description:'Offline test'},new Blob(['no upload'],{type:'image/png'}),()=>{});
     if(!uri.startsWith('https://arweave.net/')||uploads!==2)throw Error('Storage message round trip failed.');
+    await publish(wallet,{name:"Plain",symbol:"PLN",description:"Text only",textOnly:"yes"},null,()=>{});
+    if(uploads!==3)throw Error("Wrong upload count");
     for(const values of [[],['123','123'],['301593180'],Array.from({length:9},(_,i)=>String(i+1))]){
       let accepted=true;try{shares(values)}catch{accepted=false}
       if(accepted)throw Error("Unsafe recipient list");

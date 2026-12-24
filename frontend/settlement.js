@@ -48,7 +48,7 @@ async function reviewLaunch(d,users,art){
     await checkPrior();
     const brief='<p class="fine">Solana mainnet · Balance at review: '+sol(check.balance)+'</p><p><b>' +esc(d.name)+' · $'+esc(d.ticker)+'</b><br>'+esc(d.repo)+' #'+esc(d.issue)+' · '+esc(d.buy)+' SOL first buy</p><small class="break">Payer · '+esc(payer)+'</small>';
     const routes=people.map(p=>'<div class="record"><div class="break">'+ext("https://github.com/"+p.user,"@"+esc(p.user))+' · ID '+p.id+'<br><small>'+acct(p.address)+'</small></div><b>'+p.shareBps/100+'%</b></div>').join("");
-    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will check your public metadata. The milestone and acceptance check stay on this device unless already in your metadata. The issue reference will be on Solana.':'Publish your artwork and token details to Arweave. Two wallet messages sign permanent uploads, including your milestone and acceptance check. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':'Publish artwork & metadata',async()=>{
+    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will check your public metadata. The milestone and acceptance check stay on this device unless already in your metadata. The issue reference will be on Solana.':d.textOnly?'One wallet message publishes your name, ticker and description permanently on Arweave. No artwork or links. The Solana receipt still contains the issue reference and fee split.':'Publish your artwork and token details to Arweave. Two wallet messages sign permanent uploads, including your milestone and acceptance check. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':d.textOnly?'Publish text only':'Publish artwork & metadata',async()=>{
       const progress=s=>view.textContent=s;
       let uri=d.uri;
       if(uri){
@@ -58,10 +58,11 @@ async function reviewLaunch(d,users,art){
         const r=await fetch(url,{credentials:"omit",referrerPolicy:'no-referrer',signal:AbortSignal.timeout(13000)});
         if(!r.ok)throw Error("Metadata unavailable. Check CORS access.");
         const meta=await r.json();
-        if(meta.name!==d.name||meta.symbol!==d.ticker||meta.description!==d.description||!/^https:\/\/|^ipfs:\/\//.test(meta.image)||d.social&&![meta.website,meta.twitter].includes(d.social))throw Error("Metadata must match the name, ticker, description and social link, and include an image.");
+        if(d.textOnly && Object.keys(meta).sort().join(",")!=="description,name,symbol")throw Error("Text-only metadata must contain exactly name, symbol and description.");
+        if(meta.name!==d.name||meta.symbol!==d.ticker||meta.description!==d.description||!d.textOnly&&!/^https:\/\/|^ipfs:\/\//.test(meta.image)||d.social&&![meta.website,meta.twitter].includes(d.social))throw Error("Metadata must match the name, ticker, description and social link, and match the selected artwork mode.");
       }else{
         const uploader=await import("./chain/storage.js");
-        const blob=await (await fetch(art)).blob();
+        const blob=d.textOnly?null:await (await fetch(art)).blob();
         uri=await uploader.publish(w,{...d,symbol:d.ticker,...(/^https:\/\/x\.com\//i.test(d.social)?{x:d.social}:{website:d.social})},blob,s=>{if(!active())throw Error('Review stopped.');progress(s)});
         if(active()){$("#uri").value=uri;save("launch",{...d,art,uri})}
       }

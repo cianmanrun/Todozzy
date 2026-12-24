@@ -2,7 +2,7 @@ import "./shim.js";
 import "@dha-team/arbundles/bundle";
 import { ed25519 } from "@noble/curves/ed25519";
 import { PublicKey } from "@solana/web3.js";
-async function upload(wallet, data, type) {
+async function upload(wallet, data, type, minimal=false) {
   const signer = {
     signatureType: 4,
     ownerLength: 32,
@@ -21,7 +21,7 @@ async function upload(wallet, data, type) {
   const item = createData(data, signer, {
     tags: [
       { name: "Content-Type", value: type },
-      { name: "App-Name", value: "Todozzy" },
+      ...(minimal ? [] : [{ name: "App-Name", value: "Todozzy" }]),
     ],
   });
   await item.sign(signer);
@@ -49,6 +49,12 @@ export async function publish(wallet, draft, art, progress) {
     throw Error(
       "This wallet cannot sign storage messages. Use existing metadata or another wallet.",
     );
+  if(draft.textOnly==="yes"){
+    if(art || draft.social || draft.website || draft.x || draft.telegram)throw Error("Remove artwork and social links for a text-only launch.");
+    const json=JSON.stringify({name:draft.name,symbol:draft.symbol,description:draft.description});
+    progress("Sign one permanent upload of the token name, symbol and description.");
+    return upload(wallet,new TextEncoder().encode(json),"application/json",true);
+  }
   progress("Confirm the artwork storage message in your wallet.");
   const image = await upload(
     wallet,

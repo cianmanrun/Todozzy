@@ -1213,13 +1213,13 @@ function launch() {
  ${panel("03 · Set creator fees", "<p>80% goes to individual developers and 20% supports project AI costs. Todozzy splits the developer pool evenly, down to a basis point.</p>" + input("users", "GitHub usernames", "Separate up to 8 users with commas", d.users, "required") + '<p id="people"></p><div id="shares"></div><small>Check each person’s contributions. A username alone does not prove identity or eligibility. Never assume endorsement.</small>')}
  ${panel(
    "04 · Shape the token",
-   `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
+   `<div class="duo">${input("name", "Token name", "Name", d.name, 'required maxlength="32"')}${input("ticker", "Ticker", "SYMBOL", d.ticker, 'required pattern="[A-Za-z0-9]{1,10}" maxlength="10"')}</div>${textArea("description", "Description", d.description, 'required maxlength="500"')}${input("social", "Token website or X · optional", "https://", d.social, 'type="url"')}<label class="check"><input id="textOnly" name="textOnly" type="checkbox" value="yes" ${d.textOnly==="yes"?"checked":""}> Publish only name, ticker and description</label><small>No image, site, social links or app attribution in the uploaded JSON. Some marketplaces may omit an image or listing. The public issue record and fee split still apply.</small><div class="artField" role="group" aria-labelledby="artTitle"><strong id="artTitle">Token artwork &middot; PNG, JPEG or WebP</strong>
  <input hidden type="file" id="art" accept="image/png,image/jpeg,image/webp">
  <div class="artPicker"><button type="button" id="pickArtwork" class="btn cream" aria-describedby="artHint artStatus">${icon("folder-git-2")} Choose file</button><span id="artStatus" role="status">${art ? "Saved artwork" : "No file selected"}</span></div>
  <small id="artHint">Use an image you own or have permission to use. Maximum 1 MB. Larger images are optimized on this device to fit 96 KB. Check the preview before publishing. Storage quotas may still apply.</small></div>${input("uri","Existing token metadata · optional","https://arweave.net/…",d.uri,'type="url" maxlength="200"')}<small>A public JSON URL replaces the artwork upload. It must allow browser access and match the token details above.</small>`,
  )}
  ${panel("05 · Developer buy", input("buy", "First buy in SOL", "0", d.buy || "0", 'required type="number" min="0" max="1000000" step="0.000000001"') + "<p>Enter 0 to skip the first buy. Purchased tokens go to the connected wallet. Keep room for account setup, network fees and rent. A live transaction quote is required before signing.</p>")}
- ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploading publishes your artwork permanently. Account setup can require separate signatures and rent. Review the final SOL debit in the mainnet preflight before signing. Approval sends a real transaction.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
+ ${panel("06 · Launch review", `<p class="note">Solana mainnet · Uploaded files and token details are permanent. Account setup can require separate signatures and rent. Review the final SOL debit in the mainnet preflight before signing. Approval sends a real transaction.</p><label><input id="pledge" type="checkbox" required>I understand that a community coin does not imply developer approval or ownership of the repository.</label><div class="actions"><button class="btn black">Review allocation ${icon("arrow-right")}</button><button type="button" class="btn cream" id="save">${icon("save")} Save draft</button></div><p class="fine" id="saved"></p>`)}
  </form><aside class="stick"><div class="panel"><div aria-live="polite" id="preview"></div>${a("docs#fees", "How the split works " + icon("arrow-right", 15), "inline")}</div><p class="fine">Creator fees are shared through Pump. Revenue depends on trading. The split is permanent.</p><p class="fine">Save or export without a wallet. A live launch requires your own Solana wallet and SOL.</p></aside></div>`);
   const preview = () => {
     const d = getForm(),
@@ -1228,7 +1228,7 @@ function launch() {
       ? allocation(users)
       : "<small>Enter individual GitHub usernames to preview shares.</small>";
     $("#preview").innerHTML =
-      `<div class="portrait">${art && !d.uri ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong>${d.uri?"<small>Image from metadata URL</small>":""}</div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
+      `<div class="portrait">${art && !d.uri && !d.textOnly ? `<img src="${esc(art)}" alt="Token artwork">` : icon("coins", 60)}<h3>${esc(d.name || "Token preview")}</h3><strong>$${esc(d.ticker.toUpperCase() || "TICKER")}</strong>${d.textOnly?"<small>Text-only metadata</small>":d.uri?"<small>Image from metadata URL</small>":""}</div>${label("Launch brief")}<p class="break">${esc(d.repo || "Choose a repository")} ${d.issue ? "#" + esc(d.issue) : ""}</p><p>${esc(d.mission || "Define your first milestone.")}</p><div class="record">Developer buy <b>${esc(d.buy || "0")} SOL</b></div><div class="record">Developer pool <b>80%</b></div><div class="record">AI costs <b>20%</b></div>`;
   };
   bindProject((p, i, changed) => {
     if (
@@ -1294,6 +1294,14 @@ function launch() {
   });
   $("#ticker").oninput = (e) => (e.target.value = e.target.value.toUpperCase());
   $("#form").oninput = preview;
+  const syncMode=()=>{
+    const minimal=$("#textOnly").checked;
+    for(const id of ["art","pickArtwork","social"])$("#"+id).disabled=minimal;
+    $(".artField").hidden=minimal;
+    preview();
+  };
+  $("#textOnly").onchange=()=>{$("#uri").value="";syncMode()};
+  syncMode();
   $("#pickArtwork").onclick = () => $("#art").click();
   let selection = 0;
   $("#art").onchange = async (e) => {
@@ -1347,18 +1355,18 @@ function launch() {
       return toast("Check usernames. Use 1–8 individual GitHub handles.");
     }
     if (current()[1]?.listing) return toast("Select an open upstream issue before launch.");
-    if (!art && !d.uri) return toast("Add your token artwork first.");
+    if (!d.textOnly && !art && !d.uri) return toast("Add your token artwork first.");
     if (!d.description.trim() || !d.mission.trim() || !d.test.trim())return toast("Complete the description, milestone and acceptance check.");
     if (!d.name.trim() || new TextEncoder().encode(d.name).length > 32) return toast("Use a token name of 1–32 UTF-8 bytes.");
     if (d.social && !verifiedURL(d.social)) return toast("Use an HTTPS link.");
     if(d.uri&&(!verifiedURL(d.uri)||new TextEncoder().encode(d.uri).length>200))return toast("Use an HTTPS metadata URL up to 200 bytes.");
-    if(!d.uri&&art.length>132000)return toast("Reselect your saved artwork to optimize it before uploading.");
+    if(!d.textOnly&&!d.uri&&art.length>132000)return toast("Reselect your saved artwork to optimize it before uploading.");
     if(users.some(u=>u.user==="cianmanrun"))return toast("The AI account already has its own share. Choose other developers.");
     dialog(
       "Review allocation",
       `<p>${esc(d.name)} · $${esc(d.ticker)}<br>${esc(d.repo)} #${esc(d.issue)}</p><p>${esc(d.mission)}</p>${allocation(users)}<p>First buy limit: ${esc(d.buy)} SOL</p><p class="fine">Accounts will be verified against GitHub before any upload. Review the developer list carefully.</p><div class="actions"><button id="realLaunch" class="btn black">${provider?.publicKey ? "Verify & continue" : "Connect wallet"}</button><button id="export" class="btn cream">${icon("download")} Export launch brief</button></div>`,
     );
-    $("#realLaunch").onclick=()=>reviewLaunch(d,users,art);
+    $("#realLaunch").onclick=()=>reviewLaunch(d,users,d.textOnly?"":art);
     $("#export").onclick = () => {
       download("todozzy-launch", {
         status: "unsigned plan",
@@ -1727,7 +1735,7 @@ async function reviewLaunch(d,users,art){
     await checkPrior();
     const brief='<p class="fine">Solana mainnet · Balance at review: '+sol(check.balance)+'</p><p><b>' +esc(d.name)+' · $'+esc(d.ticker)+'</b><br>'+esc(d.repo)+' #'+esc(d.issue)+' · '+esc(d.buy)+' SOL first buy</p><small class="break">Payer · '+esc(payer)+'</small>';
     const routes=people.map(p=>'<div class="record"><div class="break">'+ext("https://github.com/"+p.user,"@"+esc(p.user))+' · ID '+p.id+'<br><small>'+acct(p.address)+'</small></div><b>'+p.shareBps/100+'%</b></div>').join("");
-    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will check your public metadata. The milestone and acceptance check stay on this device unless already in your metadata. The issue reference will be on Solana.':'Publish your artwork and token details to Arweave. Two wallet messages sign permanent uploads, including your milestone and acceptance check. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':'Publish artwork & metadata',async()=>{
+    next("01 · Permanent creator shares",brief+routes+'<p>Verify every GitHub ID. The last account funds AI operations. This split cannot be edited after launch.</p><p class="note">'+(d.uri?'We will check your public metadata. The milestone and acceptance check stay on this device unless already in your metadata. The issue reference will be on Solana.':d.textOnly?'One wallet message publishes your name, ticker and description permanently on Arweave. No artwork or links. The Solana receipt still contains the issue reference and fee split.':'Publish your artwork and token details to Arweave. Two wallet messages sign permanent uploads, including your milestone and acceptance check. These are public even if you stop before launch. Storage credit may be required.')+'</p>',d.uri?'Check metadata':d.textOnly?'Publish text only':'Publish artwork & metadata',async()=>{
       const progress=s=>view.textContent=s;
       let uri=d.uri;
       if(uri){
@@ -1737,10 +1745,11 @@ async function reviewLaunch(d,users,art){
         const r=await fetch(url,{credentials:"omit",referrerPolicy:'no-referrer',signal:AbortSignal.timeout(13000)});
         if(!r.ok)throw Error("Metadata unavailable. Check CORS access.");
         const meta=await r.json();
-        if(meta.name!==d.name||meta.symbol!==d.ticker||meta.description!==d.description||!/^https:\/\/|^ipfs:\/\//.test(meta.image)||d.social&&![meta.website,meta.twitter].includes(d.social))throw Error("Metadata must match the name, ticker, description and social link, and include an image.");
+        if(d.textOnly && Object.keys(meta).sort().join(",")!=="description,name,symbol")throw Error("Text-only metadata must contain exactly name, symbol and description.");
+        if(meta.name!==d.name||meta.symbol!==d.ticker||meta.description!==d.description||!d.textOnly&&!/^https:\/\/|^ipfs:\/\//.test(meta.image)||d.social&&![meta.website,meta.twitter].includes(d.social))throw Error("Metadata must match the name, ticker, description and social link, and match the selected artwork mode.");
       }else{
         const uploader=await import("./chain/storage.js");
-        const blob=await (await fetch(art)).blob();
+        const blob=d.textOnly?null:await (await fetch(art)).blob();
         uri=await uploader.publish(w,{...d,symbol:d.ticker,...(/^https:\/\/x\.com\//i.test(d.social)?{x:d.social}:{website:d.social})},blob,s=>{if(!active())throw Error('Review stopped.');progress(s)});
         if(active()){$("#uri").value=uri;save("launch",{...d,art,uri})}
       }
