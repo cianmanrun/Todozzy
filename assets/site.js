@@ -777,8 +777,8 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, plan a Solana coin to support the developers and use AI to help write the code.</p>
-<div class="actions">${a("launch", icon("rocket", 21) + " Plan a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
+<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
+<div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
 <div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
@@ -949,10 +949,10 @@ const steps = [
     "Browse projects",
   ],
   [
-    "Plan a coin",
+    "Launch a coin",
     "Link the task to a proposed Pump.fun coin on Solana. Choose its name, artwork and developer recipients.",
     "launch",
-    "Plan a coin",
+    "Launch a coin",
   ],
   [
     "Share the fees",
@@ -1020,7 +1020,7 @@ function showProject() {
       esc(p.name),
       esc(p.desc),
       ext(gh(p), "Open GitHub", "btn cream") +
-        (i ? cta(link("launch", p, i.num), "Plan a coin", "rocket") : "") +
+        (i ? cta(link("launch", p, i.num), "Launch a coin", "rocket") : "") +
         fav(p),
     ) +
     wrap(`<div class="columns"><div>
@@ -1168,7 +1168,7 @@ function launch() {
     intro(
       "Solana · Launch studio",
       "Launch a coin.",
-      "Build a plan around one open issue. Choose the people you want to support and review every share.",
+      "Choose a GitHub issue, set the creator fee split and export your launch plan. This page does not yet issue tokens.",
     ) +
     wrap(`<div class="columns"><form id="form">
  ${panel("01 · Choose the project", projectFields(params.get("repo") || d.repo, params.get("issue") || d.issue) + `<p>Missing a project? ${a("developers", "Suggest a public repository", "inline")}</p>`)}
@@ -1478,7 +1478,7 @@ function rooms() {
     const key = p.name + "#" + i.num,
       room = all[key] || {};
     $("#fields").innerHTML =
-      `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button>${cta(link("workbench", p, i.num), "AI workbench", "bot", "mini")}<button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Plan a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
+      `<p class="note">${esc(i.title)}</p>${textArea("task", "Milestone", room.task || i.title, "required")}${textArea("proof", "Acceptance test", room.proof)}${textArea("notes", "Discussion & review notes", room.notes)}${input("pr", "GitHub pull request", "https://github.com/owner/repo/pull/123", room.pr, 'type="url"')}<label>Personal status${select("status", ["Research", "In review", "Paused", "Completed locally"], room.status)}</label><div class="actions"><button class="btn black">Save room</button>${cta(link("workbench", p, i.num), "AI workbench", "bot", "mini")}<button class="btn cream" type="button" id="export">Export handoff</button>${cta(link("launch", p, i.num), "Launch a coin", "rocket", "mini")}</div>${room.repo ? '<p><button type="button" class="inline" id="remove">Remove saved room</button></p>' : ""}`;
     $("#export").onclick = () =>
       download("gitzec-task", { ...getForm(), source: iLink(p, i), roles });
     if ($("#remove"))
@@ -2158,7 +2158,7 @@ function workbench() {
  <div><b>Steward · Decision</b><p id="decision">${sample ? "Review before submitting" : "Waiting for pull request evidence"}</p></div></div>
  <button class="btn black" id="exportTask">Export record ${icon("download")}</button>`,
  )}
- ${panel("Next steps", `<p>${esc(room.task || i.title)}</p><div class="benchLinks">${cta(link("rooms", p, i.num), "Project room", "arrow-right", "mini")}${a(link("launch", p, i.num), "Plan a project coin", "inline")}${a("developers", "Propose the next task", "inline")}${sample ? "" : a("workbench", "See the #503 patch", "inline")}</div>`)}
+ ${panel("Next steps", `<p>${esc(room.task || i.title)}</p><div class="benchLinks">${cta(link("rooms", p, i.num), "Project room", "arrow-right", "mini")}${a(link("launch", p, i.num), "Launch a coin", "inline")}${a("developers", "Propose the next task", "inline")}${sample ? "" : a("workbench", "See the #503 patch", "inline")}</div>`)}
  </aside></div>`;
     if (sample) pilotEvidence($("#proof"), p);
     const task = {

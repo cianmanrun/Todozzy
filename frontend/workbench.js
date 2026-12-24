@@ -182,7 +182,7 @@ function workbench() {
  <div><b>Steward · Decision</b><p id="decision">${sample ? "Review before submitting" : "Waiting for pull request evidence"}</p></div></div>
  <button class="btn black" id="exportTask">Export record ${icon("download")}</button>`,
  )}
- ${panel("Next steps", `<p>${esc(room.task || i.title)}</p><div class="benchLinks">${cta(link("rooms", p, i.num), "Project room", "arrow-right", "mini")}${a(link("launch", p, i.num), "Plan a project coin", "inline")}${a("developers", "Propose the next task", "inline")}${sample ? "" : a("workbench", "See the #503 patch", "inline")}</div>`)}
+ ${panel("Next steps", `<p>${esc(room.task || i.title)}</p><div class="benchLinks">${cta(link("rooms", p, i.num), "Project room", "arrow-right", "mini")}${a(link("launch", p, i.num), "Launch a coin", "inline")}${a("developers", "Propose the next task", "inline")}${sample ? "" : a("workbench", "See the #503 patch", "inline")}</div>`)}
  </aside></div>`;
     if (sample) pilotEvidence($("#proof"), p);
     const task = {

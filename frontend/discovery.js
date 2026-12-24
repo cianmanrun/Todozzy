@@ -2,8 +2,8 @@ const mark = `<svg class="underline" viewBox="0 0 340 32" preserveAspectRatio="n
 const hero =
   () => `<section class="hero"><div class="wrap heroInner"><div class="pitch">
 <h1>Launch a coin.<br>Build <span>Zcash.${mark}</span></h1>
-<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, plan a Solana coin to support the developers and use AI to help write the code.</p>
-<div class="actions">${a("launch", icon("rocket", 21) + " Plan a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
+<p>GitZec helps communities fund and fix unfinished Zcash projects. Pick a GitHub issue, use AI to help write the code and explore how a Solana coin could fund the work.</p>
+<div class="actions">${a("launch", icon("rocket", 21) + " Launch a coin", "btn black")}${a("#projects", icon("search", 18) + " Explore projects", "btn cream")}</div></div>
 <div class="heroArt"><img src="${root}assets/hero.webp" width="1536" height="1024" alt="GitZec’s crayon-faced coder at a laptop with a Zcash sticker"></div></div></section>`;
 const groups = [
   "All projects",
@@ -174,10 +174,10 @@ const steps = [
     "Browse projects",
   ],
   [
-    "Plan a coin",
+    "Launch a coin",
     "Link the task to a proposed Pump.fun coin on Solana. Choose its name, artwork and developer recipients.",
     "launch",
-    "Plan a coin",
+    "Launch a coin",
   ],
   [
     "Share the fees",
@@ -245,7 +245,7 @@ function showProject() {
       esc(p.name),
       esc(p.desc),
       ext(gh(p), "Open GitHub", "btn cream") +
-        (i ? cta(link("launch", p, i.num), "Plan a coin", "rocket") : "") +
+        (i ? cta(link("launch", p, i.num), "Launch a coin", "rocket") : "") +
         fav(p),
     ) +
     wrap(`<div class="columns"><div>

@@ -14,6 +14,8 @@ with sync_playwright() as pw:
   t.wait_for_selector('header .brand:visible')
  go('')
  assert t.locator('.journey li').count()==5
+ expect(t.locator('.pitch a[href$="launch/"]')).to_have_text("Launch a coin")
+ expect(t.locator('.journey li').nth(1).locator("h3")).to_have_text("Launch a coin")
  assert not t.locator('#showcase').count()
  assert t.locator('#results .project').count()==6
  assert t.locator('#wallet + .railSocial a[href="https://github.com/cianmanrun/gitzec"] svg').count()==1
@@ -64,7 +66,7 @@ with sync_playwright() as pw:
  t.locator('main a[href*="rooms/"]').first.click()
  t.fill('#proof','Reproduce the issue in a test')
  t.locator('button:text-is("Save room")').click()
- t.click('a:text-is("Plan a coin")')
+ t.click('main a:text-is("Launch a coin")')
  t.wait_for_selector('#suggest')
  assert t.input_value('#test')=='Reproduce the issue in a test'
  t.click('#suggest')
