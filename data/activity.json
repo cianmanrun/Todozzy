@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-24T21:22:52.629002+00:00",
+  "checked": "2026-12-25T11:41:34.432141+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -213,44 +213,44 @@
     ],
     "zingolabs/zingolib": [
       {
-        "sha": "9d286ce25870e336f0feb2283aeb6babc8bac079",
-        "title": "Merge pull request #3475 from zingolabs/record/c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
-        "date": "2026-12-24T01:13:23Z"
+        "sha": "113b4aab8def24c452ccfea3e3aab47bc20bb812",
+        "title": "Merge pull request #3488 from zingolabs/feat/nym-http-headers-minimal",
+        "date": "2026-12-25T06:49:34Z"
       },
       {
-        "sha": "7d945eb7e05589dd40a996ee5d66e258972e8343",
-        "title": "chore(bindings): record the publication of c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
-        "date": "2026-12-24T00:51:07Z"
+        "sha": "7e3a352b8a737025372cf62e1b99f15d499d361b",
+        "title": "feat(netutils)!: refuse a Content-Length header that contradicts the body",
+        "date": "2026-12-25T06:37:59Z"
       },
       {
-        "sha": "c75d5c0c3073a929ac3b6a2cee57f2e6c78d1aff",
-        "title": "Merge pull request #3450 from zingolabs/fix/indexer-switch-restart",
-        "date": "2026-12-24T00:29:31Z"
+        "sha": "d6dea818c5a8ca198ac2e42e7181c6144da68e76",
+        "title": "feat(netutils)!: carry the response status in the two size errors",
+        "date": "2026-12-25T06:25:32Z"
       },
       {
-        "sha": "5e48a90275c7fbf2eb2d446d65d881abafd56904",
-        "title": "Merge pull request #3470 from zingolabs/fix/nym-ready-contract",
-        "date": "2026-12-24T00:27:33Z"
+        "sha": "a8bf47415f88b8d79335be2257edfe4839d1d350",
+        "title": "docs: name max_headers where the README and the changelog show HttpLimits",
+        "date": "2026-12-25T06:14:11Z"
       },
       {
-        "sha": "45323e7d3eb5bc0d6a1cbe5c570f2ac64a08a24f",
-        "title": "fix(ffi): NymRequestError::GrpcStatus carries detail, a field named message breaks the Kotlin binding",
-        "date": "2026-12-24T00:23:33Z"
+        "sha": "ffeddb301735c8706e2f24d955767e8dcf44146a",
+        "title": "docs(readme): state that the caller chooses the timeout of a Nym HTTP call",
+        "date": "2026-12-25T06:13:02Z"
       },
       {
-        "sha": "4be8c9fed1fce8c38f4d5cb4638b2c497a951c2f",
-        "title": "Merge branch 'fix/indexer-switch-restart' into fix/nym-ready-contract",
-        "date": "2026-12-24T00:06:01Z"
+        "sha": "975b63aa9d502f713fff8c220e0ce89801fd9fcd",
+        "title": "refactor(netutils): name the size checks of the HTTP fetch as two functions",
+        "date": "2026-12-25T06:13:02Z"
       },
       {
-        "sha": "dae95161bcd6c71d33829fbf2aef651b248b530b",
-        "title": "feat(ffi): requests to any server over Nym: nym_http_get, nym_http_post, nym_grpc_call with JSON in and out",
-        "date": "2026-12-24T00:04:38Z"
+        "sha": "60eda8b9c34fc693e18bbe8f1177c079716c3c21",
+        "title": "refactor(netutils): let the HTTP fetch take only the Mozilla trust in a shipped build",
+        "date": "2026-12-25T06:13:02Z"
       },
       {
-        "sha": "7e1d66752c4f37bf512ab2b9e87baa5558f23024",
-        "title": "fix(netutils): a slow link's send rate follows the bytes its gateway acknowledges, pings only prove the mixnet alive",
-        "date": "2026-12-24T00:04:30Z"
+        "sha": "2d5611d576533ea59a0ab5b0c938dc51efe036ee",
+        "title": "feat(netutils)!: stop refusing request headers by name",
+        "date": "2026-12-25T06:13:02Z"
       }
     ],
     "ZcashFoundation/frost-tools": [
