@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T11:41:30.992495+00:00",
+  "checked": "2026-12-25T21:24:53.854494+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 20,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-24T22:51:33Z",
+      "updated": "2026-12-25T21:22:07Z",
       "issues": [
         {
           "num": 549,
@@ -21,11 +21,6 @@
         }
       ],
       "prs": [
-        {
-          "num": 553,
-          "title": "Bump zingolib to c75d5c0c3 and route requests over Nym",
-          "updated": "2026-12-24T22:51:40Z"
-        },
         {
           "num": 545,
           "title": "build(native): stop naming the zingolib nym feature",
@@ -401,6 +396,11 @@
       ],
       "prs": [
         {
+          "num": 3851,
+          "title": "zcash_client_backend: Add a recovery scan priority and `WalletWrite::queue_recovery`",
+          "updated": "2026-12-25T20:06:16Z"
+        },
+        {
           "num": 3847,
           "title": "zcash_pool_migration: Prepare Sapling notes before they migrate",
           "updated": "2026-12-24T20:55:43Z"
@@ -419,11 +419,6 @@
           "num": 3836,
           "title": "Make the pool migration store and wallet adapter independent of the source pool",
           "updated": "2026-12-24T20:55:37Z"
-        },
-        {
-          "num": 3864,
-          "title": "Store Sapling to Ironwood migrations in the wallet database",
-          "updated": "2026-12-24T20:05:43Z"
         }
       ]
     },
@@ -436,7 +431,7 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-25T09:12:25Z",
+      "updated": "2026-12-25T21:08:50Z",
       "issues": [
         {
           "num": 3490,
@@ -534,14 +529,14 @@
       ],
       "prs": [
         {
-          "num": 3491,
-          "title": "chore(bindings): record the publication of 113b4aab8def24c452ccfea3e3aab47bc20bb812",
-          "updated": "2026-12-25T07:07:48Z"
+          "num": 3473,
+          "title": "Nym: a link that slows mid-window is stepped to the rate its last 15 s carried",
+          "updated": "2026-12-25T21:08:52Z"
         },
         {
           "num": 3487,
-          "title": "feat(zingolib)!: replace Gemini, Gate.io and KuCoin with five price sources that take a trade count",
-          "updated": "2026-12-25T06:52:09Z"
+          "title": "feat(zingolib)!: replace Gemini, Gate.io, KuCoin and CoinGecko with four price sources",
+          "updated": "2026-12-25T21:07:41Z"
         },
         {
           "num": 3484,
@@ -770,12 +765,21 @@
       "group": "Infrastructure",
       "owner": 26173891,
       "desc": "Zcash - Financial Privacy in Rust 🦓",
-      "stars": 647,
+      "stars": 648,
       "forks": 305,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-24T17:10:35Z",
       "issues": [
+        {
+          "num": 12965,
+          "title": "feature: mention hosted explorer APIs in the zcashd API migration guide",
+          "updated": "2026-12-25T17:30:47Z",
+          "comments": 0,
+          "labels": [
+            "external-contribution"
+          ]
+        },
         {
           "num": 12952,
           "title": "Spend index stays incomplete after an interrupted removal",
@@ -829,15 +833,6 @@
           "comments": 20,
           "labels": [
             "ci-fail/advisory"
-          ]
-        },
-        {
-          "num": 12882,
-          "title": "Test a mined block that contains an unmined post-quantum parent and its child",
-          "updated": "2026-12-20T16:42:07Z",
-          "comments": 1,
-          "labels": [
-            "ai-generated"
           ]
         }
       ],
@@ -947,6 +942,11 @@
       ],
       "prs": [
         {
+          "num": 668,
+          "title": "darkside: don't hold the state lock while stopping the ingestor",
+          "updated": "2026-12-25T18:56:50Z"
+        },
+        {
           "num": 622,
           "title": "cache: reconcile blocks and lengths files after unclean shutdown",
           "updated": "2026-12-24T03:54:36Z"
@@ -965,11 +965,6 @@
           "num": 663,
           "title": "cmd: extract detectBackend and cover it with tests",
           "updated": "2026-12-22T03:37:08Z"
-        },
-        {
-          "num": 662,
-          "title": "frontend: return Internal for GetMempoolStream backend errors",
-          "updated": "2026-12-21T22:44:31Z"
         }
       ]
     },
@@ -1145,7 +1140,7 @@
       "forks": 22,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-25T09:23:43Z",
+      "updated": "2026-12-25T21:18:31Z",
       "issues": [
         {
           "num": 316,
@@ -1274,6 +1269,13 @@
       "updated": "2026-12-23T19:19:53Z",
       "issues": [
         {
+          "num": 303,
+          "title": "README: show how to get a file for inspect --previous-transaction",
+          "updated": "2026-12-25T17:30:38Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
           "num": 300,
           "title": "list-unspent omits dust, unmined and immature outputs that send-manual can spend",
           "updated": "2026-12-22T17:33:43Z",
@@ -1319,13 +1321,6 @@
           "num": 292,
           "title": "The camera scan of a hardware signer is hard to make work on Linux",
           "updated": "2026-12-18T14:46:37Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 289,
-          "title": "Threshold wallets: a cosigner whose seed is in a hardware signer",
-          "updated": "2026-12-18T13:07:24Z",
           "comments": 1,
           "labels": []
         }
@@ -1602,11 +1597,20 @@
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
       "stars": 108,
-      "forks": 413,
+      "forks": 415,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-24T13:29:58Z",
       "issues": [
+        {
+          "num": 3152,
+          "title": "Chain freshness dashboard",
+          "updated": "2026-12-25T15:09:36Z",
+          "comments": 0,
+          "labels": [
+            "chain-freshness"
+          ]
+        },
         {
           "num": 3206,
           "title": "Three page ideas: EU rules in 2027, donating ZEC from the UK, avoiding scams",
@@ -1631,15 +1635,6 @@
           "labels": []
         },
         {
-          "num": 3152,
-          "title": "Chain freshness dashboard",
-          "updated": "2026-12-24T15:06:46Z",
-          "comments": 0,
-          "labels": [
-            "chain-freshness"
-          ]
-        },
-        {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
           "updated": "2026-12-24T13:31:03Z",
@@ -1658,6 +1653,21 @@
       ],
       "prs": [
         {
+          "num": 3211,
+          "title": "Zcash Ecosystem Digest | December 26th, 2026",
+          "updated": "2026-12-25T19:23:39Z"
+        },
+        {
+          "num": 3210,
+          "title": "Update Wallets.md",
+          "updated": "2026-12-25T14:52:08Z"
+        },
+        {
+          "num": 3209,
+          "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
+          "updated": "2026-12-25T14:34:11Z"
+        },
+        {
           "num": 3208,
           "title": "Zakura Node: NU8 (1.10.0+) and 1.11.0 end of support",
           "updated": "2026-12-25T09:49:21Z"
@@ -1666,21 +1676,6 @@
           "num": 3207,
           "title": "Add use-case page: Using ZEC in the EU, what changes in July 2027",
           "updated": "2026-12-25T09:29:33Z"
-        },
-        {
-          "num": 3205,
-          "title": "Publish a Site on IPFS: point the offline example site to its archived copy",
-          "updated": "2026-12-25T06:16:13Z"
-        },
-        {
-          "num": 3203,
-          "title": "Memos: port the Magic-Wormhole demo from zcashd to Zallet",
-          "updated": "2026-12-25T02:49:20Z"
-        },
-        {
-          "num": 3151,
-          "title": "Zcash Ecosystem Digest | December 26th",
-          "updated": "2026-12-25T02:48:44Z"
         }
       ]
     },
@@ -1695,6 +1690,13 @@
       "license": "MIT",
       "updated": "2026-12-24T01:44:52Z",
       "issues": [
+        {
+          "num": 1596,
+          "title": "ZIP 48 Revision 1: Specify how to authenticate a policy backup during recovery",
+          "updated": "2026-12-25T21:15:21Z",
+          "comments": 4,
+          "labels": []
+        },
         {
           "num": 1626,
           "title": "Window commitment draft: scope question",
@@ -1749,18 +1751,14 @@
           "labels": [
             "NU9 Proposal"
           ]
-        },
-        {
-          "num": 1512,
-          "title": "[ZIP 223] Reduce block target spacing from 25 to 20 seconds",
-          "updated": "2026-12-22T21:22:46Z",
-          "comments": 1,
-          "labels": [
-            "NU9 Proposal"
-          ]
         }
       ],
       "prs": [
+        {
+          "num": 1627,
+          "title": "docs(zips): add Draft ZIP for Hybrid ML-KEM-1024 Note Encryption for Ironwood",
+          "updated": "2026-12-25T18:57:09Z"
+        },
         {
           "num": 1624,
           "title": "zips: draft window commitments over block ranges",
@@ -1780,11 +1778,6 @@
           "num": 1479,
           "title": "ZIP 318: Replace \"scheduled broadcast height\" with \"scheduled target height\"",
           "updated": "2026-12-24T12:02:47Z"
-        },
-        {
-          "num": 1620,
-          "title": "ZIP 2009: Change status to Active",
-          "updated": "2026-12-23T22:05:04Z"
         }
       ]
     },
@@ -2086,11 +2079,39 @@
       "owner": 16122764,
       "desc": "The Halo2 zero-knowledge proving system",
       "stars": 949,
-      "forks": 625,
+      "forks": 626,
       "lang": "Rust",
       "license": "NOASSERTION",
       "updated": "2026-12-23T09:20:09Z",
       "issues": [
+        {
+          "num": 1022,
+          "title": "Add an opt-in Hinoki backend",
+          "updated": "2026-12-25T15:01:09Z",
+          "comments": 2,
+          "labels": []
+        },
+        {
+          "num": 1060,
+          "title": "`CircuitCost::measure` accepts a `k` that is too small for the circuit",
+          "updated": "2026-12-25T14:40:28Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 1059,
+          "title": "`CircuitCost` overestimates the proof size of a circuit with no lookups",
+          "updated": "2026-12-25T14:40:26Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 1058,
+          "title": "`MockProver::assert_satisfied` panics with `unreachable!()` when a failing lookup reads a blinded row",
+          "updated": "2026-12-25T14:40:25Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 1055,
           "title": "`create_proof` panics in `Polynomial::get_chunk_of_rotated_helper` (`poly.rs:202, 207`) when `|Rotation| > 2^k` and overflows on `Rotation(i32::MIN)` / `Rotation(i32::MAX)`",
@@ -2115,13 +2136,6 @@
           ]
         },
         {
-          "num": 1022,
-          "title": "Add an opt-in Hinoki backend",
-          "updated": "2026-12-07T18:15:06Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
           "num": 1013,
           "title": "Release halo2_proofs 0.4.3",
           "updated": "2026-12-03T15:09:11Z",
@@ -2129,60 +2143,33 @@
           "labels": [
             "C-release"
           ]
-        },
-        {
-          "num": 1004,
-          "title": "Reuse repeated public anchors in batched instance commitments",
-          "updated": "2026-12-03T15:07:11Z",
-          "comments": 1,
-          "labels": [
-            "S-in-progress"
-          ]
-        },
-        {
-          "num": 1003,
-          "title": "Prepare doubling-free Orchard-shaped instance commitments",
-          "updated": "2026-12-03T15:07:09Z",
-          "comments": 1,
-          "labels": [
-            "S-in-progress"
-          ]
-        },
-        {
-          "num": 1002,
-          "title": "Batch decode proof points using bounded learned transcript layouts",
-          "updated": "2026-12-03T15:05:18Z",
-          "comments": 1,
-          "labels": [
-            "S-in-progress"
-          ]
         }
       ],
       "prs": [
         {
-          "num": 1049,
-          "title": "MockProver: Strengthen region checks",
-          "updated": "2026-12-24T19:32:12Z"
+          "num": 1063,
+          "title": "dev: check every row that a measured circuit needs",
+          "updated": "2026-12-25T14:43:42Z"
         },
         {
-          "num": 1036,
-          "title": "Add Lean circuit transcriber and gadget library",
-          "updated": "2026-12-24T19:31:55Z"
+          "num": 1062,
+          "title": "dev: count only the point sets that a proof opens",
+          "updated": "2026-12-25T14:43:41Z"
         },
         {
-          "num": 1051,
-          "title": "Circuit annotations",
-          "updated": "2026-12-24T19:29:34Z"
+          "num": 1061,
+          "title": "MockProver: render a poisoned lookup input",
+          "updated": "2026-12-25T14:43:39Z"
         },
         {
-          "num": 1034,
-          "title": "Validate Halo 2 layouts and queries",
-          "updated": "2026-12-24T01:29:36Z"
+          "num": 1057,
+          "title": "poly: wrap rotations around the length of the polynomial",
+          "updated": "2026-12-25T14:43:38Z"
         },
         {
-          "num": 1053,
-          "title": "Add no-std support via a default-enabled `std` feature flag",
-          "updated": "2026-12-23T17:24:48Z"
+          "num": 1056,
+          "title": "plonk: reject a lookup with no input expressions",
+          "updated": "2026-12-25T14:41:54Z"
         }
       ]
     },

@@ -1,7 +1,37 @@
 {
-  "checked": "2026-12-25T11:41:34.432141+00:00",
+  "checked": "2026-12-25T21:24:56.878070+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
+      {
+        "sha": "6c1a4ebfa4f61db0974b809e974f8be1ada972ff",
+        "title": "Merge pull request #553 from zingolabs/feat/zingolib-c75d5c0c3-nym",
+        "date": "2026-12-25T21:22:02Z"
+      },
+      {
+        "sha": "283dec617587be6adf8628e27421b26f2810b9da",
+        "title": "Give the background wallet its own Nym cache directory",
+        "date": "2026-12-24T22:51:32Z"
+      },
+      {
+        "sha": "49537fc070e5916a95d717531805d8574ec6ba02",
+        "title": "Turn off Chromium's spellchecker",
+        "date": "2026-12-24T22:06:38Z"
+      },
+      {
+        "sha": "106cf9661f301690992e3435da369d286188f368",
+        "title": "ZNS deadlines for Nym; run the alias migration once the mixnet is ready",
+        "date": "2026-12-24T21:49:51Z"
+      },
+      {
+        "sha": "ae043bf491434d49358c5327d6b9f7b0e170b6d4",
+        "title": "Restart Nym from the Doctor through os_reported_change; ZNS history 90 s",
+        "date": "2026-12-24T17:19:55Z"
+      },
+      {
+        "sha": "bc920913d0867cdac477b842f9333c02b7c9af8a",
+        "title": "Bump zingolib to c75d5c0c3 and route requests over Nym",
+        "date": "2026-12-24T04:13:51Z"
+      },
       {
         "sha": "3e8ee7662534848462ec9cb2b29e9c46a2341195",
         "title": "Merge pull request #552 from zingolabs/fix/zip321-unknown-params",
@@ -11,36 +41,6 @@
         "sha": "68e58f5bd6b7b11935f8ab40aec09e3453395012",
         "title": "Merge pull request #551 from zingolabs/feat/merge-server-lists",
         "date": "2026-12-24T03:05:33Z"
-      },
-      {
-        "sha": "5a3dcbe938957261a3917d547ae28a4a230d4717",
-        "title": "Merge pull request #550 from zingolabs/fix/discreet-contact-names",
-        "date": "2026-12-24T03:05:17Z"
-      },
-      {
-        "sha": "2d130936a61664d7aa5e150bf0b44e46c90ba319",
-        "title": "feat(servers): keep a list server offline at launch, pause the return check offline and during spends",
-        "date": "2026-12-23T22:35:43Z"
-      },
-      {
-        "sha": "83dc7bbbc5d403427f0b66b33745290d168118ae",
-        "title": "refactor(servers): drop the unused pickRecommended, pin one default per network",
-        "date": "2026-12-23T22:23:21Z"
-      },
-      {
-        "sha": "4c0b5cb29c51c06b4ac9d3b237a49a200fe368a2",
-        "title": "docs(readme): describe when a list server goes back to Auto",
-        "date": "2026-12-23T22:15:46Z"
-      },
-      {
-        "sha": "c1b90529bd5be0ab6c0a54dc5fc28303ef7a9852",
-        "title": "feat(servers): offer the way back to our server, checked every ten minutes in Auto",
-        "date": "2026-12-23T22:15:30Z"
-      },
-      {
-        "sha": "ebd813e14f30757a6b6945c73d7537461abf6b78",
-        "title": "test(app): a payment request's znsAlias is ignored, not refused",
-        "date": "2026-12-23T21:57:04Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -213,6 +213,16 @@
     ],
     "zingolabs/zingolib": [
       {
+        "sha": "4a539faa3874bde4e2ccf172fe38807d560f5097",
+        "title": "Merge pull request #3491 from zingolabs/record/113b4aab8def24c452ccfea3e3aab47bc20bb812",
+        "date": "2026-12-25T20:38:24Z"
+      },
+      {
+        "sha": "012b2a59a5993d5619de0ee158ff50df9ea2ebf7",
+        "title": "chore(bindings): record the publication of 113b4aab8def24c452ccfea3e3aab47bc20bb812",
+        "date": "2026-12-25T07:07:45Z"
+      },
+      {
         "sha": "113b4aab8def24c452ccfea3e3aab47bc20bb812",
         "title": "Merge pull request #3488 from zingolabs/feat/nym-http-headers-minimal",
         "date": "2026-12-25T06:49:34Z"
@@ -240,16 +250,6 @@
       {
         "sha": "975b63aa9d502f713fff8c220e0ce89801fd9fcd",
         "title": "refactor(netutils): name the size checks of the HTTP fetch as two functions",
-        "date": "2026-12-25T06:13:02Z"
-      },
-      {
-        "sha": "60eda8b9c34fc693e18bbe8f1177c079716c3c21",
-        "title": "refactor(netutils): let the HTTP fetch take only the Mozilla trust in a shipped build",
-        "date": "2026-12-25T06:13:02Z"
-      },
-      {
-        "sha": "2d5611d576533ea59a0ab5b0c938dc51efe036ee",
-        "title": "feat(netutils)!: stop refusing request headers by name",
         "date": "2026-12-25T06:13:02Z"
       }
     ],
