@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T11:10:29.493134+00:00",
+  "checked": "2026-12-26T20:15:41.146522+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -717,44 +717,44 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "265fc86ce1468d0b5e72cd700983ff6287d75e3e",
-        "title": "Merge pull request #3221 from bloxster/i18n/sync-regen-b2",
-        "date": "2026-12-26T10:40:17Z"
+        "sha": "5796c5d0b07be28e4c5d5ad7bca06aa7f0e4203b",
+        "title": "Merge pull request #3229 from bloxster/i18n/hashfix",
+        "date": "2026-12-26T13:38:16Z"
       },
       {
-        "sha": "ecf3e95cd908838260f52e2c57d38c67808e1f20",
-        "title": "i18n sync 5b5b1b5d — 6 units: 2 pages complete, 2 partial",
-        "date": "2026-12-26T10:37:11Z"
+        "sha": "cb9f99a04c056e751bd8857658d43815b50a0ab0",
+        "title": "i18n: correct hashPage stamps on handfixed entries",
+        "date": "2026-12-26T13:34:48Z"
       },
       {
-        "sha": "5b5b1b5d50cd3af4a80dfa83abd838858260bc61",
-        "title": "Merge pull request #3220 from bloxster/i18n/sync-regen-sol",
-        "date": "2026-12-26T10:21:37Z"
+        "sha": "16dfe04c638c26b7a72df9493f91ca8063d47ef5",
+        "title": "Merge pull request #3228 from bloxster/i18n/handfix-lightwallet",
+        "date": "2026-12-26T13:30:20Z"
       },
       {
-        "sha": "47876e8fd05a225460c66921e5bd0d4608303f89",
-        "title": "i18n sync 5dc802f1 — full regen: ja T10 + ja/ko Crosslink (+override-list Top_10)",
-        "date": "2026-12-26T10:18:30Z"
+        "sha": "19ea6ada553e5754001496c705a8f4082db6f30e",
+        "title": "i18n handfix: Lightwallet_Nodes ko/tr full regen (+handfix)",
+        "date": "2026-12-26T13:27:15Z"
       },
       {
-        "sha": "5dc802f1ab0d02654ee3b3c6dcd36560096a6a06",
-        "title": "Merge pull request #3217 from bloxster/i18n/sync-e0ea186db",
-        "date": "2026-12-26T08:37:36Z"
+        "sha": "6cbedd5c094b7442c19e87edb8749791d60892e3",
+        "title": "Merge pull request #3227 from bloxster/i18n/handfix-top10",
+        "date": "2026-12-26T13:23:58Z"
       },
       {
-        "sha": "de79461bad61b1fd22e1b752b43597ffc40ee848",
-        "title": "i18n sync e0ea186db — auto-clean v2 cycle 1 (parallel x4)",
-        "date": "2026-12-26T08:34:19Z"
+        "sha": "5874b89f0d755a64c58dc1827edb780cf57082cf",
+        "title": "i18n handfix: Top_10_Places de/ee/pt full regen on current EN (+handfix)",
+        "date": "2026-12-26T13:20:54Z"
       },
       {
-        "sha": "e0ea186dbf9ca382f0d7a897b2f0c478b84927fa",
-        "title": "Merge pull request #3216 from bloxster/i18n/maintenance-20261226T072200Z-b6160361",
-        "date": "2026-12-26T08:05:53Z"
+        "sha": "0ad4e6507b0909868d63c75d8b049fc4b7874579",
+        "title": "Merge pull request #3226 from bloxster/i18n/sync-de-dex",
+        "date": "2026-12-26T13:12:39Z"
       },
       {
-        "sha": "ed2bdc52822d728a9eb24cfe66ed4bc4f7f7da48",
-        "title": "hold back ig/ja Top_10_Places_to_spend_ZEC: 2 failed gated attempts",
-        "date": "2026-12-26T08:01:09Z"
+        "sha": "e522b922c813f48fe6b92c857886f42d50f41deb",
+        "title": "i18n sync 21d5b660 — 1 unit: 1 page complete",
+        "date": "2026-12-26T13:09:26Z"
       }
     ],
     "zcash/zips": [

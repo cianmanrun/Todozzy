@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T11:10:24.740253+00:00",
+  "checked": "2026-12-26T20:15:38.358596+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 20,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-26T03:38:04Z",
+      "updated": "2026-12-26T18:58:49Z",
       "issues": [
         {
           "num": 555,
@@ -31,7 +31,7 @@
         {
           "num": 554,
           "title": "Tester feedback: launch server steps, wallet order, other wallets in the picker",
-          "updated": "2026-12-26T03:38:05Z"
+          "updated": "2026-12-26T18:58:50Z"
         },
         {
           "num": 545,
@@ -346,6 +346,13 @@
       "updated": "2026-12-24T19:49:21Z",
       "issues": [
         {
+          "num": 3839,
+          "title": "zcash_client_sqlite: hides unspent TEX funds after the second transaction expires",
+          "updated": "2026-12-26T12:47:36Z",
+          "comments": 2,
+          "labels": []
+        },
+        {
           "num": 3421,
           "title": "zcash_client_backend: Expose the ZIP 316 address expiry check for callers that do not build a transaction",
           "updated": "2026-12-25T05:28:30Z",
@@ -396,13 +403,6 @@
           "title": "Migrate Sapling funds to Ironwood through `zcash_pool_migration`",
           "updated": "2026-12-24T14:21:56Z",
           "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3318,
-          "title": "zcash_pool_migration: scheduled transfers can draw an age-0 anchor (target height used as chain tip)",
-          "updated": "2026-12-24T12:46:19Z",
-          "comments": 3,
           "labels": []
         }
       ],
@@ -775,11 +775,18 @@
       "owner": 26173891,
       "desc": "Zcash - Financial Privacy in Rust 🦓",
       "stars": 648,
-      "forks": 306,
+      "forks": 308,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-24T17:10:35Z",
       "issues": [
+        {
+          "num": 12543,
+          "title": "Give the metrics and tracing HTTP listeners a connection limit and a header read timeout",
+          "updated": "2026-12-26T14:52:22Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 10636,
           "title": "main branch CI failed: push in Integration Tests on GCP",
@@ -837,16 +844,19 @@
           "labels": [
             "ai-generated"
           ]
-        },
-        {
-          "num": 11663,
-          "title": "`invalidateblock`/`reconsiderblock` leave stale entries in the sent-block cache",
-          "updated": "2026-12-22T18:08:18Z",
-          "comments": 0,
-          "labels": []
         }
       ],
       "prs": [
+        {
+          "num": 12968,
+          "title": "feat(zebrad): list unset config options as comments in `zebrad generate`",
+          "updated": "2026-12-26T18:56:00Z"
+        },
+        {
+          "num": 12967,
+          "title": "fix(network): do not warn on batched ban-threshold misbehavior scores",
+          "updated": "2026-12-26T14:05:32Z"
+        },
         {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
@@ -861,16 +871,6 @@
           "num": 12958,
           "title": "feat(mempool): discount PQ transparent consolidation fees",
           "updated": "2026-12-24T18:47:31Z"
-        },
-        {
-          "num": 12960,
-          "title": "test(fuzz): add a shielded pool freeze and NU8 rules fuzz target",
-          "updated": "2026-12-24T17:37:36Z"
-        },
-        {
-          "num": 12938,
-          "title": "feat(zebrad)!: sync from the last checkpoint to the tip with the headers-first syncer",
-          "updated": "2026-12-24T17:24:12Z"
         }
       ]
     },
@@ -1147,11 +1147,53 @@
       "owner": 123885412,
       "desc": "",
       "stars": 9,
-      "forks": 22,
+      "forks": 23,
       "lang": "Rust",
       "license": null,
       "updated": "2026-12-26T11:01:51Z",
       "issues": [
+        {
+          "num": 470,
+          "title": "v20: lightwallet_server logs an ERROR at every start on a host without IPv6, then serves fine on 127.0.0.1",
+          "updated": "2026-12-26T19:50:10Z",
+          "comments": 2,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:low"
+          ]
+        },
+        {
+          "num": 505,
+          "title": "Tests: the diagram scene test rewrites three tracked files on every run",
+          "updated": "2026-12-26T19:50:07Z",
+          "comments": 2,
+          "labels": [
+            "area: Testing",
+            "bot-prio:medium"
+          ]
+        },
+        {
+          "num": 533,
+          "title": "RPC: Keep error data when rewriting InvalidParams to -1",
+          "updated": "2026-12-26T15:26:37Z",
+          "comments": 2,
+          "labels": [
+            "bug",
+            "Upstreaming",
+            "area: RPC",
+            "bot-prio:low"
+          ]
+        },
+        {
+          "num": 562,
+          "title": "Tests: dilated_regtest/run.sh's second node can't lock the signing image it shares with the first",
+          "updated": "2026-12-26T14:57:46Z",
+          "comments": 1,
+          "labels": [
+            "area: Testing",
+            "bot-prio:medium"
+          ]
+        },
         {
           "num": 328,
           "title": "v17_rc1: STP receive window overflows once it passes 2^31: debug node aborts, release links stall (fix attached)",
@@ -1192,49 +1234,14 @@
             "area: Testing",
             "bot-prio:medium"
           ]
-        },
-        {
-          "num": 337,
-          "title": "v17_rc1: 13 unit tests fail on the release tag (stale after Crosslink design changes; updates attached)",
-          "updated": "2026-12-26T02:52:25Z",
-          "comments": 3,
-          "labels": [
-            "area: Testing",
-            "bot-prio:medium"
-          ]
-        },
-        {
-          "num": 336,
-          "title": "v17_rc1: three small robustness fixes (HELLO_ACK attestation Vec never read, FatPointerToBftBlock::try_from_bytes always panics, zero-stake roster accepts an empty certificate above genesis)",
-          "updated": "2026-12-26T02:52:18Z",
-          "comments": 4,
-          "labels": [
-            "area: BFT",
-            "bot-prio:low"
-          ]
-        },
-        {
-          "num": 326,
-          "title": "v17_rc1: an attestation with timestamps near u64::MAX aborts a debug-built node (fix attached)",
-          "updated": "2026-12-26T02:52:11Z",
-          "comments": 3,
-          "labels": [
-            "area: BFT/networking",
-            "bot-prio:high"
-          ]
-        },
-        {
-          "num": 311,
-          "title": "v17_rc1: with cookie auth on by default, a call without the cookie gets an empty reply instead of HTTP 401",
-          "updated": "2026-12-26T02:52:04Z",
-          "comments": 3,
-          "labels": [
-            "area: RPC",
-            "bot-prio:low"
-          ]
         }
       ],
       "prs": [
+        {
+          "num": 561,
+          "title": "RPC: Report each STP peer's tip and finalized heights in getpeerinfo (#551)",
+          "updated": "2026-12-26T15:25:59Z"
+        },
         {
           "num": 559,
           "title": "Wallet: Warn about roster voting power only when the node lists bonds (#552)",
@@ -1254,11 +1261,6 @@
           "num": 346,
           "title": "Crosslink: Fix #315 by voting only for snapshots on the finalizer's best chain and checking again before precommitting",
           "updated": "2026-11-30T22:42:54Z"
-        },
-        {
-          "num": 59,
-          "title": "Miner threads and sibling cancel",
-          "updated": "2026-11-18T05:58:41Z"
         }
       ]
     },
@@ -1601,36 +1603,43 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 110,
-      "forks": 417,
+      "stars": 112,
+      "forks": 421,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-26T10:40:17Z",
+      "updated": "2026-12-26T13:38:17Z",
       "issues": [
         {
-          "num": 3222,
-          "title": "Clarify ZEC vs TAZ and how to check faucet availability in the English and Chinese guides",
-          "updated": "2026-12-26T10:50:25Z",
-          "comments": 0,
+          "num": 3230,
+          "title": "Proposal: wiki external link census with raw dataset and fix PRs (US$60 in shielded ZEC)",
+          "updated": "2026-12-26T15:20:33Z",
+          "comments": 1,
           "labels": []
+        },
+        {
+          "num": 3152,
+          "title": "Chain freshness dashboard",
+          "updated": "2026-12-26T14:26:45Z",
+          "comments": 0,
+          "labels": [
+            "chain-freshness"
+          ]
         },
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-26T10:41:10Z",
+          "updated": "2026-12-26T13:38:58Z",
           "comments": 0,
           "labels": [
             "translation-staleness"
           ]
         },
         {
-          "num": 3152,
-          "title": "Chain freshness dashboard",
-          "updated": "2026-12-25T15:09:36Z",
+          "num": 3222,
+          "title": "Clarify ZEC vs TAZ and how to check faucet availability in the English and Chinese guides",
+          "updated": "2026-12-26T10:50:25Z",
           "comments": 0,
-          "labels": [
-            "chain-freshness"
-          ]
+          "labels": []
         },
         {
           "num": 3206,
@@ -1654,40 +1663,33 @@
           "updated": "2026-12-25T00:12:35Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 3177,
-          "title": "Proposal: native Hindi review of glossary, menus and top Start Here pages (M band)",
-          "updated": "2026-12-22T15:49:56Z",
-          "comments": 0,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3224,
-          "title": "Standardize the Visualizing Zcash Addresses page",
-          "updated": "2026-12-26T11:02:00Z"
+          "num": 3233,
+          "title": "VPN & dVPN: add how to test DNS and WebRTC leak protection",
+          "updated": "2026-12-26T19:30:44Z"
         },
         {
-          "num": 3223,
-          "title": "Standardize the Unified Address (ZIP 316) Validation page",
-          "updated": "2026-12-26T11:00:37Z"
+          "num": 2946,
+          "title": "Add a zecstack guide (Zcash Labs' Helm chart for ztreamer, Zakura and Wallet PIR) and link it from Lightwallet Nodes and Zcash Labs",
+          "updated": "2026-12-26T18:57:48Z"
         },
         {
-          "num": 3211,
-          "title": "Zcash Ecosystem Digest | December 26th, 2026",
-          "updated": "2026-12-26T10:41:08Z"
+          "num": 2943,
+          "title": "Add a zero-indexer page (Shielded Labs' attested front end that batches Orchard-to-Ironwood migrations)",
+          "updated": "2026-12-26T18:55:09Z"
         },
         {
-          "num": 3219,
-          "title": "Beginner essay #7: Add Viewing Keys, Explained Simply (Zcash Tech)",
-          "updated": "2026-12-26T10:41:04Z"
+          "num": 2936,
+          "title": "Thus Spoke Zakura local guide: auto mining is the default, NU7 height example above startup, v0.4.1 upgrade steps",
+          "updated": "2026-12-26T18:53:40Z"
         },
         {
-          "num": 3209,
-          "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
-          "updated": "2026-12-26T09:31:35Z"
+          "num": 2947,
+          "title": "ZECD: update to zecd 0.11.0 (NU8 required), light mode, upgrade notes",
+          "updated": "2026-12-26T18:52:52Z"
         }
       ]
     },
@@ -1777,11 +1779,6 @@
           "updated": "2026-12-26T06:56:13Z"
         },
         {
-          "num": 1627,
-          "title": "docs(zips): add Draft ZIP for Hybrid ML-KEM-1024 Note Encryption for Ironwood",
-          "updated": "2026-12-26T05:33:10Z"
-        },
-        {
           "num": 1622,
           "title": "Protocol spec: Correct the NU5 consensus branch ID in §4.10",
           "updated": "2026-12-26T05:13:49Z"
@@ -1790,6 +1787,11 @@
           "num": 1624,
           "title": "zips: draft window commitments over block ranges",
           "updated": "2026-12-25T05:07:10Z"
+        },
+        {
+          "num": 1623,
+          "title": "ZIP 229: Keep the v5 input and output rules in effect after NU6.3",
+          "updated": "2026-12-24T23:10:34Z"
         }
       ]
     },
