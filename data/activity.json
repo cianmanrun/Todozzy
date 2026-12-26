@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T21:24:56.878070+00:00",
+  "checked": "2026-12-26T11:10:29.493134+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -213,44 +213,44 @@
     ],
     "zingolabs/zingolib": [
       {
-        "sha": "4a539faa3874bde4e2ccf172fe38807d560f5097",
-        "title": "Merge pull request #3491 from zingolabs/record/113b4aab8def24c452ccfea3e3aab47bc20bb812",
-        "date": "2026-12-25T20:38:24Z"
+        "sha": "4f38ffdbd2fd127bb693582b0df5ca66e5b6e74c",
+        "title": "Merge pull request #3495 from zingolabs/test/block-stream-reset-fault",
+        "date": "2026-12-26T04:59:56Z"
       },
       {
-        "sha": "012b2a59a5993d5619de0ee158ff50df9ea2ebf7",
-        "title": "chore(bindings): record the publication of 113b4aab8def24c452ccfea3e3aab47bc20bb812",
-        "date": "2026-12-25T07:07:45Z"
+        "sha": "92cca1d83d60f9a8e21e4b5b69fb1913f5341d33",
+        "title": "test(zingolib): show that a sync resumes a block stream reset as ResourceExhausted",
+        "date": "2026-12-26T01:50:25Z"
       },
       {
-        "sha": "113b4aab8def24c452ccfea3e3aab47bc20bb812",
-        "title": "Merge pull request #3488 from zingolabs/feat/nym-http-headers-minimal",
-        "date": "2026-12-25T06:49:34Z"
+        "sha": "d768e7267392b25e1d8f8b1e3ea99ddae46d360f",
+        "title": "Merge pull request #3439 from zingolabs/refactor/ffi-const-initialized-statics",
+        "date": "2026-12-26T00:43:10Z"
       },
       {
-        "sha": "7e3a352b8a737025372cf62e1b99f15d499d361b",
-        "title": "feat(netutils)!: refuse a Content-Length header that contradicts the body",
-        "date": "2026-12-25T06:37:59Z"
+        "sha": "baa68489bcea273580b853d28f2b18b11a29f2e5",
+        "title": "Merge dev into refactor/ffi-const-initialized-statics",
+        "date": "2026-12-26T00:15:35Z"
       },
       {
-        "sha": "d6dea818c5a8ca198ac2e42e7181c6144da68e76",
-        "title": "feat(netutils)!: carry the response status in the two size errors",
-        "date": "2026-12-25T06:25:32Z"
+        "sha": "7b0b160d48745c02b8631db4d5c0d313726eb5b3",
+        "title": "Merge pull request #3484 from zingolabs/refactor/result-suffix-renames",
+        "date": "2026-12-26T00:12:29Z"
       },
       {
-        "sha": "a8bf47415f88b8d79335be2257edfe4839d1d350",
-        "title": "docs: name max_headers where the README and the changelog show HttpLimits",
-        "date": "2026-12-25T06:14:11Z"
+        "sha": "27bc36636f94762e63ddaf801d5bd1f307edbb0e",
+        "title": "test: pin the keys of the migration batch report JSON",
+        "date": "2026-12-25T23:46:10Z"
       },
       {
-        "sha": "ffeddb301735c8706e2f24d955767e8dcf44146a",
-        "title": "docs(readme): state that the caller chooses the timeout of a Nym HTTP call",
-        "date": "2026-12-25T06:13:02Z"
+        "sha": "739c2428828a2d86f48b5705924507c2955bcd85",
+        "title": "Merge pull request #3492 from zingolabs/fix/cli-clear-decline-delete-output",
+        "date": "2026-12-25T23:13:44Z"
       },
       {
-        "sha": "975b63aa9d502f713fff8c220e0ce89801fd9fcd",
-        "title": "refactor(netutils): name the size checks of the HTTP fetch as two functions",
-        "date": "2026-12-25T06:13:02Z"
+        "sha": "ebd2bb9badf7da0e7bb7da149b3050f44d628a29",
+        "title": "revert: move the output change of clear, decline and delete out of this refactor",
+        "date": "2026-12-25T22:59:07Z"
       }
     ],
     "ZcashFoundation/frost-tools": [
@@ -507,6 +507,11 @@
     ],
     "ShieldedLabs/crosslink_monolith": [
       {
+        "sha": "d62d3e94333ebe56061c43c8ed429a21b4af9aa0",
+        "title": "Docs: Keep a finalizer's set-aside vote records with its seed and WAL",
+        "date": "2026-12-24T11:11:13Z"
+      },
+      {
         "sha": "d3e79b7d4d928c375806709bd244418472e72637",
         "title": "Tests: Give the slash fork recovery fuzzer's random byte a type",
         "date": "2026-12-24T10:45:01Z"
@@ -540,11 +545,6 @@
         "sha": "96f34f7487533b01daed639d9fc15e2d6fde13f2",
         "title": "Docs: Make only a finding of valid final in the Bounded Tendermint ZIP (#521)",
         "date": "2026-12-21T18:51:51Z"
-      },
-      {
-        "sha": "72a7d7300edee1174d61927b0139318d74097dab",
-        "title": "Docs: Carry the fat pointer outside the block header, so a TFC holds plain Zcash headers (#540, #550)",
-        "date": "2026-12-21T18:22:01Z"
       }
     ],
     "zcash/zcash-devtool": [
@@ -717,44 +717,44 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "62fb5202db0eb99716124c7390c9e8ca5fe3a6ac",
-        "title": "Merge pull request #3196 from bloxster/i18n/sync-run7-repairs",
-        "date": "2026-12-24T13:29:58Z"
+        "sha": "265fc86ce1468d0b5e72cd700983ff6287d75e3e",
+        "title": "Merge pull request #3221 from bloxster/i18n/sync-regen-b2",
+        "date": "2026-12-26T10:40:17Z"
       },
       {
-        "sha": "48efa01235f2fc8ee6644fa91a9679ae31315965",
-        "title": "manifest: record ko handfix pass",
-        "date": "2026-12-24T12:11:30Z"
+        "sha": "ecf3e95cd908838260f52e2c57d38c67808e1f20",
+        "title": "i18n sync 5b5b1b5d — 6 units: 2 pages complete, 2 partial",
+        "date": "2026-12-26T10:37:11Z"
       },
       {
-        "sha": "0b3c182da0359c5e80f1367f880d9202276cffdd",
-        "title": "run 7 scope-reduction: revert ja/ig/ee Top_10 rewrites (regressions vs main), keep only ko/tr Lightwallet handfixes with +handfix provenance",
-        "date": "2026-12-24T12:10:28Z"
+        "sha": "5b5b1b5d50cd3af4a80dfa83abd838858260bc61",
+        "title": "Merge pull request #3220 from bloxster/i18n/sync-regen-sol",
+        "date": "2026-12-26T10:21:37Z"
       },
       {
-        "sha": "0f9c64215f501b883fb4f118b8fd4df2eb5488d1",
-        "title": "i18n sync a9142278 — 1 unit: 0 pages complete, 1 partial",
-        "date": "2026-12-24T12:05:52Z"
+        "sha": "47876e8fd05a225460c66921e5bd0d4608303f89",
+        "title": "i18n sync 5dc802f1 — full regen: ja T10 + ja/ko Crosslink (+override-list Top_10)",
+        "date": "2026-12-26T10:18:30Z"
       },
       {
-        "sha": "a9142278a8d4b8e708f8774ec22e8923cac9a1e8",
-        "title": "run 7 repairs: ee Top_10 'Valles del Tuy' place-name stop split, ja Top_10 Corona de Brillitos splice (number 16)",
-        "date": "2026-12-24T12:02:38Z"
+        "sha": "5dc802f1ab0d02654ee3b3c6dcd36560096a6a06",
+        "title": "Merge pull request #3217 from bloxster/i18n/sync-e0ea186db",
+        "date": "2026-12-26T08:37:36Z"
       },
       {
-        "sha": "1626a2f53f662c6f2d78704e7fcba6ef672d57fa",
-        "title": "i18n sync 2266ed5c — 2 units: 0 pages complete, 1 partial",
-        "date": "2026-12-24T12:01:04Z"
+        "sha": "de79461bad61b1fd22e1b752b43597ffc40ee848",
+        "title": "i18n sync e0ea186db — auto-clean v2 cycle 1 (parallel x4)",
+        "date": "2026-12-26T08:34:19Z"
       },
       {
-        "sha": "2266ed5ca12336748d8f57bb99b04a94c77d27a3",
-        "title": "ko/tr Lightwallet_Nodes: sentence-boundary nbsp before protected identifiers (mechanical gate fix)",
-        "date": "2026-12-24T11:55:57Z"
+        "sha": "e0ea186dbf9ca382f0d7a897b2f0c478b84927fa",
+        "title": "Merge pull request #3216 from bloxster/i18n/maintenance-20261226T072200Z-b6160361",
+        "date": "2026-12-26T08:05:53Z"
       },
       {
-        "sha": "2119f365ff7c0e27478815e16943fb3aacfe4277",
-        "title": "Merge pull request #3194 from bloxster/i18n/sync-4defef01-shards",
-        "date": "2026-12-24T11:50:03Z"
+        "sha": "ed2bdc52822d728a9eb24cfe66ed4bc4f7f7da48",
+        "title": "hold back ig/ja Top_10_Places_to_spend_ZEC: 2 failed gated attempts",
+        "date": "2026-12-26T08:01:09Z"
       }
     ],
     "zcash/zips": [

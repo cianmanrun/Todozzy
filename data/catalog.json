@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T21:24:53.854494+00:00",
+  "checked": "2026-12-26T11:10:24.740253+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,8 +10,15 @@
       "forks": 20,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-25T21:22:07Z",
+      "updated": "2026-12-26T03:38:04Z",
       "issues": [
+        {
+          "num": 555,
+          "title": "The native crate stops compiling at the next zingolib bump: four renamed names from zingolib #3484",
+          "updated": "2026-12-26T00:15:25Z",
+          "comments": 0,
+          "labels": []
+        },
         {
           "num": 549,
           "title": "Testnet balance not updating and Nym Mixnet stuck connecting",
@@ -21,6 +28,11 @@
         }
       ],
       "prs": [
+        {
+          "num": 554,
+          "title": "Tester feedback: launch server steps, wallet order, other wallets in the picker",
+          "updated": "2026-12-26T03:38:05Z"
+        },
         {
           "num": 545,
           "title": "build(native): stop naming the zingolib nym feature",
@@ -398,7 +410,7 @@
         {
           "num": 3851,
           "title": "zcash_client_backend: Add a recovery scan priority and `WalletWrite::queue_recovery`",
-          "updated": "2026-12-25T20:06:16Z"
+          "updated": "2026-12-25T21:27:40Z"
         },
         {
           "num": 3847,
@@ -431,8 +443,18 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-25T21:08:50Z",
+      "updated": "2026-12-26T09:06:54Z",
       "issues": [
+        {
+          "num": 3496,
+          "title": "Plan: an event-driven pepper-sync with one session type and a minimal public API",
+          "updated": "2026-12-26T04:02:05Z",
+          "comments": 0,
+          "labels": [
+            "enhancement",
+            "sync"
+          ]
+        },
         {
           "num": 3490,
           "title": "price race repeats until the deadline when a source answers with an oversized header block",
@@ -512,46 +534,33 @@
             "follow-up",
             "triage"
           ]
-        },
-        {
-          "num": 3467,
-          "title": "Eight review findings on #3450, among them a server switch that leaves sync stopped",
-          "updated": "2026-12-24T00:36:11Z",
-          "comments": 0,
-          "labels": [
-            "bug",
-            "sync",
-            "nym",
-            "follow-up",
-            "triage"
-          ]
         }
       ],
       "prs": [
         {
-          "num": 3473,
-          "title": "Nym: a link that slows mid-window is stepped to the rate its last 15 s carried",
-          "updated": "2026-12-25T21:08:52Z"
-        },
-        {
-          "num": 3487,
-          "title": "feat(zingolib)!: replace Gemini, Gate.io, KuCoin and CoinGecko with four price sources",
-          "updated": "2026-12-25T21:07:41Z"
-        },
-        {
-          "num": 3484,
-          "title": "refactor!: rename Result and Summary return types to Outcome and Report",
-          "updated": "2026-12-25T02:08:31Z"
+          "num": 3494,
+          "title": "fix(zingolib)!: the client holds one sync task for each session",
+          "updated": "2026-12-26T04:58:53Z"
         },
         {
           "num": 3130,
           "title": "refactor(pepper-sync): event driven sync engine",
-          "updated": "2026-12-24T23:46:41Z"
+          "updated": "2026-12-26T02:51:08Z"
         },
         {
-          "num": 3339,
-          "title": "feat!: receive and shield on ZIP 333 post-quantum transparent addresses",
-          "updated": "2026-12-24T01:32:38Z"
+          "num": 3133,
+          "title": "feat(ffi)!: one error contract for the four ways to load a wallet",
+          "updated": "2026-12-26T00:38:42Z"
+        },
+        {
+          "num": 3380,
+          "title": "test(zingolib): let the send assertions hold on a live chain",
+          "updated": "2026-12-26T00:23:07Z"
+        },
+        {
+          "num": 3471,
+          "title": "fix: review findings on the post-quantum receive and shield work",
+          "updated": "2026-12-26T00:22:33Z"
         }
       ]
     },
@@ -766,11 +775,21 @@
       "owner": 26173891,
       "desc": "Zcash - Financial Privacy in Rust 🦓",
       "stars": 648,
-      "forks": 305,
+      "forks": 306,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-24T17:10:35Z",
       "issues": [
+        {
+          "num": 10636,
+          "title": "main branch CI failed: push in Integration Tests on GCP",
+          "updated": "2026-12-26T09:32:55Z",
+          "comments": 161,
+          "labels": [
+            "external-contribution",
+            "ci-fail/main"
+          ]
+        },
         {
           "num": 12965,
           "title": "feature: mention hosted explorer APIs in the zcashd API migration guide",
@@ -825,22 +844,13 @@
           "updated": "2026-12-22T18:08:18Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 11015,
-          "title": "main advisory checks failed: schedule in Advisory Checks",
-          "updated": "2026-12-21T08:31:04Z",
-          "comments": 20,
-          "labels": [
-            "ci-fail/advisory"
-          ]
         }
       ],
       "prs": [
         {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
-          "updated": "2026-12-25T05:47:31Z"
+          "updated": "2026-12-26T05:47:28Z"
         },
         {
           "num": 12963,
@@ -1140,78 +1150,33 @@
       "forks": 22,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-25T21:18:31Z",
+      "updated": "2026-12-26T11:01:51Z",
       "issues": [
         {
-          "num": 316,
-          "title": "v17_rc1: `get_total_issuance` finds no bonds for a wallet that stakes from shielded funds",
-          "updated": "2026-12-25T09:17:59Z",
+          "num": 328,
+          "title": "v17_rc1: STP receive window overflows once it passes 2^31: debug node aborts, release links stall (fix attached)",
+          "updated": "2026-12-26T03:45:09Z",
           "comments": 3,
           "labels": [
-            "area: Wallet",
+            "area: Networking",
             "bot-prio:medium"
           ]
         },
         {
-          "num": 366,
-          "title": "dev: forged votes in far rounds cost a trial check against the whole roster and a never-freed entry each; any connected peer can multiply BFT signature work and grow memory and logs",
-          "updated": "2026-12-25T07:49:05Z",
+          "num": 327,
+          "title": "v17_rc1: STP fragments with a far offset make a node allocate ~8 MiB each, with no per-connection total (fix attached)",
+          "updated": "2026-12-26T03:45:06Z",
           "comments": 3,
           "labels": [
-            "area: BFT",
-            "bot-prio:high",
-            "BFT stall"
-          ]
-        },
-        {
-          "num": 319,
-          "title": "v17_rc1: lightwallet_server `GetTransaction` gives a mempool transaction the tip height",
-          "updated": "2026-12-25T07:49:04Z",
-          "comments": 3,
-          "labels": [
-            "area: RPC",
-            "bot-prio:low"
-          ]
-        },
-        {
-          "num": 342,
-          "title": "Eclipse attack resistance (bring it back after it was clobbered)",
-          "updated": "2026-12-25T07:17:30Z",
-          "comments": 5,
-          "labels": [
-            "area: BFT/networking",
-            "bot-prio:high",
-            "BFT stall"
-          ]
-        },
-        {
-          "num": 486,
-          "title": "Consensus: the null fat pointer rule for unbindable commitments has no upgrade gate",
-          "updated": "2026-12-24T11:28:55Z",
-          "comments": 2,
-          "labels": [
-            "area: BFT",
+            "area: Networking",
             "bot-prio:high"
           ]
         },
         {
-          "num": 550,
-          "title": "Code: Remove the fat pointer from the block header",
-          "updated": "2026-12-24T11:28:54Z",
-          "comments": 2,
-          "labels": [
-            "Code Architecture",
-            "Crosslink Consensus",
-            "area: Code",
-            "bot-prio:high",
-            "consensus change"
-          ]
-        },
-        {
-          "num": 560,
-          "title": "State: A block copy citing an unknown TFC keeps the genuine block from being fetched",
-          "updated": "2026-12-24T11:23:00Z",
-          "comments": 1,
+          "num": 324,
+          "title": "v17_rc1: a version-4 PoW block in the BFT genesis tail aborts every node at activation (`bc_hdr_to_lrz` unwraps)",
+          "updated": "2026-12-26T03:19:54Z",
+          "comments": 3,
           "labels": [
             "area: BFT",
             "bot-prio:high",
@@ -1219,12 +1184,52 @@
           ]
         },
         {
-          "num": 466,
-          "title": "Fuzzer: a corrupt block served under a block the node already holds is expected to be rejected",
-          "updated": "2026-12-24T04:33:42Z",
-          "comments": 2,
+          "num": 367,
+          "title": "dev: 27 zebra-consensus unit tests fail, all stale after Crosslink design changes (block cap, checkpoint commits, regtest upgrades, funding-stream switch)",
+          "updated": "2026-12-26T02:52:32Z",
+          "comments": 3,
           "labels": [
             "area: Testing",
+            "bot-prio:medium"
+          ]
+        },
+        {
+          "num": 337,
+          "title": "v17_rc1: 13 unit tests fail on the release tag (stale after Crosslink design changes; updates attached)",
+          "updated": "2026-12-26T02:52:25Z",
+          "comments": 3,
+          "labels": [
+            "area: Testing",
+            "bot-prio:medium"
+          ]
+        },
+        {
+          "num": 336,
+          "title": "v17_rc1: three small robustness fixes (HELLO_ACK attestation Vec never read, FatPointerToBftBlock::try_from_bytes always panics, zero-stake roster accepts an empty certificate above genesis)",
+          "updated": "2026-12-26T02:52:18Z",
+          "comments": 4,
+          "labels": [
+            "area: BFT",
+            "bot-prio:low"
+          ]
+        },
+        {
+          "num": 326,
+          "title": "v17_rc1: an attestation with timestamps near u64::MAX aborts a debug-built node (fix attached)",
+          "updated": "2026-12-26T02:52:11Z",
+          "comments": 3,
+          "labels": [
+            "area: BFT/networking",
+            "bot-prio:high"
+          ]
+        },
+        {
+          "num": 311,
+          "title": "v17_rc1: with cookie auth on by default, a call without the cookie gets an empty reply instead of HTTP 401",
+          "updated": "2026-12-26T02:52:04Z",
+          "comments": 3,
+          "labels": [
+            "area: RPC",
             "bot-prio:low"
           ]
         }
@@ -1596,12 +1601,28 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 108,
-      "forks": 415,
+      "stars": 110,
+      "forks": 417,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-24T13:29:58Z",
+      "updated": "2026-12-26T10:40:17Z",
       "issues": [
+        {
+          "num": 3222,
+          "title": "Clarify ZEC vs TAZ and how to check faucet availability in the English and Chinese guides",
+          "updated": "2026-12-26T10:50:25Z",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "num": 1889,
+          "title": "🌐 Translation staleness dashboard",
+          "updated": "2026-12-26T10:41:10Z",
+          "comments": 0,
+          "labels": [
+            "translation-staleness"
+          ]
+        },
         {
           "num": 3152,
           "title": "Chain freshness dashboard",
@@ -1635,15 +1656,6 @@
           "labels": []
         },
         {
-          "num": 1889,
-          "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-24T13:31:03Z",
-          "comments": 0,
-          "labels": [
-            "translation-staleness"
-          ]
-        },
-        {
           "num": 3177,
           "title": "Proposal: native Hindi review of glossary, menus and top Start Here pages (M band)",
           "updated": "2026-12-22T15:49:56Z",
@@ -1653,29 +1665,29 @@
       ],
       "prs": [
         {
-          "num": 3211,
-          "title": "Zcash Ecosystem Digest | December 26th, 2026",
-          "updated": "2026-12-25T19:23:39Z"
+          "num": 3224,
+          "title": "Standardize the Visualizing Zcash Addresses page",
+          "updated": "2026-12-26T11:02:00Z"
         },
         {
-          "num": 3210,
-          "title": "Update Wallets.md",
-          "updated": "2026-12-25T14:52:08Z"
+          "num": 3223,
+          "title": "Standardize the Unified Address (ZIP 316) Validation page",
+          "updated": "2026-12-26T11:00:37Z"
+        },
+        {
+          "num": 3211,
+          "title": "Zcash Ecosystem Digest | December 26th, 2026",
+          "updated": "2026-12-26T10:41:08Z"
+        },
+        {
+          "num": 3219,
+          "title": "Beginner essay #7: Add Viewing Keys, Explained Simply (Zcash Tech)",
+          "updated": "2026-12-26T10:41:04Z"
         },
         {
           "num": 3209,
           "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
-          "updated": "2026-12-25T14:34:11Z"
-        },
-        {
-          "num": 3208,
-          "title": "Zakura Node: NU8 (1.10.0+) and 1.11.0 end of support",
-          "updated": "2026-12-25T09:49:21Z"
-        },
-        {
-          "num": 3207,
-          "title": "Add use-case page: Using ZEC in the EU, what changes in July 2027",
-          "updated": "2026-12-25T09:29:33Z"
+          "updated": "2026-12-26T09:31:35Z"
         }
       ]
     },
@@ -1755,29 +1767,29 @@
       ],
       "prs": [
         {
+          "num": 1432,
+          "title": "Add draft ZIP: FROST Member Backup Strings for Shielded Zcash",
+          "updated": "2026-12-26T10:09:00Z"
+        },
+        {
+          "num": 1530,
+          "title": "Draft ZIP: Light Client Protocol Extensions for Post-Quantum Transparent Outputs",
+          "updated": "2026-12-26T06:56:13Z"
+        },
+        {
           "num": 1627,
           "title": "docs(zips): add Draft ZIP for Hybrid ML-KEM-1024 Note Encryption for Ironwood",
-          "updated": "2026-12-25T18:57:09Z"
+          "updated": "2026-12-26T05:33:10Z"
+        },
+        {
+          "num": 1622,
+          "title": "Protocol spec: Correct the NU5 consensus branch ID in §4.10",
+          "updated": "2026-12-26T05:13:49Z"
         },
         {
           "num": 1624,
           "title": "zips: draft window commitments over block ranges",
           "updated": "2026-12-25T05:07:10Z"
-        },
-        {
-          "num": 1623,
-          "title": "ZIP 229: Keep the v5 input and output rules in effect after NU6.3",
-          "updated": "2026-12-24T23:10:34Z"
-        },
-        {
-          "num": 1622,
-          "title": "Protocol spec: Correct the NU5 consensus branch ID in §4.10",
-          "updated": "2026-12-24T23:07:11Z"
-        },
-        {
-          "num": 1479,
-          "title": "ZIP 318: Replace \"scheduled broadcast height\" with \"scheduled target height\"",
-          "updated": "2026-12-24T12:02:47Z"
         }
       ]
     },
