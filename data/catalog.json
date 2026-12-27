@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27T11:19:09.182774+00:00",
+  "checked": "2026-12-27T20:50:19.430979+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -338,12 +338,19 @@
       "forks": 409,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-24T19:49:21Z",
+      "updated": "2026-12-27T19:36:23Z",
       "issues": [
         {
           "num": 3748,
           "title": "zcash_client_sqlite: default and gap-limit unified addresses keep a Sapling receiver after NU8 (ZIP 219)",
-          "updated": "2026-12-27T05:19:24Z",
+          "updated": "2026-12-27T15:42:08Z",
+          "comments": 3,
+          "labels": []
+        },
+        {
+          "num": 3760,
+          "title": "`zcash_client_sqlite`: let the caller choose the Bonsai key mode when an account is created or imported",
+          "updated": "2026-12-27T14:26:58Z",
           "comments": 2,
           "labels": []
         },
@@ -392,20 +399,13 @@
           "updated": "2026-12-24T15:23:56Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 3485,
-          "title": "`zcash_pool_migration`: type a migration's state by its crossing",
-          "updated": "2026-12-24T15:04:51Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
         {
           "num": 3851,
           "title": "zcash_client_backend: Add a recovery scan priority and `WalletWrite::queue_recovery`",
-          "updated": "2026-12-25T21:27:40Z"
+          "updated": "2026-12-27T19:35:30Z"
         },
         {
           "num": 3847,
@@ -438,7 +438,7 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-27T08:55:38Z",
+      "updated": "2026-12-27T20:15:58Z",
       "issues": [
         {
           "num": 3251,
@@ -523,14 +523,14 @@
       ],
       "prs": [
         {
+          "num": 3130,
+          "title": "refactor(pepper-sync): event driven sync engine",
+          "updated": "2026-12-27T20:16:00Z"
+        },
+        {
           "num": 3494,
           "title": "fix(zingolib)!: the client holds one sync task for each session",
           "updated": "2026-12-26T04:58:53Z"
-        },
-        {
-          "num": 3130,
-          "title": "refactor(pepper-sync): event driven sync engine",
-          "updated": "2026-12-26T02:51:08Z"
         },
         {
           "num": 3133,
@@ -1135,8 +1135,18 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-26T11:01:51Z",
+      "updated": "2026-12-27T20:49:17Z",
       "issues": [
+        {
+          "num": 563,
+          "title": "Adapt Merge Notes expiry to the number of blocks produced during preparation",
+          "updated": "2026-12-27T14:25:29Z",
+          "comments": 1,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:low"
+          ]
+        },
         {
           "num": 509,
           "title": "Test format: a state or mempool expectation under SHOULD_FAIL passes when the node never answers",
@@ -1207,17 +1217,6 @@
           "labels": [
             "area: Networking",
             "bot-prio:high"
-          ]
-        },
-        {
-          "num": 324,
-          "title": "v17_rc1: a version-4 PoW block in the BFT genesis tail aborts every node at activation (`bc_hdr_to_lrz` unwraps)",
-          "updated": "2026-12-26T03:19:54Z",
-          "comments": 3,
-          "labels": [
-            "area: BFT",
-            "bot-prio:high",
-            "BFT stall"
           ]
         }
       ],
@@ -1354,7 +1353,7 @@
       "forks": 34,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-15T04:11:45Z",
+      "updated": "2026-12-27T14:50:23Z",
       "issues": [
         {
           "num": 170,
@@ -1415,11 +1414,6 @@
       ],
       "prs": [
         {
-          "num": 139,
-          "title": "Add ZIP 320 invalid-address test vectors",
-          "updated": "2026-12-25T06:29:41Z"
-        },
-        {
           "num": 165,
           "title": "Add ZIP 273 and ZIP 274 test vectors for a Bonsai spend",
           "updated": "2026-12-25T01:38:29Z"
@@ -1438,6 +1432,11 @@
           "num": 136,
           "title": "Add test vectors for FROST member backup strings",
           "updated": "2026-12-13T11:56:36Z"
+        },
+        {
+          "num": 108,
+          "title": "ZSA test vectors modifications",
+          "updated": "2026-12-10T14:41:27Z"
         }
       ]
     },
@@ -1592,15 +1591,24 @@
       "forks": 422,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-27T07:55:27Z",
+      "updated": "2026-12-27T20:46:16Z",
       "issues": [
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-27T07:56:10Z",
+          "updated": "2026-12-27T18:32:00Z",
           "comments": 0,
           "labels": [
             "translation-staleness"
+          ]
+        },
+        {
+          "num": 3152,
+          "title": "Chain freshness dashboard",
+          "updated": "2026-12-27T14:47:14Z",
+          "comments": 0,
+          "labels": [
+            "chain-freshness"
           ]
         },
         {
@@ -1609,22 +1617,6 @@
           "updated": "2026-12-26T20:24:16Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 3230,
-          "title": "Proposal: wiki external link census with raw dataset and fix PRs (US$60 in shielded ZEC)",
-          "updated": "2026-12-26T15:20:33Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3152,
-          "title": "Chain freshness dashboard",
-          "updated": "2026-12-26T14:26:45Z",
-          "comments": 0,
-          "labels": [
-            "chain-freshness"
-          ]
         },
         {
           "num": 3222,
@@ -1659,24 +1651,24 @@
       ],
       "prs": [
         {
-          "num": 3209,
-          "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
-          "updated": "2026-12-27T09:31:23Z"
-        },
-        {
-          "num": 3231,
-          "title": "Add AceChange to Centralized Swap Platforms",
-          "updated": "2026-12-27T05:38:19Z"
-        },
-        {
-          "num": 3223,
-          "title": "Standardize the Unified Address (ZIP 316) Validation page",
-          "updated": "2026-12-27T05:01:59Z"
+          "num": 3151,
+          "title": "Zcash Ecosystem Digest | December 26th",
+          "updated": "2026-12-27T19:18:46Z"
         },
         {
           "num": 3224,
           "title": "Standardize the Visualizing Zcash Addresses page",
-          "updated": "2026-12-27T05:00:09Z"
+          "updated": "2026-12-27T18:33:17Z"
+        },
+        {
+          "num": 3231,
+          "title": "Add AceChange to Centralized Swap Platforms",
+          "updated": "2026-12-27T11:40:21Z"
+        },
+        {
+          "num": 3209,
+          "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
+          "updated": "2026-12-27T09:31:23Z"
         },
         {
           "num": 3057,
@@ -1694,7 +1686,7 @@
       "forks": 223,
       "lang": "TeX",
       "license": "MIT",
-      "updated": "2026-12-24T01:44:52Z",
+      "updated": "2026-12-27T15:07:12Z",
       "issues": [
         {
           "num": 1596,
@@ -1761,6 +1753,21 @@
       ],
       "prs": [
         {
+          "num": 1499,
+          "title": "Draft ZIPs for Xiphos and Full Post-Quantum Privacy",
+          "updated": "2026-12-27T16:29:04Z"
+        },
+        {
+          "num": 1582,
+          "title": "Draft ZIP: Closing the Sapling and Orchard Pools to Note Creation",
+          "updated": "2026-12-27T16:12:53Z"
+        },
+        {
+          "num": 1605,
+          "title": "Draft ZIP: Opaque Action Payloads for Ironwood",
+          "updated": "2026-12-27T11:38:03Z"
+        },
+        {
           "num": 1432,
           "title": "Add draft ZIP: FROST Member Backup Strings for Shielded Zcash",
           "updated": "2026-12-26T10:09:00Z"
@@ -1769,21 +1776,6 @@
           "num": 1530,
           "title": "Draft ZIP: Light Client Protocol Extensions for Post-Quantum Transparent Outputs",
           "updated": "2026-12-26T06:56:13Z"
-        },
-        {
-          "num": 1622,
-          "title": "Protocol spec: Correct the NU5 consensus branch ID in §4.10",
-          "updated": "2026-12-26T05:13:49Z"
-        },
-        {
-          "num": 1624,
-          "title": "zips: draft window commitments over block ranges",
-          "updated": "2026-12-25T05:07:10Z"
-        },
-        {
-          "num": 1623,
-          "title": "ZIP 229: Keep the v5 input and output rules in effect after NU6.3",
-          "updated": "2026-12-24T23:10:34Z"
         }
       ]
     },

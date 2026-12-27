@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27T11:19:12.094731+00:00",
+  "checked": "2026-12-27T20:50:22.883700+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -591,6 +591,16 @@
     ],
     "zcash/zcash-test-vectors": [
       {
+        "sha": "f28fe910fd154a1d0018ddb25b147677b5dc2128",
+        "title": "Merge pull request #139 from Anirudh-712/zip-0320-invalid",
+        "date": "2026-12-27T14:50:22Z"
+      },
+      {
+        "sha": "3716c392dec8e8c235a873b8992c80e877edd038",
+        "title": "Merge master into zip-0320-invalid",
+        "date": "2026-12-19T04:32:11Z"
+      },
+      {
         "sha": "6a879331667069e13b206aef42d8713fc9011ecf",
         "title": "Merge pull request #169 from nullcopy/issue-149-v7-parser-vectors",
         "date": "2026-12-15T04:11:45Z"
@@ -619,16 +629,6 @@
         "sha": "85b53c654b74a460148a1ab2e0d145ddbe3b6479",
         "title": "Use the specified ZIP 333 context and allow Mainnet derivation",
         "date": "2026-12-14T15:56:24Z"
-      },
-      {
-        "sha": "3347269c68d3b7ed3f421ec3b010b37c1031f911",
-        "title": "Prepare ZIP 333 registered path derivation without draft vectors",
-        "date": "2026-12-12T16:19:46Z"
-      },
-      {
-        "sha": "9f2fb4a2b94543a1ba4b3147f1a6d2d385f41eb9",
-        "title": "Add shared ZIP 273 single-key receiver helpers",
-        "date": "2026-12-12T16:19:43Z"
       }
     ],
     "ZcashFoundation/zcash-grant-system": [
@@ -717,51 +717,66 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "b0528538407a7a8a087d69261156fa6c6c6bf10b",
-        "title": "Merge pull request #3238 from bloxster/i18n/drop-dead-overrides",
-        "date": "2026-12-27T07:55:27Z"
+        "sha": "841b9afab48ec8e9ec76dd0c9d4f4f917f7b376f",
+        "title": "Merge pull request #3236 from Favour4712/Favour4712-patch-11",
+        "date": "2026-12-27T20:46:16Z"
       },
       {
-        "sha": "881c3d0deac4c8fe43098fd288532f844a10e7d0",
-        "title": "fix(overrides): drop dead map entries for Shielded_Cold_Signing and Arti_Tor",
-        "date": "2026-12-27T07:51:02Z"
+        "sha": "93de1a7af020325fe631587419faea994439273e",
+        "title": "Merge branch 'main' into Favour4712-patch-11",
+        "date": "2026-12-27T20:38:14Z"
       },
       {
-        "sha": "020c6d355ee797f88540617e16b875717abbd6b5",
-        "title": "Merge pull request #3237 from bloxster/i18n/maintenance-20261227T070205Z-cdd76596",
-        "date": "2026-12-27T07:42:47Z"
+        "sha": "f4b0533edf157b5c984a4d3eb3fb76d4f4c9fa85",
+        "title": "Merge pull request #3223 from oalocalize/standardize-unified-address-validation",
+        "date": "2026-12-27T18:31:16Z"
       },
       {
-        "sha": "34c9d4501ee02428976253bd2916bcfea727a346",
-        "title": "i18n sync 2b7a3fb7 — 21 units: 2 pages complete, 2 partial",
-        "date": "2026-12-27T07:39:13Z"
+        "sha": "afcef0fabafc3a57bbe4a369d64c055daad3ceb2",
+        "title": "Merge branch 'main' into standardize-unified-address-validation",
+        "date": "2026-12-27T18:28:51Z"
       },
       {
-        "sha": "2b7a3fb7378cb39c4088039e7726ce5f9fce2b8d",
-        "title": "i18n sync 5796c5d0 — 20 units: 1 page complete, 2 partial",
-        "date": "2026-12-27T07:20:52Z"
+        "sha": "1e1a4216e200229735c3cf31c3c990955ceb16ef",
+        "title": "Merge pull request #3210 from gorgagian123/patch-87",
+        "date": "2026-12-27T16:32:39Z"
       },
       {
-        "sha": "5796c5d0b07be28e4c5d5ad7bca06aa7f0e4203b",
-        "title": "Merge pull request #3229 from bloxster/i18n/hashfix",
-        "date": "2026-12-26T13:38:16Z"
+        "sha": "476d82b3abe0fd8e00a43251bf37d9f0199b3790",
+        "title": "Merge branch 'main' into patch-87",
+        "date": "2026-12-27T16:25:16Z"
       },
       {
-        "sha": "cb9f99a04c056e751bd8857658d43815b50a0ab0",
-        "title": "i18n: correct hashPage stamps on handfixed entries",
-        "date": "2026-12-26T13:34:48Z"
+        "sha": "a2ad17f6e946634a3d5fa01bb1714f4c7555e8d3",
+        "title": "Merge pull request #3235 from pearl-max468/docs/shielded-payment-processing-guide",
+        "date": "2026-12-27T16:13:32Z"
       },
       {
-        "sha": "16dfe04c638c26b7a72df9493f91ca8063d47ef5",
-        "title": "Merge pull request #3228 from bloxster/i18n/handfix-lightwallet",
-        "date": "2026-12-26T13:30:20Z"
+        "sha": "717bd11a6c92e108d224024379e882c644782afa",
+        "title": "Merge branch 'main' into docs/shielded-payment-processing-guide",
+        "date": "2026-12-27T16:06:13Z"
       }
     ],
     "zcash/zips": [
       {
+        "sha": "c7dcf4501fd02430dad61797230191fb44bd5ad8",
+        "title": "Merge pull request #1620 from nuttycom/zip-2009-active",
+        "date": "2026-12-27T14:53:40Z"
+      },
+      {
         "sha": "57c24cc83f12579d291c7c4ffcb58ace6a9affc9",
         "title": "Merge pull request #1618 from aphelionz/fix-zip-typos",
         "date": "2026-12-24T01:30:33Z"
+      },
+      {
+        "sha": "8363e5cd99e317d7f1d9b6be094a5c32f5bcdcbe",
+        "title": "README: Describe ZIP 2009 as outside any Network Upgrade",
+        "date": "2026-12-23T20:49:01Z"
+      },
+      {
+        "sha": "53f3d32cce8c2be32361b4322cea4fbcea43a672",
+        "title": "ZIP 2009: Change status to Active",
+        "date": "2026-12-23T20:42:28Z"
       },
       {
         "sha": "ee61952e515b970499dbda58136cb14fc94a7b45",
@@ -781,21 +796,6 @@
       {
         "sha": "fc4b6af8699ca040d825e4ccc06e14982403643e",
         "title": "ZIP 324: fix typo \"many not know\" -> \"may not know\"",
-        "date": "2026-12-23T13:22:46Z"
-      },
-      {
-        "sha": "8311f83ba2e80ef9974dcc10b3d6ae5743e5d762",
-        "title": "ZIP 324: fix typo \"nodes\" -> \"notes\"",
-        "date": "2026-12-23T13:22:46Z"
-      },
-      {
-        "sha": "bf912e336ad4f0b45a0cdfc3b6ffe3b261da7415",
-        "title": "ZIP 316: fix typo \"leage\" -> \"leakage\"",
-        "date": "2026-12-23T13:22:46Z"
-      },
-      {
-        "sha": "470fc6453d053163e10984ba9818317c0181f67c",
-        "title": "ZIP 312: fix typo \"Roune One\" -> \"Round One\"",
         "date": "2026-12-23T13:22:46Z"
       }
     ],
