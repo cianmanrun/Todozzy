@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T20:15:38.358596+00:00",
+  "checked": "2026-12-27T11:19:09.182774+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 20,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-26T18:58:49Z",
+      "updated": "2026-12-27T04:34:45Z",
       "issues": [
         {
           "num": 555,
@@ -29,11 +29,6 @@
       ],
       "prs": [
         {
-          "num": 554,
-          "title": "Tester feedback: launch server steps, wallet order, other wallets in the picker",
-          "updated": "2026-12-26T18:58:50Z"
-        },
-        {
           "num": 545,
           "title": "build(native): stop naming the zingolib nym feature",
           "updated": "2026-12-21T20:44:24Z"
@@ -50,7 +45,7 @@
       "group": "Wallets",
       "owner": 16122764,
       "desc": "Native Android SDK for Zcash",
-      "stars": 26,
+      "stars": 27,
       "forks": 39,
       "lang": "Kotlin",
       "license": "MIT",
@@ -346,6 +341,13 @@
       "updated": "2026-12-24T19:49:21Z",
       "issues": [
         {
+          "num": 3748,
+          "title": "zcash_client_sqlite: default and gap-limit unified addresses keep a Sapling receiver after NU8 (ZIP 219)",
+          "updated": "2026-12-27T05:19:24Z",
+          "comments": 2,
+          "labels": []
+        },
+        {
           "num": 3839,
           "title": "zcash_client_sqlite: hides unspent TEX funds after the second transaction expires",
           "updated": "2026-12-26T12:47:36Z",
@@ -397,13 +399,6 @@
           "updated": "2026-12-24T15:04:51Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 3477,
-          "title": "Migrate Sapling funds to Ironwood through `zcash_pool_migration`",
-          "updated": "2026-12-24T14:21:56Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
@@ -443,8 +438,22 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-26T09:06:54Z",
+      "updated": "2026-12-27T08:55:38Z",
       "issues": [
+        {
+          "num": 3251,
+          "title": "ffi: uninitialized-client tests race the tests that store a client",
+          "updated": "2026-12-27T04:34:25Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3497,
+          "title": "Failed wallet save leaves save_active set and prevents restart",
+          "updated": "2026-12-26T22:13:17Z",
+          "comments": 0,
+          "labels": []
+        },
         {
           "num": 3496,
           "title": "Plan: an event-driven pepper-sync with one session type and a minimal public API",
@@ -503,30 +512,6 @@
           "num": 3477,
           "title": "pepper-sync: sync holds the whole engine in one function",
           "updated": "2026-12-24T00:57:10Z",
-          "comments": 0,
-          "labels": [
-            "enhancement",
-            "sync",
-            "follow-up",
-            "triage"
-          ]
-        },
-        {
-          "num": 3476,
-          "title": "pepper-sync: unless_shutdown is an opt-in guard with a layered return type",
-          "updated": "2026-12-24T00:54:44Z",
-          "comments": 0,
-          "labels": [
-            "enhancement",
-            "sync",
-            "follow-up",
-            "triage"
-          ]
-        },
-        {
-          "num": 3474,
-          "title": "pepper-sync: the scanner worker pool bounds memory, and its names suggest a thread pool",
-          "updated": "2026-12-24T00:44:59Z",
           "comments": 0,
           "labels": [
             "enhancement",
@@ -848,29 +833,29 @@
       ],
       "prs": [
         {
-          "num": 12968,
-          "title": "feat(zebrad): list unset config options as comments in `zebrad generate`",
-          "updated": "2026-12-26T18:56:00Z"
-        },
-        {
-          "num": 12967,
-          "title": "fix(network): do not warn on batched ban-threshold misbehavior scores",
-          "updated": "2026-12-26T14:05:32Z"
+          "num": 12678,
+          "title": "feat(state)!: add a ChainTips read request for the best and side chain tips",
+          "updated": "2026-12-27T07:25:57Z"
         },
         {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
-          "updated": "2026-12-26T05:47:28Z"
+          "updated": "2026-12-27T05:47:09Z"
         },
         {
-          "num": 12963,
-          "title": "docs: note consumer rules for range streaming",
-          "updated": "2026-12-25T05:07:17Z"
+          "num": 12968,
+          "title": "feat(zebrad): list unset config options as comments in `zebrad generate`",
+          "updated": "2026-12-26T23:22:38Z"
         },
         {
-          "num": 12958,
-          "title": "feat(mempool): discount PQ transparent consolidation fees",
-          "updated": "2026-12-24T18:47:31Z"
+          "num": 12944,
+          "title": "ci(release): keep release candidates as pre-releases",
+          "updated": "2026-12-26T21:36:21Z"
+        },
+        {
+          "num": 12909,
+          "title": "fix(log): hash peer IPs in logs, and stop leaking them in mempool spans",
+          "updated": "2026-12-26T21:36:20Z"
         }
       ]
     },
@@ -880,7 +865,7 @@
       "owner": 16122764,
       "desc": "Lightwalletd is a backend service that provides a bandwidth-efficient interface to the Zcash blockchain",
       "stars": 134,
-      "forks": 131,
+      "forks": 132,
       "lang": "Go",
       "license": "MIT",
       "updated": "2026-12-23T06:13:57Z",
@@ -1153,6 +1138,16 @@
       "updated": "2026-12-26T11:01:51Z",
       "issues": [
         {
+          "num": 509,
+          "title": "Test format: a state or mempool expectation under SHOULD_FAIL passes when the node never answers",
+          "updated": "2026-12-27T00:18:50Z",
+          "comments": 2,
+          "labels": [
+            "area: Testing",
+            "bot-prio:medium"
+          ]
+        },
+        {
           "num": 470,
           "title": "v20: lightwallet_server logs an ERROR at every start on a host without IPv6, then serves fine on 127.0.0.1",
           "updated": "2026-12-26T19:50:10Z",
@@ -1223,16 +1218,6 @@
             "area: BFT",
             "bot-prio:high",
             "BFT stall"
-          ]
-        },
-        {
-          "num": 367,
-          "title": "dev: 27 zebra-consensus unit tests fail, all stale after Crosslink design changes (block cap, checkpoint commits, regtest upgrades, funding-stream switch)",
-          "updated": "2026-12-26T02:52:32Z",
-          "comments": 3,
-          "labels": [
-            "area: Testing",
-            "bot-prio:medium"
           ]
         }
       ],
@@ -1604,11 +1589,27 @@
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
       "stars": 112,
-      "forks": 421,
+      "forks": 422,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-26T13:38:17Z",
+      "updated": "2026-12-27T07:55:27Z",
       "issues": [
+        {
+          "num": 1889,
+          "title": "🌐 Translation staleness dashboard",
+          "updated": "2026-12-27T07:56:10Z",
+          "comments": 0,
+          "labels": [
+            "translation-staleness"
+          ]
+        },
+        {
+          "num": 3234,
+          "title": "Proposal: Bahasa Indonesia translation of Using_Zcash/Wallets.md (last non-archive ID gap, 258/262)",
+          "updated": "2026-12-26T20:24:16Z",
+          "comments": 0,
+          "labels": []
+        },
         {
           "num": 3230,
           "title": "Proposal: wiki external link census with raw dataset and fix PRs (US$60 in shielded ZEC)",
@@ -1623,15 +1624,6 @@
           "comments": 0,
           "labels": [
             "chain-freshness"
-          ]
-        },
-        {
-          "num": 1889,
-          "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-26T13:38:58Z",
-          "comments": 0,
-          "labels": [
-            "translation-staleness"
           ]
         },
         {
@@ -1667,29 +1659,29 @@
       ],
       "prs": [
         {
-          "num": 3233,
-          "title": "VPN & dVPN: add how to test DNS and WebRTC leak protection",
-          "updated": "2026-12-26T19:30:44Z"
+          "num": 3209,
+          "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
+          "updated": "2026-12-27T09:31:23Z"
         },
         {
-          "num": 2946,
-          "title": "Add a zecstack guide (Zcash Labs' Helm chart for ztreamer, Zakura and Wallet PIR) and link it from Lightwallet Nodes and Zcash Labs",
-          "updated": "2026-12-26T18:57:48Z"
+          "num": 3231,
+          "title": "Add AceChange to Centralized Swap Platforms",
+          "updated": "2026-12-27T05:38:19Z"
         },
         {
-          "num": 2943,
-          "title": "Add a zero-indexer page (Shielded Labs' attested front end that batches Orchard-to-Ironwood migrations)",
-          "updated": "2026-12-26T18:55:09Z"
+          "num": 3223,
+          "title": "Standardize the Unified Address (ZIP 316) Validation page",
+          "updated": "2026-12-27T05:01:59Z"
         },
         {
-          "num": 2936,
-          "title": "Thus Spoke Zakura local guide: auto mining is the default, NU7 height example above startup, v0.4.1 upgrade steps",
-          "updated": "2026-12-26T18:53:40Z"
+          "num": 3224,
+          "title": "Standardize the Visualizing Zcash Addresses page",
+          "updated": "2026-12-27T05:00:09Z"
         },
         {
-          "num": 2947,
-          "title": "ZECD: update to zecd 0.11.0 (NU8 required), light mode, upgrade notes",
-          "updated": "2026-12-26T18:52:52Z"
+          "num": 3057,
+          "title": "docs(wallets): update Wizard Wallet entry (#3006)",
+          "updated": "2026-12-27T02:17:06Z"
         }
       ]
     },
@@ -1699,7 +1691,7 @@
       "owner": 16122764,
       "desc": "Zcash Improvement Proposals",
       "stars": 320,
-      "forks": 222,
+      "forks": 223,
       "lang": "TeX",
       "license": "MIT",
       "updated": "2026-12-24T01:44:52Z",
@@ -2096,7 +2088,7 @@
       "forks": 626,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-23T09:20:09Z",
+      "updated": "2026-12-27T10:23:24Z",
       "issues": [
         {
           "num": 1022,
@@ -2161,29 +2153,29 @@
       ],
       "prs": [
         {
-          "num": 1063,
-          "title": "dev: check every row that a measured circuit needs",
-          "updated": "2026-12-25T14:43:42Z"
+          "num": 1019,
+          "title": "halo2_gadgets: Add complete-addition, BLAKE2b, BLAKE3 and limb-reduction gadgets",
+          "updated": "2026-12-27T10:24:47Z"
         },
         {
-          "num": 1062,
-          "title": "dev: count only the point sets that a proof opens",
-          "updated": "2026-12-25T14:43:41Z"
+          "num": 1039,
+          "title": "Update Lean library for Ironwood recovery circuit",
+          "updated": "2026-12-27T10:23:26Z"
         },
         {
-          "num": 1061,
-          "title": "MockProver: render a poisoned lookup input",
-          "updated": "2026-12-25T14:43:39Z"
+          "num": 1038,
+          "title": "Add Hinoki verifier fingerprint capture and Lean fixture export",
+          "updated": "2026-12-27T10:23:26Z"
         },
         {
-          "num": 1057,
-          "title": "poly: wrap rotations around the length of the polynomial",
-          "updated": "2026-12-25T14:43:38Z"
+          "num": 1033,
+          "title": "Recursion on Hinoki, and a faster hash-heavy prover (for discussion, not for merge)",
+          "updated": "2026-12-27T10:23:26Z"
         },
         {
-          "num": 1056,
-          "title": "plonk: reject a lookup with no input expressions",
-          "updated": "2026-12-25T14:41:54Z"
+          "num": 1045,
+          "title": "Speed up Hinoki BEEP openings with batched writes and buffered reads",
+          "updated": "2026-12-27T10:03:20Z"
         }
       ]
     },

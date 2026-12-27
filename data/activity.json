@@ -1,46 +1,46 @@
 {
-  "checked": "2026-12-26T20:15:41.146522+00:00",
+  "checked": "2026-12-27T11:19:12.094731+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
-        "sha": "6c1a4ebfa4f61db0974b809e974f8be1ada972ff",
-        "title": "Merge pull request #553 from zingolabs/feat/zingolib-c75d5c0c3-nym",
-        "date": "2026-12-25T21:22:02Z"
+        "sha": "fd14d635e531de5ea1aebf51dde06e0f7daa2a5a",
+        "title": "fix: new release 3.1.2 (212)",
+        "date": "2026-12-27T04:34:40Z"
       },
       {
-        "sha": "283dec617587be6adf8628e27421b26f2810b9da",
-        "title": "Give the background wallet its own Nym cache directory",
-        "date": "2026-12-24T22:51:32Z"
+        "sha": "70fd80436d069c04a23a2a789479be9ae339dde1",
+        "title": "Merge pull request #554 from zingolabs/feat/tester-wallet-feedback",
+        "date": "2026-12-26T23:11:40Z"
       },
       {
-        "sha": "49537fc070e5916a95d717531805d8574ec6ba02",
-        "title": "Turn off Chromium's spellchecker",
-        "date": "2026-12-24T22:06:38Z"
+        "sha": "c2578b4a1e7fb3e00d4b8f3d783dabda7a9f2890",
+        "title": "One status pill in a transfer's detail; a soft wallet mark",
+        "date": "2026-12-26T22:16:01Z"
       },
       {
-        "sha": "106cf9661f301690992e3435da369d286188f368",
-        "title": "ZNS deadlines for Nym; run the alias migration once the mixnet is ready",
-        "date": "2026-12-24T21:49:51Z"
+        "sha": "3f8f79e9a27dfbf6f121cb679bde5608fe13ff87",
+        "title": "Drop the pools note from the Other wallets tab",
+        "date": "2026-12-26T22:11:49Z"
       },
       {
-        "sha": "ae043bf491434d49358c5327d6b9f7b0e170b6d4",
-        "title": "Restart Nym from the Doctor through os_reported_change; ZNS history 90 s",
-        "date": "2026-12-24T17:19:55Z"
+        "sha": "a9cde9eff24deab515dee2db7ee36f7b6b314d22",
+        "title": "Keep the coin and turn the amount around when a swap is reversed",
+        "date": "2026-12-26T20:47:39Z"
       },
       {
-        "sha": "bc920913d0867cdac477b842f9333c02b7c9af8a",
-        "title": "Bump zingolib to c75d5c0c3 and route requests over Nym",
-        "date": "2026-12-24T04:13:51Z"
+        "sha": "eb99c9942285728db89c6818957c6907d0d0da61",
+        "title": "Name the user's other wallet in a sent transfer's detail",
+        "date": "2026-12-26T20:42:27Z"
       },
       {
-        "sha": "3e8ee7662534848462ec9cb2b29e9c46a2341195",
-        "title": "Merge pull request #552 from zingolabs/fix/zip321-unknown-params",
-        "date": "2026-12-24T03:05:49Z"
+        "sha": "c1fa51b1a328fb464ef4f0c0a6d2d616c1bd60a3",
+        "title": "Mark the user's other wallet as the review designed it",
+        "date": "2026-12-26T18:58:47Z"
       },
       {
-        "sha": "68e58f5bd6b7b11935f8ab40aec09e3453395012",
-        "title": "Merge pull request #551 from zingolabs/feat/merge-server-lists",
-        "date": "2026-12-24T03:05:33Z"
+        "sha": "c533d2c8e5fd6b981a5df880091c6dd6ff282efd",
+        "title": "Keep info tips inside the window",
+        "date": "2026-12-26T18:00:04Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -717,6 +717,31 @@
     ],
     "ZecHub/zechub": [
       {
+        "sha": "b0528538407a7a8a087d69261156fa6c6c6bf10b",
+        "title": "Merge pull request #3238 from bloxster/i18n/drop-dead-overrides",
+        "date": "2026-12-27T07:55:27Z"
+      },
+      {
+        "sha": "881c3d0deac4c8fe43098fd288532f844a10e7d0",
+        "title": "fix(overrides): drop dead map entries for Shielded_Cold_Signing and Arti_Tor",
+        "date": "2026-12-27T07:51:02Z"
+      },
+      {
+        "sha": "020c6d355ee797f88540617e16b875717abbd6b5",
+        "title": "Merge pull request #3237 from bloxster/i18n/maintenance-20261227T070205Z-cdd76596",
+        "date": "2026-12-27T07:42:47Z"
+      },
+      {
+        "sha": "34c9d4501ee02428976253bd2916bcfea727a346",
+        "title": "i18n sync 2b7a3fb7 — 21 units: 2 pages complete, 2 partial",
+        "date": "2026-12-27T07:39:13Z"
+      },
+      {
+        "sha": "2b7a3fb7378cb39c4088039e7726ce5f9fce2b8d",
+        "title": "i18n sync 5796c5d0 — 20 units: 1 page complete, 2 partial",
+        "date": "2026-12-27T07:20:52Z"
+      },
+      {
         "sha": "5796c5d0b07be28e4c5d5ad7bca06aa7f0e4203b",
         "title": "Merge pull request #3229 from bloxster/i18n/hashfix",
         "date": "2026-12-26T13:38:16Z"
@@ -730,31 +755,6 @@
         "sha": "16dfe04c638c26b7a72df9493f91ca8063d47ef5",
         "title": "Merge pull request #3228 from bloxster/i18n/handfix-lightwallet",
         "date": "2026-12-26T13:30:20Z"
-      },
-      {
-        "sha": "19ea6ada553e5754001496c705a8f4082db6f30e",
-        "title": "i18n handfix: Lightwallet_Nodes ko/tr full regen (+handfix)",
-        "date": "2026-12-26T13:27:15Z"
-      },
-      {
-        "sha": "6cbedd5c094b7442c19e87edb8749791d60892e3",
-        "title": "Merge pull request #3227 from bloxster/i18n/handfix-top10",
-        "date": "2026-12-26T13:23:58Z"
-      },
-      {
-        "sha": "5874b89f0d755a64c58dc1827edb780cf57082cf",
-        "title": "i18n handfix: Top_10_Places de/ee/pt full regen on current EN (+handfix)",
-        "date": "2026-12-26T13:20:54Z"
-      },
-      {
-        "sha": "0ad4e6507b0909868d63c75d8b049fc4b7874579",
-        "title": "Merge pull request #3226 from bloxster/i18n/sync-de-dex",
-        "date": "2026-12-26T13:12:39Z"
-      },
-      {
-        "sha": "e522b922c813f48fe6b92c857886f42d50f41deb",
-        "title": "i18n sync 21d5b660 — 1 unit: 1 page complete",
-        "date": "2026-12-26T13:09:26Z"
       }
     ],
     "zcash/zips": [
@@ -969,44 +969,44 @@
     ],
     "zcash/halo2": [
       {
-        "sha": "c37a62391559cbc746b84460570c99a6ad6ddcaa",
-        "title": "Merge pull request #1046 from zcash/mockprover-harden-circuit-layouts",
-        "date": "2026-12-23T01:05:46Z"
+        "sha": "f11a2a34be2312c78566459d72101304db9a2158",
+        "title": "Merge pull request #1036 from zcash/lean-circuits",
+        "date": "2026-12-27T01:44:41Z"
       },
       {
-        "sha": "76dd832d838ff1894b2614b2ef77d56449d5979a",
-        "title": "MockProver: report a region offset that no row can have",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "0465c1cab6b5d097e25dfd60f8eb020430006683",
+        "title": "Merge pull request #1051 from zcash/circuit-annotations",
+        "date": "2026-12-27T01:44:41Z"
       },
       {
-        "sha": "2c4c39981166273ac6ccf3568ad747b91a14aba3",
-        "title": "MockProver: report inconsistent lookup table assignments",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "ba0edd97e925518816b538de77d2e8ec0785d810",
+        "title": "Merge pull request #1049 from zcash/mockprover-region-strengthening",
+        "date": "2026-12-27T01:44:41Z"
       },
       {
-        "sha": "112f8446b710a678b472d29308cc892619dff921",
-        "title": "MockProver: compare region shapes without and with computed values",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "6c53f290d67fde282b88933fce64e1d7a59e60c6",
+        "title": "lean: show what the gates of mul allow without the anchoring copy",
+        "date": "2026-12-23T09:16:30Z"
       },
       {
-        "sha": "0ff57901117f1d864948092ec2788bfd4195fc03",
-        "title": "MockProver: give the fixed cells assigned outside regions an owner",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "d8e9b9b249321cbc8e05f802250c7a9614a92094",
+        "title": "lean: prove that the test circuits are satisfiable",
+        "date": "2026-12-23T09:16:30Z"
       },
       {
-        "sha": "8d8e792978f6a918d980a17239c32d19866ee081",
-        "title": "MockProver: report a region that the circuit abandoned",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "50754bd9ba45db0fe83866ed5b9007e86e002db3",
+        "title": "lean: add what a proof of satisfiability builds a region with",
+        "date": "2026-12-23T09:16:30Z"
       },
       {
-        "sha": "29446633819eb4aa441c6906f09d44deb74f70c0",
-        "title": "MockProver: reject a `k` whose rows it cannot index",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "c8e22d65b5105e771a245a73a67ab0adfc775e69",
+        "title": "lean: prove that the gates of each gadget instruction can be satisfied",
+        "date": "2026-12-23T09:16:30Z"
       },
       {
-        "sha": "f375ea49c952e3f4a5aba90a55d977a83f5efa2f",
-        "title": "MockProver: test two regions writing one fixed cell",
-        "date": "2026-12-23T00:47:11Z"
+        "sha": "3610f462e70de2aa9e1f86f2aa6aad7b4a1357e0",
+        "title": "CI: build the Lean library",
+        "date": "2026-12-23T09:16:29Z"
       }
     ],
     "zcash/pasta_curves": [
