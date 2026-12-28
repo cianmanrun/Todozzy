@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27T20:50:22.883700+00:00",
+  "checked": "2026-12-28T13:30:45.402683+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -171,44 +171,44 @@
     ],
     "zcash/librustzcash": [
       {
-        "sha": "bdc8af924dce0f31b6f05de8d34d649c186d0f99",
-        "title": "Merge pull request #3865 from zcash/deps/rusqlite-0.42",
-        "date": "2026-12-24T19:08:16Z"
+        "sha": "dbb8f8094defdeb46a057e8d9a8a1c179935abd9",
+        "title": "Merge pull request #3847 from zcash/dw/pool-migration-sapling-preparation",
+        "date": "2026-12-28T09:32:51Z"
       },
       {
-        "sha": "5a878d179170737bce3638766efb2e39266d3a1b",
-        "title": "Merge pull request #3863 from zcash/deps/arti-0.49",
-        "date": "2026-12-24T19:08:16Z"
+        "sha": "321ce3ebf1fabd95c60b1f862c4f0aa851af342a",
+        "title": "Merge pull request #3844 from zcash/dw/deferred-sapling-padding",
+        "date": "2026-12-28T09:24:09Z"
       },
       {
-        "sha": "37fb5d11fdee830c64702b13bdb04268e285ee7d",
-        "title": "zcash_client_sqlite: Document that extension transactions replace the authorizer",
-        "date": "2026-12-24T17:46:21Z"
+        "sha": "96863a0b292a9c94084b9af26393ceeda88adf51",
+        "title": "Merge pull request #3846 from zcash/dw/pool-migration-preparation-limit",
+        "date": "2026-12-28T09:04:14Z"
       },
       {
-        "sha": "5a244cc48fde34c40245451406d4cb503b2141b7",
-        "title": "zcash_client_sqlite: Migrate to `rusqlite 0.42`",
-        "date": "2026-12-24T17:17:48Z"
+        "sha": "ea7be6d11d8960acc02308389ac0c74d2889e805",
+        "title": "Merge pull request #3836 from zcash/dw/pool-migration-generic-store",
+        "date": "2026-12-28T08:55:34Z"
       },
       {
-        "sha": "52112be5fa6392b12b57f969a30e34c1d8b10f9f",
-        "title": "Merge pull request #3861 from zcash/fix/clippy-1.102-recursion-limit",
-        "date": "2026-12-24T16:53:28Z"
+        "sha": "e84e0143f0f8ad324ff7bdc9ad97400b7338cdeb",
+        "title": "zcash_pool_migration_memory: Refuse more Sapling notes than their leaves",
+        "date": "2026-12-24T19:36:37Z"
       },
       {
-        "sha": "f659ba50d1575941045649fd7cc1efe0bc4eac6d",
-        "title": "zcash_client_backend: Migrate to `arti-client 0.49`",
-        "date": "2026-12-24T16:51:42Z"
+        "sha": "f7fedab4213df513b350e8f2824568e21d2e30ab",
+        "title": "zcash_pool_migration: Clarify the documentation of the preparation limit",
+        "date": "2026-12-24T19:35:22Z"
       },
       {
-        "sha": "e7bcc6e255299cf25e5aec8ba6f8e4ea49f811ed",
-        "title": "Update MSRV to 1.92",
-        "date": "2026-12-24T16:51:42Z"
+        "sha": "fab7ea4404cec8aa7ff0c1c848f704ce70b88934",
+        "title": "zcash_pool_migration: Keep only what the prover reads of each held note",
+        "date": "2026-12-24T19:35:20Z"
       },
       {
-        "sha": "f838388bfcb3f5c80dc18849f7a804e932c700c2",
-        "title": "zcash_client_backend: Raise the recursion limit for the Tor HTTP futures",
-        "date": "2026-12-24T16:27:54Z"
+        "sha": "56273da9bddbf80eda8129c7f9b44be1f2e04e73",
+        "title": "zcash_pool_migration: Copy a `SaplingProver` of any proving parameters",
+        "date": "2026-12-24T19:35:20Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -717,44 +717,44 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "841b9afab48ec8e9ec76dd0c9d4f4f917f7b376f",
-        "title": "Merge pull request #3236 from Favour4712/Favour4712-patch-11",
-        "date": "2026-12-27T20:46:16Z"
+        "sha": "253d5c94a3aae53d11981dae48d505ce188bbfde",
+        "title": "Merge pull request #3265 from bloxster/i18n/sync-9f5193c4d",
+        "date": "2026-12-28T10:06:09Z"
       },
       {
-        "sha": "93de1a7af020325fe631587419faea994439273e",
-        "title": "Merge branch 'main' into Favour4712-patch-11",
-        "date": "2026-12-27T20:38:14Z"
+        "sha": "0bac751c5086d79de4df8492cada3324dcd9b022",
+        "title": "i18n sync 6fbe53996 — auto-clean v2 cycle 2 (parallel x4)",
+        "date": "2026-12-28T10:02:11Z"
       },
       {
-        "sha": "f4b0533edf157b5c984a4d3eb3fb76d4f4c9fa85",
-        "title": "Merge pull request #3223 from oalocalize/standardize-unified-address-validation",
-        "date": "2026-12-27T18:31:16Z"
+        "sha": "6fbe5399693bf2adacde73d3b2664906379112ac",
+        "title": "i18n sync 9f5193c4d — auto-clean v2 cycle 2 (parallel x4)",
+        "date": "2026-12-28T09:58:11Z"
       },
       {
-        "sha": "afcef0fabafc3a57bbe4a369d64c055daad3ceb2",
-        "title": "Merge branch 'main' into standardize-unified-address-validation",
-        "date": "2026-12-27T18:28:51Z"
+        "sha": "9f5193c4d859b3a5e24cee22405e6f5a1d504779",
+        "title": "Merge pull request #3264 from bloxster/translation/sync-run-20261228g",
+        "date": "2026-12-28T09:53:00Z"
       },
       {
-        "sha": "1e1a4216e200229735c3cf31c3c990955ceb16ef",
-        "title": "Merge pull request #3210 from gorgagian123/patch-87",
-        "date": "2026-12-27T16:32:39Z"
+        "sha": "fcccb265b58dc280b6dbde882eb1e659377a0bd9",
+        "title": "i18n: settle fa Non-Custodial_Exchanges wording flip-flop to upstream state",
+        "date": "2026-12-28T09:51:08Z"
       },
       {
-        "sha": "476d82b3abe0fd8e00a43251bf37d9f0199b3790",
-        "title": "Merge branch 'main' into patch-87",
-        "date": "2026-12-27T16:25:16Z"
+        "sha": "14596a6074d5df5ef647048c7ada3d6b855f3799",
+        "title": "i18n sync 353a728e8 — auto-clean v2 cycle 1 (parallel x4)",
+        "date": "2026-12-28T09:43:11Z"
       },
       {
-        "sha": "a2ad17f6e946634a3d5fa01bb1714f4c7555e8d3",
-        "title": "Merge pull request #3235 from pearl-max468/docs/shielded-payment-processing-guide",
-        "date": "2026-12-27T16:13:32Z"
+        "sha": "353a728e80953c2924219814e87e81ad4ac1e02e",
+        "title": "Merge pull request #3263 from bloxster/i18n/sync-ff82335a9",
+        "date": "2026-12-28T09:40:40Z"
       },
       {
-        "sha": "717bd11a6c92e108d224024379e882c644782afa",
-        "title": "Merge branch 'main' into docs/shielded-payment-processing-guide",
-        "date": "2026-12-27T16:06:13Z"
+        "sha": "36c103e3d0b192fc9ad7560b04b15e1fe52f9524",
+        "title": "i18n sync ff82335a9 — auto-clean v2 cycle 3 (parallel x4)",
+        "date": "2026-12-28T09:37:27Z"
       }
     ],
     "zcash/zips": [

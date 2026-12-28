@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27T20:50:19.430979+00:00",
+  "checked": "2026-12-28T13:30:41.261406+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -7,10 +7,10 @@
       "owner": 70598323,
       "desc": "A desktop Zingo",
       "stars": 17,
-      "forks": 20,
+      "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-27T04:34:45Z",
+      "updated": "2026-12-28T04:54:40Z",
       "issues": [
         {
           "num": 555,
@@ -28,6 +28,11 @@
         }
       ],
       "prs": [
+        {
+          "num": 557,
+          "title": "New version notice for GitHub builds, over Nym",
+          "updated": "2026-12-28T04:55:09Z"
+        },
         {
           "num": 545,
           "title": "build(native): stop naming the zingolib nym feature",
@@ -338,8 +343,22 @@
       "forks": 409,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-27T19:36:23Z",
+      "updated": "2026-12-28T11:47:36Z",
       "issues": [
+        {
+          "num": 3372,
+          "title": "zcash_client_backend: Expose the sync engine's individual steps for custom sync loops",
+          "updated": "2026-12-28T12:31:40Z",
+          "comments": 3,
+          "labels": []
+        },
+        {
+          "num": 3477,
+          "title": "Migrate Sapling funds to Ironwood through `zcash_pool_migration`",
+          "updated": "2026-12-28T09:32:54Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 3748,
           "title": "zcash_client_sqlite: default and gap-limit unified addresses keep a Sapling receiver after NU8 (ZIP 219)",
@@ -383,49 +402,33 @@
           "updated": "2026-12-25T04:24:49Z",
           "comments": 3,
           "labels": []
-        },
-        {
-          "num": 3867,
-          "title": "`zcash_client_sqlite`: an unreadable stored pool migration prevents the wallet from rewinding",
-          "updated": "2026-12-24T19:36:07Z",
-          "comments": 1,
-          "labels": [
-            "C-tech-debt"
-          ]
-        },
-        {
-          "num": 3859,
-          "title": "zcash_client_backend: propose_shielding_to_pool reports an unavailable pool when the funds equal the fee without change",
-          "updated": "2026-12-24T15:23:56Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
+        {
+          "num": 3864,
+          "title": "Store Sapling to Ironwood migrations in the wallet database",
+          "updated": "2026-12-28T11:47:38Z"
+        },
         {
           "num": 3851,
           "title": "zcash_client_backend: Add a recovery scan priority and `WalletWrite::queue_recovery`",
           "updated": "2026-12-27T19:35:30Z"
         },
         {
-          "num": 3847,
-          "title": "zcash_pool_migration: Prepare Sapling notes before they migrate",
-          "updated": "2026-12-24T20:55:43Z"
+          "num": 3783,
+          "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy as a wallet account",
+          "updated": "2026-12-24T16:26:11Z"
         },
         {
-          "num": 3844,
-          "title": "zcash_primitives: Pad the Sapling bundle of a deferred PCZT",
-          "updated": "2026-12-24T20:55:41Z"
+          "num": 3860,
+          "title": "zcash_client_backend: Report insufficient funds at the changeless fee",
+          "updated": "2026-12-24T15:43:49Z"
         },
         {
-          "num": 3846,
-          "title": "zcash_pool_migration: Plan preparations within the limit of the crossing",
-          "updated": "2026-12-24T20:55:39Z"
-        },
-        {
-          "num": 3836,
-          "title": "Make the pool migration store and wallet adapter independent of the source pool",
-          "updated": "2026-12-24T20:55:37Z"
+          "num": 3855,
+          "title": "zcash_pool_migration: Test the schedule start and anchor age in the engine",
+          "updated": "2026-12-24T12:46:18Z"
         }
       ]
     },
@@ -759,12 +762,21 @@
       "group": "Infrastructure",
       "owner": 26173891,
       "desc": "Zcash - Financial Privacy in Rust 🦓",
-      "stars": 648,
+      "stars": 649,
       "forks": 308,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-24T17:10:35Z",
       "issues": [
+        {
+          "num": 11015,
+          "title": "main advisory checks failed: schedule in Advisory Checks",
+          "updated": "2026-12-28T08:40:57Z",
+          "comments": 21,
+          "labels": [
+            "ci-fail/advisory"
+          ]
+        },
         {
           "num": 12543,
           "title": "Give the metrics and tracing HTTP listeners a connection limit and a header read timeout",
@@ -820,27 +832,18 @@
           "updated": "2026-12-24T15:19:02Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 12881,
-          "title": "`SigHasher::sighash` returns the `SIGHASH_ALL` digest for other hash types on V7",
-          "updated": "2026-12-22T19:20:43Z",
-          "comments": 1,
-          "labels": [
-            "ai-generated"
-          ]
         }
       ],
       "prs": [
         {
+          "num": 12891,
+          "title": "chore(chain): update checkpoints",
+          "updated": "2026-12-28T05:47:34Z"
+        },
+        {
           "num": 12678,
           "title": "feat(state)!: add a ChainTips read request for the best and side chain tips",
           "updated": "2026-12-27T07:25:57Z"
-        },
-        {
-          "num": 12891,
-          "title": "chore(chain): update checkpoints",
-          "updated": "2026-12-27T05:47:09Z"
         },
         {
           "num": 12968,
@@ -1039,17 +1042,17 @@
         {
           "num": 1750,
           "title": "deps: bump the live-tests-minor-patch group across 1 directory with 16 updates",
-          "updated": "2026-12-21T08:13:35Z"
+          "updated": "2026-12-28T08:13:04Z"
         },
         {
           "num": 1749,
           "title": "deps: bump the cargo-minor-patch group across 1 directory with 26 updates",
-          "updated": "2026-12-21T08:12:33Z"
+          "updated": "2026-12-28T08:12:06Z"
         },
         {
           "num": 1685,
           "title": "ci: bump actions/create-github-app-token from 3.2.0 to 3.3.0 in the github-actions group",
-          "updated": "2026-12-21T08:10:31Z"
+          "updated": "2026-12-28T08:10:27Z"
         },
         {
           "num": 1746,
@@ -1072,7 +1075,7 @@
       "forks": 3,
       "lang": "Rust",
       "license": "Apache-2.0",
-      "updated": "2026-12-21T09:19:20Z",
+      "updated": "2026-12-28T09:18:48Z",
       "issues": [
         {
           "num": 106,
@@ -1100,19 +1103,19 @@
       ],
       "prs": [
         {
-          "num": 146,
-          "title": "chore(deps): bump the actions group across 1 directory with 2 updates",
-          "updated": "2026-12-21T09:24:57Z"
+          "num": 149,
+          "title": "chore(deps): bump the actions group across 1 directory with 4 updates",
+          "updated": "2026-12-28T09:24:18Z"
         },
         {
-          "num": 145,
-          "title": "chore(deps): bump distroless/cc-debian13 from `e8343d4` to `d3060f1` in the docker group across 1 directory",
-          "updated": "2026-12-21T09:24:30Z"
+          "num": 148,
+          "title": "chore(deps): bump the docker group across 1 directory with 2 updates",
+          "updated": "2026-12-28T09:21:59Z"
         },
         {
-          "num": 144,
-          "title": "chore(deps): bump the minor-and-patch group across 1 directory with 6 updates",
-          "updated": "2026-12-21T09:17:00Z"
+          "num": 147,
+          "title": "chore(deps): bump the minor-and-patch group across 1 directory with 7 updates",
+          "updated": "2026-12-28T09:17:48Z"
         },
         {
           "num": 130,
@@ -1135,7 +1138,7 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-27T20:49:17Z",
+      "updated": "2026-12-28T09:03:02Z",
       "issues": [
         {
           "num": 563,
@@ -1414,6 +1417,11 @@
       ],
       "prs": [
         {
+          "num": 171,
+          "title": "zip_0320_invalid: label the texregtest case as a Regtest address given to a Mainnet Consumer",
+          "updated": "2026-12-28T05:48:39Z"
+        },
+        {
           "num": 165,
           "title": "Add ZIP 273 and ZIP 274 test vectors for a Bonsai spend",
           "updated": "2026-12-25T01:38:29Z"
@@ -1432,11 +1440,6 @@
           "num": 136,
           "title": "Add test vectors for FROST member backup strings",
           "updated": "2026-12-13T11:56:36Z"
-        },
-        {
-          "num": 108,
-          "title": "ZSA test vectors modifications",
-          "updated": "2026-12-10T14:41:27Z"
         }
       ]
     },
@@ -1587,20 +1590,34 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 112,
-      "forks": 422,
+      "stars": 113,
+      "forks": 423,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-27T20:46:16Z",
+      "updated": "2026-12-28T10:06:09Z",
       "issues": [
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-27T18:32:00Z",
+          "updated": "2026-12-28T10:06:55Z",
           "comments": 0,
           "labels": [
             "translation-staleness"
           ]
+        },
+        {
+          "num": 3244,
+          "title": "CI coverage gaps: several test suites are not wired into workflows, and revalidation can fail silently",
+          "updated": "2026-12-27T23:04:15Z",
+          "comments": 0,
+          "labels": []
+        },
+        {
+          "num": 3241,
+          "title": "link-health has several documented/actual gaps: relative links skipped, fa missing, offline asset claim wrong",
+          "updated": "2026-12-27T22:24:54Z",
+          "comments": 0,
+          "labels": []
         },
         {
           "num": 3152,
@@ -1624,56 +1641,33 @@
           "updated": "2026-12-26T10:50:25Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 3206,
-          "title": "Three page ideas: EU rules in 2027, donating ZEC from the UK, avoiding scams",
-          "updated": "2026-12-25T09:00:53Z",
-          "comments": 0,
-          "labels": []
-        },
-        {
-          "num": 1923,
-          "title": "🔗 Link health dashboard",
-          "updated": "2026-12-25T06:13:28Z",
-          "comments": 6,
-          "labels": [
-            "link-health"
-          ]
-        },
-        {
-          "num": 3201,
-          "title": "Proposal: Vietnamese wiki translation (4 pages + glossary) — US$50 in shielded ZEC",
-          "updated": "2026-12-25T00:12:35Z",
-          "comments": 0,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3151,
-          "title": "Zcash Ecosystem Digest | December 26th",
-          "updated": "2026-12-27T19:18:46Z"
-        },
-        {
           "num": 3224,
           "title": "Standardize the Visualizing Zcash Addresses page",
-          "updated": "2026-12-27T18:33:17Z"
+          "updated": "2026-12-28T12:47:17Z"
         },
         {
-          "num": 3231,
-          "title": "Add AceChange to Centralized Swap Platforms",
-          "updated": "2026-12-27T11:40:21Z"
+          "num": 3260,
+          "title": "i18n translation sync",
+          "updated": "2026-12-28T09:06:28Z"
         },
         {
           "num": 3209,
           "title": "docs(guides): add Python ZIP-321 payment request and UFVK audit guide",
-          "updated": "2026-12-27T09:31:23Z"
+          "updated": "2026-12-28T08:02:16Z"
         },
         {
-          "num": 3057,
-          "title": "docs(wallets): update Wizard Wallet entry (#3006)",
-          "updated": "2026-12-27T02:17:06Z"
+          "num": 3254,
+          "title": "Zimppy: the session diagram still shows 75-second blocks",
+          "updated": "2026-12-28T07:48:57Z"
+        },
+        {
+          "num": 3253,
+          "title": "Zcash Stack: update from chart 0.4.9 to 0.4.23, the first pins that matter since NU8",
+          "updated": "2026-12-28T07:48:02Z"
         }
       ]
     },
@@ -1683,7 +1677,7 @@
       "owner": 16122764,
       "desc": "Zcash Improvement Proposals",
       "stars": 320,
-      "forks": 223,
+      "forks": 222,
       "lang": "TeX",
       "license": "MIT",
       "updated": "2026-12-27T15:07:12Z",
@@ -2045,6 +2039,11 @@
       ],
       "prs": [
         {
+          "num": 605,
+          "title": "IronwoodJoinSplit recovery circuit",
+          "updated": "2026-12-27T23:35:47Z"
+        },
+        {
           "num": 542,
           "title": "tree: derive the MerkleCRH domain once instead of per node",
           "updated": "2026-12-23T12:17:42Z"
@@ -2053,11 +2052,6 @@
           "num": 614,
           "title": "Prove soundness and completeness of the Action circuits, in Lean",
           "updated": "2026-12-23T09:33:19Z"
-        },
-        {
-          "num": 605,
-          "title": "IronwoodJoinSplit recovery circuit",
-          "updated": "2026-12-21T14:41:21Z"
         },
         {
           "num": 615,
@@ -2076,11 +2070,11 @@
       "group": "Research",
       "owner": 16122764,
       "desc": "The Halo2 zero-knowledge proving system",
-      "stars": 949,
+      "stars": 950,
       "forks": 626,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-27T10:23:24Z",
+      "updated": "2026-12-28T10:21:47Z",
       "issues": [
         {
           "num": 1022,
@@ -2145,29 +2139,29 @@
       ],
       "prs": [
         {
+          "num": 1069,
+          "title": "Bump leanprover/lean-action from 1.7.1 to 1.8.0",
+          "updated": "2026-12-28T10:21:49Z"
+        },
+        {
           "num": 1019,
           "title": "halo2_gadgets: Add complete-addition, BLAKE2b, BLAKE3 and limb-reduction gadgets",
-          "updated": "2026-12-27T10:24:47Z"
+          "updated": "2026-12-28T09:58:15Z"
         },
         {
           "num": 1039,
           "title": "Update Lean library for Ironwood recovery circuit",
-          "updated": "2026-12-27T10:23:26Z"
+          "updated": "2026-12-28T09:57:21Z"
         },
         {
           "num": 1038,
           "title": "Add Hinoki verifier fingerprint capture and Lean fixture export",
-          "updated": "2026-12-27T10:23:26Z"
+          "updated": "2026-12-28T09:57:21Z"
         },
         {
           "num": 1033,
           "title": "Recursion on Hinoki, and a faster hash-heavy prover (for discussion, not for merge)",
-          "updated": "2026-12-27T10:23:26Z"
-        },
-        {
-          "num": 1045,
-          "title": "Speed up Hinoki BEEP openings with batched writes and buffered reads",
-          "updated": "2026-12-27T10:03:20Z"
+          "updated": "2026-12-28T09:57:21Z"
         }
       ]
     },
