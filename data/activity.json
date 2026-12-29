@@ -1,7 +1,22 @@
 {
-  "checked": "2026-12-29T00:42:17.424190+00:00",
+  "checked": "2026-12-29T12:53:52.721259+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
+      {
+        "sha": "5806d415adef399eb8d96e77a1f8bd29bb41a262",
+        "title": "Merge pull request #558 from zingolabs/fix/stale-wallet-fetches",
+        "date": "2026-12-29T04:18:26Z"
+      },
+      {
+        "sha": "5f3ad9c5dc74251ee8c8bd7d15fdb5930c48f6f8",
+        "title": "Never store an empty list as a wallet's seen transfers",
+        "date": "2026-12-29T04:12:16Z"
+      },
+      {
+        "sha": "e7573b1d96949a72f2aebeb2b6ad80d46cd803d6",
+        "title": "Drop wallet reads that answer after the wallet changed",
+        "date": "2026-12-29T03:53:19Z"
+      },
       {
         "sha": "3bd12e236cfdf06a491180e85400cabfac9da374",
         "title": "Merge pull request #557 from zingolabs/feat/new-version-notice",
@@ -26,21 +41,6 @@
         "sha": "4cec50692d8014f4af30a70b942e70836c35e81c",
         "title": "A version pill on the server card that brings the notice back, lit",
         "date": "2026-12-28T02:43:50Z"
-      },
-      {
-        "sha": "0f718751a06c95660e23f3b6860ad60bf74e16c2",
-        "title": "Say in About & Help whether a newer release is out",
-        "date": "2026-12-28T02:08:35Z"
-      },
-      {
-        "sha": "a84fb3f97c14914ba9e32dad6f061f62cfbf0aed",
-        "title": "Say for 5 s that this is the latest version, when the feed was just read",
-        "date": "2026-12-28T02:02:36Z"
-      },
-      {
-        "sha": "33efb6a06ba41a5db17c19393a14aae754e31c66",
-        "title": "Put the server URL under its label on the Dashboard",
-        "date": "2026-12-28T01:54:26Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -717,6 +717,26 @@
     ],
     "ZecHub/zechub": [
       {
+        "sha": "f23bf4f9204d4c88c8b5a48e49205f1f2c02f320",
+        "title": "Merge pull request #3283 from bloxster/i18n/maintenance-20261229T070033Z-cdb02817",
+        "date": "2026-12-29T07:22:18Z"
+      },
+      {
+        "sha": "e8b298f669df4391d46ee58eccc708ed93cd2ff7",
+        "title": "fix: restore Vizor version 0.0.73 in fa Moving_Out_Of_Sapling",
+        "date": "2026-12-29T07:19:04Z"
+      },
+      {
+        "sha": "cc4cd3f0d54e657f64fed47949745bf84ee62d7d",
+        "title": "i18n sync efa32a9f — 3 units: 2 pages complete",
+        "date": "2026-12-29T07:17:32Z"
+      },
+      {
+        "sha": "efa32a9f67e8dc6dfee721d9e462c42c79fbfab5",
+        "title": "i18n sync 03b05cd1 — 39 units: 0 pages complete, 2 partial",
+        "date": "2026-12-29T07:16:31Z"
+      },
+      {
         "sha": "03b05cd16409ce0540e109652cc816d37f7a3427",
         "title": "Merge pull request #3273 from Adeolu05/guide/sapling-exit",
         "date": "2026-12-28T22:08:18Z"
@@ -735,26 +755,6 @@
         "sha": "ef4dce83cf8bc753d9b84b5e197c89a0801a1e83",
         "title": "Update Wallets.md feature list for wizard",
         "date": "2026-12-28T21:28:29Z"
-      },
-      {
-        "sha": "567669d21b1badb04ba67078d1b0badcba620a64",
-        "title": "Merge pull request #3276 from zksquirrel/fix/nu8-compatible-wallets-zallet-logo",
-        "date": "2026-12-28T20:36:53Z"
-      },
-      {
-        "sha": "82873ac8acd6f232f21186a2957d3f4ba24278be",
-        "title": "Update NU8 compatibility for eight wallets and Zallet logo",
-        "date": "2026-12-28T20:33:30Z"
-      },
-      {
-        "sha": "38e9401a16947caddb3c87f1d03b8c443f04037b",
-        "title": "Merge pull request #3275 from zksquirrel/fix/nu8-wallet-rating-order",
-        "date": "2026-12-28T19:52:58Z"
-      },
-      {
-        "sha": "3fd7365ed322865345cbd034f110764bc5f5d0eb",
-        "title": "Update wallet compatibility metadata to NU8",
-        "date": "2026-12-28T19:48:30Z"
       }
     ],
     "zcash/zips": [
@@ -969,44 +969,44 @@
     ],
     "zcash/halo2": [
       {
-        "sha": "f11a2a34be2312c78566459d72101304db9a2158",
-        "title": "Merge pull request #1036 from zcash/lean-circuits",
-        "date": "2026-12-27T01:44:41Z"
+        "sha": "a058d93c7aa01cd619be62ce97c42402d8d6ee74",
+        "title": "Merge pull request #1065 from zcash/binary-circuits",
+        "date": "2026-12-29T00:58:41Z"
       },
       {
-        "sha": "0465c1cab6b5d097e25dfd60f8eb020430006683",
-        "title": "Merge pull request #1051 from zcash/circuit-annotations",
-        "date": "2026-12-27T01:44:41Z"
+        "sha": "174dacb49082d27662160473b229e537056179d2",
+        "title": "lean: add what a proof about a binary transcription builds on",
+        "date": "2026-12-28T07:07:49Z"
       },
       {
-        "sha": "ba0edd97e925518816b538de77d2e8ec0785d810",
-        "title": "Merge pull request #1049 from zcash/mockprover-region-strengthening",
-        "date": "2026-12-27T01:44:41Z"
+        "sha": "b225040d51a57bb885feb48363de44b66202d563",
+        "title": "lean: transcribe a binary circuit",
+        "date": "2026-12-28T07:07:49Z"
       },
       {
-        "sha": "6c53f290d67fde282b88933fce64e1d7a59e60c6",
-        "title": "lean: show what the gates of mul allow without the anchoring copy",
-        "date": "2026-12-23T09:16:30Z"
+        "sha": "71102bffcb2692384acd33c76a43be78040ffe6e",
+        "title": "lean: state the cells that a binary circuit binds",
+        "date": "2026-12-28T06:57:07Z"
       },
       {
-        "sha": "d8e9b9b249321cbc8e05f802250c7a9614a92094",
-        "title": "lean: prove that the test circuits are satisfiable",
-        "date": "2026-12-23T09:16:30Z"
+        "sha": "6d07a508989d610c95398376e913876328a32d47",
+        "title": "Check circuits that have segments in MockProver",
+        "date": "2026-12-28T03:08:14Z"
       },
       {
-        "sha": "50754bd9ba45db0fe83866ed5b9007e86e002db3",
-        "title": "lean: add what a proof of satisfiability builds a region with",
-        "date": "2026-12-23T09:16:30Z"
+        "sha": "da3430e32a3c63af734f841e461806675b816b1f",
+        "title": "Collect the segments of a circuit with its region footprints",
+        "date": "2026-12-28T03:08:14Z"
       },
       {
-        "sha": "c8e22d65b5105e771a245a73a67ab0adfc775e69",
-        "title": "lean: prove that the gates of each gadget instruction can be satisfied",
-        "date": "2026-12-23T09:16:30Z"
+        "sha": "7463e44ec6c92bef02d8b7f30367ff52c8f5359d",
+        "title": "Evaluate a binary circuit a part at a time",
+        "date": "2026-12-28T03:08:14Z"
       },
       {
-        "sha": "3610f462e70de2aa9e1f86f2aa6aad7b4a1357e0",
-        "title": "CI: build the Lean library",
-        "date": "2026-12-23T09:16:29Z"
+        "sha": "bafe1321556b212a6aebeb5bf7206fab2f9706dc",
+        "title": "Add segments, the gadget interface to binary circuits",
+        "date": "2026-12-28T03:07:52Z"
       }
     ],
     "zcash/pasta_curves": [

@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T00:42:14.454271+00:00",
+  "checked": "2026-12-29T12:53:48.847347+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-28T16:07:19Z",
+      "updated": "2026-12-29T04:18:30Z",
       "issues": [
         {
           "num": 555,
@@ -335,11 +335,25 @@
       "owner": 16122764,
       "desc": "Rust-language assets for Zcash",
       "stars": 419,
-      "forks": 410,
+      "forks": 411,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-28T22:35:29Z",
+      "updated": "2026-12-29T07:40:06Z",
       "issues": [
+        {
+          "num": 3766,
+          "title": "zcash_address: Encode ZIP 316 Revision 2 PQ full viewing key items and sparse index metadata",
+          "updated": "2026-12-29T05:20:03Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3790,
+          "title": "Split PoolType::Transparent into legacy and post-quantum transparent value pools",
+          "updated": "2026-12-29T04:55:30Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 2380,
           "title": "zcash_client_backend: expose APIs for custom ZIP 317 fees and transaction expiry deltas",
@@ -381,47 +395,33 @@
           "updated": "2026-12-28T16:11:41Z",
           "comments": 2,
           "labels": []
-        },
-        {
-          "num": 3372,
-          "title": "zcash_client_backend: Expose the sync engine's individual steps for custom sync loops",
-          "updated": "2026-12-28T12:31:40Z",
-          "comments": 3,
-          "labels": []
-        },
-        {
-          "num": 3748,
-          "title": "zcash_client_sqlite: default and gap-limit unified addresses keep a Sapling receiver after NU8 (ZIP 219)",
-          "updated": "2026-12-27T15:42:08Z",
-          "comments": 3,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3131,
-          "title": "zcash_client_backend: Add `propose_send_max_transfer_within_size`",
-          "updated": "2026-12-29T00:14:07Z"
+          "num": 3878,
+          "title": "Review fixes for the transparent pool split",
+          "updated": "2026-12-29T11:47:46Z"
         },
         {
-          "num": 3852,
-          "title": "zcash_keys: Encode ZIP 48 key batches and partial wallet policy exports",
-          "updated": "2026-12-28T22:35:33Z"
+          "num": 3792,
+          "title": "Split `PoolType::Transparent` into legacy and post-quantum transparent pools",
+          "updated": "2026-12-29T11:40:14Z"
         },
         {
-          "num": 3876,
-          "title": "Allow signers to opt in to signing for an unrecognized consensus branch",
-          "updated": "2026-12-28T20:38:00Z"
+          "num": 3877,
+          "title": "zcash_address: Encode ZIP 316 PQ full viewing key items and index mappings",
+          "updated": "2026-12-29T05:20:04Z"
         },
         {
           "num": 3874,
           "title": "zcash_client_backend: Select the rustls provider of the Tor client by feature, default aws-lc-rs",
-          "updated": "2026-12-28T20:30:50Z"
+          "updated": "2026-12-29T02:52:43Z"
         },
         {
-          "num": 3740,
-          "title": "Add propose_send_max_transfer_with_transparent: send max from PQ and legacy coins",
-          "updated": "2026-12-28T19:59:09Z"
+          "num": 3131,
+          "title": "zcash_client_backend: Add `propose_send_max_transfer_within_size`",
+          "updated": "2026-12-29T00:14:07Z"
         }
       ]
     },
@@ -434,7 +434,7 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-27T20:15:58Z",
+      "updated": "2026-12-29T08:52:56Z",
       "issues": [
         {
           "num": 3251,
@@ -833,7 +833,7 @@
         {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
-          "updated": "2026-12-28T05:47:34Z"
+          "updated": "2026-12-29T05:49:03Z"
         },
         {
           "num": 12678,
@@ -967,11 +967,18 @@
       "owner": 70598323,
       "desc": "Zaino is an indexer for the Zcash blockchain implemented in Rust.",
       "stars": 38,
-      "forks": 50,
+      "forks": 51,
       "lang": "Rust",
       "license": "NOASSERTION",
       "updated": "2026-12-21T08:13:31Z",
       "issues": [
+        {
+          "num": 1751,
+          "title": "fix(grpc): CompactTxStreamer::GetTransaction returns Code::Internal (13) instead of Code::NotFound (5) for unknown txids",
+          "updated": "2026-12-29T04:43:47Z",
+          "comments": 0,
+          "labels": []
+        },
         {
           "num": 1624,
           "title": "conformance as a tiered gate: static unit battery (mock backends) per adapter, regtest liveness, ztest e2e",
@@ -1024,16 +1031,14 @@
           "updated": "2026-10-28T17:00:30Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 1369,
-          "title": "Add zaino_sync_finalised_state_enabled gauge metric",
-          "updated": "2026-10-22T03:12:47Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
+        {
+          "num": 1752,
+          "title": "fix(zaino-state): return Code::NotFound on missing gRPC GetTransaction txid",
+          "updated": "2026-12-29T10:57:05Z"
+        },
         {
           "num": 1750,
           "title": "deps: bump the live-tests-minor-patch group across 1 directory with 16 updates",
@@ -1053,11 +1058,6 @@
           "num": 1746,
           "title": "docker: bump library/rust from 1.98.0-bookworm to 1.100.1-bookworm",
           "updated": "2026-12-14T08:09:50Z"
-        },
-        {
-          "num": 1736,
-          "title": "fix(zaino-chain-store-zainodb): propagate txn.commit() in delete_block",
-          "updated": "2026-11-12T09:17:44Z"
         }
       ]
     },
@@ -1220,29 +1220,29 @@
       ],
       "prs": [
         {
-          "num": 561,
-          "title": "RPC: Report each STP peer's tip and finalized heights in getpeerinfo (#551)",
-          "updated": "2026-12-26T15:25:59Z"
+          "num": 374,
+          "title": "Tests: Fix #367 by updating the 27 stale zebra-consensus unit tests to the Crosslink design",
+          "updated": "2026-12-29T07:44:51Z"
         },
         {
-          "num": 559,
-          "title": "Wallet: Warn about roster voting power only when the node lists bonds (#552)",
-          "updated": "2026-12-23T04:37:20Z"
+          "num": 373,
+          "title": "Tests: Fix #337 by updating eleven unit tests to the Crosslink design changes that made them stale",
+          "updated": "2026-12-29T07:44:49Z"
         },
         {
-          "num": 472,
-          "title": "BFT: Keep the signed proposal round through storage, peer sync and chain export",
-          "updated": "2026-12-05T19:01:11Z"
+          "num": 372,
+          "title": "Tests: Fix #314 by settling dilated_regtest on the transaction itself, not on a non-empty mempool",
+          "updated": "2026-12-29T07:44:47Z"
         },
         {
-          "num": 419,
-          "title": "Tests: A re-proposed decision survives export-chain and import-chain, also when its proposer did not sign the certificate",
-          "updated": "2026-11-30T23:03:10Z"
+          "num": 370,
+          "title": "RPC: Fix #311 by answering a request without the auth cookie with HTTP 401, not an empty reply",
+          "updated": "2026-12-29T07:44:45Z"
         },
         {
-          "num": 346,
-          "title": "Crosslink: Fix #315 by voting only for snapshots on the finalizer's best chain and checking again before precommitting",
-          "updated": "2026-11-30T22:42:54Z"
+          "num": 368,
+          "title": "Tenderlink: Fix #366 by limiting the SIG FAULT trial check to rounds up to the next one and freeing a height's entries when it is decided",
+          "updated": "2026-12-29T07:44:42Z"
         }
       ]
     },
@@ -1586,15 +1586,15 @@
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
       "stars": 113,
-      "forks": 423,
+      "forks": 424,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-28T22:08:19Z",
+      "updated": "2026-12-29T07:22:19Z",
       "issues": [
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-28T22:09:19Z",
+          "updated": "2026-12-29T07:23:10Z",
           "comments": 0,
           "labels": [
             "translation-staleness"
@@ -1649,29 +1649,29 @@
       ],
       "prs": [
         {
-          "num": 2889,
-          "title": "feat(wallets):  Audit \"Self-Custodial\" in Wallet Support (+29 wallets)",
-          "updated": "2026-12-28T23:59:49Z"
+          "num": 3181,
+          "title": "Keystone, Cupcake and LeekWallet guides: versions that can sign since NU8",
+          "updated": "2026-12-29T12:52:15Z"
         },
         {
-          "num": 3242,
-          "title": "Wallets: fix three feature names the wallet filters can't read",
-          "updated": "2026-12-28T23:53:04Z"
+          "num": 3285,
+          "title": "Sapling guide: add ZODL's minimum and the miner poll",
+          "updated": "2026-12-29T12:49:06Z"
         },
         {
-          "num": 2882,
-          "title": "feat(wallets): add hardware wallet support values to Brave and Veylor",
-          "updated": "2026-12-28T23:52:51Z"
+          "num": 3197,
+          "title": "Node guides: Zebra 8.0.1 for NU8, Zallet beta.5 setup on the Pi 4, binstall signature check",
+          "updated": "2026-12-29T12:18:47Z"
         },
         {
-          "num": 3016,
-          "title": "feat(wallets): Add Zcash Names wallet features",
-          "updated": "2026-12-28T23:37:49Z"
+          "num": 3284,
+          "title": "Add Core Mining Pool (CMPool) to Zcash Mining Pools",
+          "updated": "2026-12-29T12:15:11Z"
         },
         {
-          "num": 3010,
-          "title": "Add Trezor to Zillions  and Leger & Trezor to Cake for Wallet Support",
-          "updated": "2026-12-28T23:23:38Z"
+          "num": 3215,
+          "title": "Visualizing the Zcash Network: crawler seeds are dead and Crunchy no longer builds",
+          "updated": "2026-12-29T12:09:42Z"
         }
       ]
     },
@@ -1751,6 +1751,11 @@
       ],
       "prs": [
         {
+          "num": 1629,
+          "title": "Draft ZIP: Deployment of the NU9 Network Upgrade",
+          "updated": "2026-12-29T00:58:02Z"
+        },
+        {
           "num": 1589,
           "title": "Update release NU8 ZIPs to Final/Active status",
           "updated": "2026-12-28T20:33:47Z"
@@ -1769,11 +1774,6 @@
           "num": 1582,
           "title": "Draft ZIP: Closing the Sapling and Orchard Pools to Note Creation",
           "updated": "2026-12-27T16:12:53Z"
-        },
-        {
-          "num": 1605,
-          "title": "Draft ZIP: Opaque Action Payloads for Ironwood",
-          "updated": "2026-12-27T11:38:03Z"
         }
       ]
     },
@@ -1976,7 +1976,7 @@
       "forks": 94,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-23T09:33:17Z",
+      "updated": "2026-12-29T05:40:33Z",
       "issues": [
         {
           "num": 619,
@@ -2043,29 +2043,29 @@
       ],
       "prs": [
         {
-          "num": 605,
-          "title": "IronwoodJoinSplit recovery circuit",
-          "updated": "2026-12-27T23:35:47Z"
-        },
-        {
-          "num": 542,
-          "title": "tree: derive the MerkleCRH domain once instead of per node",
-          "updated": "2026-12-23T12:17:42Z"
-        },
-        {
           "num": 614,
           "title": "Prove soundness and completeness of the Action circuits, in Lean",
-          "updated": "2026-12-23T09:33:19Z"
-        },
-        {
-          "num": 615,
-          "title": "Add Recovery verifier fingerprint fixtures",
-          "updated": "2026-12-18T07:04:02Z"
+          "updated": "2026-12-29T05:45:00Z"
         },
         {
           "num": 616,
           "title": "Prove soundness and completeness of the Ironwood recovery circuit, in Lean",
-          "updated": "2026-12-18T00:28:32Z"
+          "updated": "2026-12-29T05:42:09Z"
+        },
+        {
+          "num": 605,
+          "title": "IronwoodJoinSplit recovery circuit",
+          "updated": "2026-12-29T05:08:05Z"
+        },
+        {
+          "num": 620,
+          "title": "Test and benchmark proving the Ironwood recovery circuit",
+          "updated": "2026-12-29T05:07:07Z"
+        },
+        {
+          "num": 615,
+          "title": "Add Recovery verifier fingerprint fixtures",
+          "updated": "2026-12-29T05:06:29Z"
         }
       ]
     },
@@ -2078,7 +2078,7 @@
       "forks": 626,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-28T10:21:47Z",
+      "updated": "2026-12-29T03:46:22Z",
       "issues": [
         {
           "num": 1022,
@@ -2143,29 +2143,29 @@
       ],
       "prs": [
         {
-          "num": 1065,
-          "title": "Add support for binary circuits",
-          "updated": "2026-12-29T00:36:21Z"
-        },
-        {
-          "num": 1069,
-          "title": "Bump leanprover/lean-action from 1.7.1 to 1.8.0",
-          "updated": "2026-12-28T10:21:49Z"
-        },
-        {
           "num": 1019,
           "title": "halo2_gadgets: Add complete-addition, BLAKE2b, BLAKE3 and limb-reduction gadgets",
-          "updated": "2026-12-28T09:58:15Z"
+          "updated": "2026-12-29T02:10:15Z"
         },
         {
           "num": 1039,
           "title": "Update Lean library for Ironwood recovery circuit",
-          "updated": "2026-12-28T09:57:21Z"
+          "updated": "2026-12-29T02:05:14Z"
         },
         {
           "num": 1038,
           "title": "Add Hinoki verifier fingerprint capture and Lean fixture export",
-          "updated": "2026-12-28T09:57:21Z"
+          "updated": "2026-12-29T01:46:39Z"
+        },
+        {
+          "num": 1033,
+          "title": "Recursion on Hinoki, and a faster hash-heavy prover (for discussion, not for merge)",
+          "updated": "2026-12-29T01:46:39Z"
+        },
+        {
+          "num": 1070,
+          "title": "Binary circuits API fixes",
+          "updated": "2026-12-29T01:45:45Z"
         }
       ]
     },
@@ -2388,7 +2388,7 @@
       "forks": 31,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-22T08:23:24Z",
+      "updated": "2026-12-29T08:23:25Z",
       "issues": [
         {
           "num": 249,
@@ -2454,14 +2454,14 @@
       ],
       "prs": [
         {
-          "num": 250,
-          "title": "build(deps): bump the cargo-minor-patch group across 1 directory with 5 updates",
-          "updated": "2026-12-22T08:23:26Z"
+          "num": 251,
+          "title": "build(deps): bump the cargo-minor-patch group across 1 directory with 6 updates",
+          "updated": "2026-12-29T08:23:27Z"
         },
         {
           "num": 248,
           "title": "build(deps): bump incrementalmerkletree from 0.9.1 to 0.9.2 in /bridgetree in the cargo-minor-patch group",
-          "updated": "2026-12-22T08:23:04Z"
+          "updated": "2026-12-29T08:23:06Z"
         },
         {
           "num": 185,
