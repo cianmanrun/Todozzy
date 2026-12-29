@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T12:53:48.847347+00:00",
+  "checked": "2026-12-29T22:17:22.876338+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -334,94 +334,96 @@
       "group": "Wallets",
       "owner": 16122764,
       "desc": "Rust-language assets for Zcash",
-      "stars": 419,
-      "forks": 411,
+      "stars": 420,
+      "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-29T07:40:06Z",
+      "updated": "2026-12-29T21:25:06Z",
       "issues": [
         {
-          "num": 3766,
-          "title": "zcash_address: Encode ZIP 316 Revision 2 PQ full viewing key items and sparse index metadata",
-          "updated": "2026-12-29T05:20:03Z",
-          "comments": 1,
+          "num": 3841,
+          "title": "zcash_primitives: Reject inconsistent Sapling anchors in v5 and v6 transactions",
+          "updated": "2026-12-29T21:42:57Z",
+          "comments": 3,
           "labels": []
         },
         {
-          "num": 3790,
-          "title": "Split PoolType::Transparent into legacy and post-quantum transparent value pools",
-          "updated": "2026-12-29T04:55:30Z",
+          "num": 3766,
+          "title": "zcash_address: Encode ZIP 316 Revision 2 PQ full viewing key items and sparse index metadata",
+          "updated": "2026-12-29T18:55:33Z",
           "comments": 1,
           "labels": []
         },
         {
           "num": 2380,
           "title": "zcash_client_backend: expose APIs for custom ZIP 317 fees and transaction expiry deltas",
-          "updated": "2026-12-28T22:49:48Z",
-          "comments": 8,
+          "updated": "2026-12-29T18:37:01Z",
+          "comments": 10,
           "labels": []
         },
         {
-          "num": 3875,
-          "title": "Allow signers to opt in to signing for an unrecognized consensus branch",
-          "updated": "2026-12-28T20:38:01Z",
+          "num": 3413,
+          "title": "Automate the multi-crate release procedure",
+          "updated": "2026-12-29T18:12:29Z",
+          "comments": 1,
+          "labels": [
+            "C-release"
+          ]
+        },
+        {
+          "num": 2665,
+          "title": "zcash_client_backend: Add a backend-agnostic network-privacy layer",
+          "updated": "2026-12-29T18:12:28Z",
           "comments": 1,
           "labels": []
         },
         {
-          "num": 3873,
-          "title": "zcash_client_backend: Support post-quantum TLS key exchange in the Tor client",
-          "updated": "2026-12-28T19:47:25Z",
+          "num": 2664,
+          "title": "Add Nym support for lightwalletd server connections.",
+          "updated": "2026-12-29T18:12:26Z",
           "comments": 1,
           "labels": []
         },
         {
-          "num": 3832,
-          "title": "`zcash_pool_migration`: discard signatures over wallet notes that a reorg rolls back",
-          "updated": "2026-12-28T16:32:45Z",
+          "num": 3386,
+          "title": "ci: Configure CodeQL to exclude queries that only produce false positives",
+          "updated": "2026-12-29T18:12:25Z",
           "comments": 1,
           "labels": []
         },
         {
-          "num": 3477,
-          "title": "Migrate Sapling funds to Ironwood through `zcash_pool_migration`",
-          "updated": "2026-12-28T16:31:15Z",
-          "comments": 4,
-          "labels": []
-        },
-        {
-          "num": 3483,
-          "title": "Wallet support for Sapling -> Ironwood migrations",
-          "updated": "2026-12-28T16:11:41Z",
-          "comments": 2,
+          "num": 3166,
+          "title": "zcash_client_sqlite: Importing an account fails when its default transparent receiver was imported as a standalone address",
+          "updated": "2026-12-29T18:12:22Z",
+          "comments": 1,
           "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3878,
-          "title": "Review fixes for the transparent pool split",
-          "updated": "2026-12-29T11:47:46Z"
+          "num": 3870,
+          "title": "zcash_pool_migration: Check the signatures that `apply_signature` is given",
+          "updated": "2026-12-29T21:13:12Z"
         },
         {
-          "num": 3792,
-          "title": "Split `PoolType::Transparent` into legacy and post-quantum transparent pools",
-          "updated": "2026-12-29T11:40:14Z"
+          "num": 3789,
+          "title": "zcash_client_backend: fund Sapling outputs only from Sapling notes after NU8 (ZIP 219)",
+          "updated": "2026-12-29T21:01:18Z"
         },
         {
           "num": 3877,
           "title": "zcash_address: Encode ZIP 316 PQ full viewing key items and index mappings",
-          "updated": "2026-12-29T05:20:04Z"
+          "updated": "2026-12-29T20:11:04Z"
         },
         {
-          "num": 3874,
-          "title": "zcash_client_backend: Select the rustls provider of the Tor client by feature, default aws-lc-rs",
-          "updated": "2026-12-29T02:52:43Z"
+          "num": 3876,
+          "title": "Allow signers to opt in to signing for an unrecognized consensus branch",
+          "updated": "2026-12-29T19:35:41Z"
         },
         {
           "num": 3131,
           "title": "zcash_client_backend: Add `propose_send_max_transfer_within_size`",
-          "updated": "2026-12-29T00:14:07Z"
+          "updated": "2026-12-29T18:37:39Z"
         }
       ]
     },
@@ -1035,6 +1037,11 @@
       ],
       "prs": [
         {
+          "num": 1704,
+          "title": "feat: add zaino-grpc crate",
+          "updated": "2026-12-29T16:32:27Z"
+        },
+        {
           "num": 1752,
           "title": "fix(zaino-state): return Code::NotFound on missing gRPC GetTransaction txid",
           "updated": "2026-12-29T10:57:05Z"
@@ -1053,11 +1060,6 @@
           "num": 1685,
           "title": "ci: bump actions/create-github-app-token from 3.2.0 to 3.3.0 in the github-actions group",
           "updated": "2026-12-28T08:10:27Z"
-        },
-        {
-          "num": 1746,
-          "title": "docker: bump library/rust from 1.98.0-bookworm to 1.100.1-bookworm",
-          "updated": "2026-12-14T08:09:50Z"
         }
       ]
     },
@@ -1133,7 +1135,7 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-28T19:34:45Z",
+      "updated": "2026-12-29T21:54:19Z",
       "issues": [
         {
           "num": 563,
@@ -1252,7 +1254,7 @@
       "owner": 16122764,
       "desc": "CLI app for developers prototyping Zcash functionality.",
       "stars": 28,
-      "forks": 45,
+      "forks": 46,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-28T23:13:28Z",
@@ -1260,8 +1262,8 @@
         {
           "num": 303,
           "title": "README: show how to get a file for inspect --previous-transaction",
-          "updated": "2026-12-25T17:30:38Z",
-          "comments": 1,
+          "updated": "2026-12-29T22:15:22Z",
+          "comments": 2,
           "labels": []
         },
         {
@@ -1316,6 +1318,16 @@
       ],
       "prs": [
         {
+          "num": 304,
+          "title": "README: show how to get a file for inspect --previous-transaction",
+          "updated": "2026-12-29T22:16:04Z"
+        },
+        {
+          "num": 274,
+          "title": "Create the identity file's directory before writing it",
+          "updated": "2026-12-29T21:50:27Z"
+        },
+        {
           "num": 290,
           "title": "Add cosigners with a hardware signer to threshold wallets, and a tutorial",
           "updated": "2026-12-28T23:29:09Z"
@@ -1329,16 +1341,6 @@
           "num": 302,
           "title": "inspect: recognise Nano (XNO) addresses as a foreign token class",
           "updated": "2026-12-25T01:34:03Z"
-        },
-        {
-          "num": 288,
-          "title": "Explain PQ-only refusals and show PQ payments in proposals",
-          "updated": "2026-12-17T19:09:14Z"
-        },
-        {
-          "num": 265,
-          "title": "Bump ripemd from 0.1.3 to 0.2.0",
-          "updated": "2026-12-11T21:00:06Z"
         }
       ]
     },
@@ -1585,16 +1587,23 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 113,
-      "forks": 424,
+      "stars": 114,
+      "forks": 426,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
-      "updated": "2026-12-29T07:22:19Z",
+      "updated": "2026-12-29T17:11:30Z",
       "issues": [
+        {
+          "num": 3287,
+          "title": "Proposal: Bahasa Indonesia translation of ZecWeekly 99 newsletter",
+          "updated": "2026-12-29T17:58:44Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
-          "updated": "2026-12-29T07:23:10Z",
+          "updated": "2026-12-29T17:12:23Z",
           "comments": 0,
           "labels": [
             "translation-staleness"
@@ -1603,11 +1612,18 @@
         {
           "num": 3152,
           "title": "Chain freshness dashboard",
-          "updated": "2026-12-28T18:09:24Z",
+          "updated": "2026-12-29T15:57:11Z",
           "comments": 0,
           "labels": [
             "chain-freshness"
           ]
+        },
+        {
+          "num": 3241,
+          "title": "link-health has several documented/actual gaps: relative links skipped, fa missing, offline asset claim wrong",
+          "updated": "2026-12-29T14:15:28Z",
+          "comments": 1,
+          "labels": []
         },
         {
           "num": 3222,
@@ -1633,13 +1649,6 @@
           "labels": []
         },
         {
-          "num": 3241,
-          "title": "link-health has several documented/actual gaps: relative links skipped, fa missing, offline asset claim wrong",
-          "updated": "2026-12-27T22:24:54Z",
-          "comments": 0,
-          "labels": []
-        },
-        {
           "num": 3234,
           "title": "Proposal: Bahasa Indonesia translation of Using_Zcash/Wallets.md (last non-archive ID gap, 258/262)",
           "updated": "2026-12-26T20:24:16Z",
@@ -1649,29 +1658,29 @@
       ],
       "prs": [
         {
-          "num": 3181,
-          "title": "Keystone, Cupcake and LeekWallet guides: versions that can sign since NU8",
-          "updated": "2026-12-29T12:52:15Z"
-        },
-        {
-          "num": 3285,
-          "title": "Sapling guide: add ZODL's minimum and the miner poll",
-          "updated": "2026-12-29T12:49:06Z"
-        },
-        {
           "num": 3197,
           "title": "Node guides: Zebra 8.0.1 for NU8, Zallet beta.5 setup on the Pi 4, binstall signature check",
-          "updated": "2026-12-29T12:18:47Z"
+          "updated": "2026-12-29T21:56:01Z"
         },
         {
-          "num": 3284,
-          "title": "Add Core Mining Pool (CMPool) to Zcash Mining Pools",
-          "updated": "2026-12-29T12:15:11Z"
+          "num": 3213,
+          "title": "Zcash JS guide: update to zcash.js 2.0.1 (0.1.1 no longer works on Mainnet since NU7)",
+          "updated": "2026-12-29T21:55:59Z"
         },
         {
-          "num": 3215,
-          "title": "Visualizing the Zcash Network: crawler seeds are dead and Crunchy no longer builds",
-          "updated": "2026-12-29T12:09:42Z"
+          "num": 3239,
+          "title": "Viewing key export, BTCPay and Recovering Funds guides: use wallet versions that work since NU8",
+          "updated": "2026-12-29T21:31:36Z"
+        },
+        {
+          "num": 2882,
+          "title": "feat(wallets): add hardware wallet support values to Brave and Veylor",
+          "updated": "2026-12-29T20:00:38Z"
+        },
+        {
+          "num": 3010,
+          "title": "Add Trezor to Zillions  and Leger & Trezor to Cake for Wallet Support",
+          "updated": "2026-12-29T20:00:10Z"
         }
       ]
     },
@@ -1684,8 +1693,31 @@
       "forks": 222,
       "lang": "TeX",
       "license": "MIT",
-      "updated": "2026-12-28T18:05:33Z",
+      "updated": "2026-12-29T22:08:46Z",
       "issues": [
+        {
+          "num": 1632,
+          "title": "[ZIP 273, ZIP 274]: Add references to the published security audits for Bonsai and the PQ transparent protocol.",
+          "updated": "2026-12-29T21:41:06Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 1621,
+          "title": "ZIP 318: generalize from Orchard to Ironwood to migration between any two pools",
+          "updated": "2026-12-29T20:58:01Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 1505,
+          "title": "[ZIP 318] Sapling to Ironwood migration for wallets",
+          "updated": "2026-12-29T20:58:01Z",
+          "comments": 1,
+          "labels": [
+            "NU9 Proposal"
+          ]
+        },
         {
           "num": 1596,
           "title": "ZIP 48 Revision 1: Specify how to authenticate a policy backup during recovery",
@@ -1708,13 +1740,6 @@
           "labels": []
         },
         {
-          "num": 1621,
-          "title": "ZIP 318: generalize from Orchard to Ironwood to migration between any two pools",
-          "updated": "2026-12-24T11:57:20Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
           "num": 1523,
           "title": "ZIP 318: canonical transaction shapes for a Sapling-source migration",
           "updated": "2026-12-23T11:50:30Z",
@@ -1729,51 +1754,33 @@
           "labels": [
             "NU9 Proposal"
           ]
-        },
-        {
-          "num": 1505,
-          "title": "[ZIP 318] Sapling to Ironwood migration for wallets",
-          "updated": "2026-12-22T21:24:05Z",
-          "comments": 1,
-          "labels": [
-            "NU9 Proposal"
-          ]
-        },
-        {
-          "num": 1539,
-          "title": "Draft ZIP: Emergency Freeze of Shielded Pools",
-          "updated": "2026-12-22T21:23:23Z",
-          "comments": 1,
-          "labels": [
-            "NU9 Proposal"
-          ]
         }
       ],
       "prs": [
         {
-          "num": 1629,
-          "title": "Draft ZIP: Deployment of the NU9 Network Upgrade",
-          "updated": "2026-12-29T00:58:02Z"
+          "num": 1605,
+          "title": "Draft ZIP: Opaque Action Payloads for Ironwood",
+          "updated": "2026-12-29T21:44:43Z"
         },
         {
-          "num": 1589,
-          "title": "Update release NU8 ZIPs to Final/Active status",
-          "updated": "2026-12-28T20:33:47Z"
+          "num": 1202,
+          "title": "[ZIP 307] Update out-of-date light client protocol definition.",
+          "updated": "2026-12-29T21:25:05Z"
+        },
+        {
+          "num": 1623,
+          "title": "ZIP 229: Keep the v5 input and output rules in effect after NU6.3",
+          "updated": "2026-12-29T21:16:29Z"
         },
         {
           "num": 1628,
           "title": "ZIP 318: Generalize the migration to any pair of pools",
-          "updated": "2026-12-28T18:36:49Z"
+          "updated": "2026-12-29T21:00:34Z"
         },
         {
-          "num": 1499,
-          "title": "Draft ZIPs for Xiphos and Full Post-Quantum Privacy",
-          "updated": "2026-12-27T16:29:04Z"
-        },
-        {
-          "num": 1582,
-          "title": "Draft ZIP: Closing the Sapling and Orchard Pools to Note Creation",
-          "updated": "2026-12-27T16:12:53Z"
+          "num": 1629,
+          "title": "Draft ZIP: Deployment of the NU9 Network Upgrade",
+          "updated": "2026-12-29T00:58:02Z"
         }
       ]
     },
@@ -2074,7 +2081,7 @@
       "group": "Research",
       "owner": 16122764,
       "desc": "The Halo2 zero-knowledge proving system",
-      "stars": 950,
+      "stars": 951,
       "forks": 626,
       "lang": "Rust",
       "license": "NOASSERTION",

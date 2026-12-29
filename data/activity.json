@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T12:53:52.721259+00:00",
+  "checked": "2026-12-29T22:17:26.247345+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -171,44 +171,44 @@
     ],
     "zcash/librustzcash": [
       {
-        "sha": "63e336516e319904d31ab8273560988208c894b7",
-        "title": "Merge pull request #3872 from zcash/ironwood-scan-progress",
-        "date": "2026-12-28T18:24:42Z"
+        "sha": "11dfcf0d677a2964a6e1493f4c6a360abf9bc50d",
+        "title": "Merge pull request #3879 from Sektorial12/fix/pczt-builder-lock-time",
+        "date": "2026-12-29T21:25:05Z"
       },
       {
-        "sha": "512ba6350e38213957ef497eed232c94db3e6686",
-        "title": "zcash_client_sqlite: Count Ironwood notes in scan and recovery progress",
-        "date": "2026-12-28T17:27:51Z"
+        "sha": "44f972529159c9462ed70c51716f7bfbfe753740",
+        "title": "zcash_primitives: Reject height locks that leave no eligible block",
+        "date": "2026-12-29T20:34:26Z"
       },
       {
-        "sha": "a1be3204a668736f4e2cb52485ed8924cb61b4df",
-        "title": "zcash_client_sqlite: Count the activation block when estimating tree sizes",
-        "date": "2026-12-28T17:27:51Z"
+        "sha": "103978114c4cc17f4799b0449a97ba4491defab2",
+        "title": "Merge pull request #3864 from zcash/dw/pool-migration-sapling-store",
+        "date": "2026-12-29T20:29:06Z"
       },
       {
-        "sha": "3bb3a08fc4c4dd8b7a725070b6be55c7e0acd8e9",
-        "title": "zcash_client_sqlite: Correct the tree sizes that bound recovery progress",
-        "date": "2026-12-28T17:27:51Z"
+        "sha": "78e33287e88b43a7df291599cf8fd61f64a7806b",
+        "title": "Merge pull request #3792 from zcash/pq-transparent-pool",
+        "date": "2026-12-29T18:42:07Z"
       },
       {
-        "sha": "e24c81aa87f119c7c929cde97ef6d3b5406412a3",
-        "title": "Merge pull request #3851 from zcash/harry/priority-recovery",
-        "date": "2026-12-28T16:10:46Z"
+        "sha": "36f3c6779188913e8c3441408e389c9186464e0d",
+        "title": "zcash_primitives: Add lock time support to the transaction builder",
+        "date": "2026-12-29T18:07:51Z"
       },
       {
-        "sha": "dbb8f8094defdeb46a057e8d9a8a1c179935abd9",
-        "title": "Merge pull request #3847 from zcash/dw/pool-migration-sapling-preparation",
-        "date": "2026-12-28T09:32:51Z"
+        "sha": "063091d9d1ab0965d026e2d4eb0c66bfba9bac1d",
+        "title": "zcash_transparent: Add TransparentBuilder input sequence override",
+        "date": "2026-12-29T18:07:51Z"
       },
       {
-        "sha": "321ce3ebf1fabd95c60b1f862c4f0aa851af342a",
-        "title": "Merge pull request #3844 from zcash/dw/deferred-sapling-padding",
-        "date": "2026-12-28T09:24:09Z"
+        "sha": "ea7a49bc685f57bd6fbff5e4fd6a9de22c75fe7b",
+        "title": "zcash_client_backend: Name ZIP 273 in the proposal protobuf value pool",
+        "date": "2026-12-29T18:07:11Z"
       },
       {
-        "sha": "96863a0b292a9c94084b9af26393ceeda88adf51",
-        "title": "Merge pull request #3846 from zcash/dw/pool-migration-preparation-limit",
-        "date": "2026-12-28T09:04:14Z"
+        "sha": "079a85188d647ad7300d34c2fd85055439240426",
+        "title": "zcash_client_backend: Name the output kind of each transparent change value",
+        "date": "2026-12-29T17:59:40Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -717,6 +717,16 @@
     ],
     "ZecHub/zechub": [
       {
+        "sha": "5c94a6a294158ecafe3ebad35f5a27f675f1d447",
+        "title": "Merge pull request #3224 from oalocalize/standardize-visualizing-zcash-addresses",
+        "date": "2026-12-29T17:11:30Z"
+      },
+      {
+        "sha": "4499dd5b9b3bee1b1089d955dc7dad2f9863bc64",
+        "title": "Merge branch 'main' into standardize-visualizing-zcash-addresses",
+        "date": "2026-12-29T16:30:29Z"
+      },
+      {
         "sha": "f23bf4f9204d4c88c8b5a48e49205f1f2c02f320",
         "title": "Merge pull request #3283 from bloxster/i18n/maintenance-20261229T070033Z-cdb02817",
         "date": "2026-12-29T07:22:18Z"
@@ -745,58 +755,48 @@
         "sha": "898a48b9c23bd538e84f6941b3c55a8c0617a5b7",
         "title": "Merge branch 'main' into guide/sapling-exit",
         "date": "2026-12-28T21:37:41Z"
-      },
-      {
-        "sha": "22047dc218aa3b2572e089c91453f6903a8178c3",
-        "title": "Merge pull request #3277 from ZecHub/zksquirrel-patch-12",
-        "date": "2026-12-28T21:36:53Z"
-      },
-      {
-        "sha": "ef4dce83cf8bc753d9b84b5e197c89a0801a1e83",
-        "title": "Update Wallets.md feature list for wizard",
-        "date": "2026-12-28T21:28:29Z"
       }
     ],
     "zcash/zips": [
       {
-        "sha": "9f89535baced6ffd668f709c62d2a11c70e02de5",
-        "title": "Merge pull request #1479 from zcash/zip-0318-nu7-spacing-convention",
-        "date": "2026-12-28T17:51:03Z"
+        "sha": "bf9cffbe27eabd35c03b4531d01780c9ec398d71",
+        "title": "Merge pull request #1589 from zcash/nu8-integration",
+        "date": "2026-12-29T22:08:13Z"
       },
       {
-        "sha": "c7dcf4501fd02430dad61797230191fb44bd5ad8",
-        "title": "Merge pull request #1620 from nuttycom/zip-2009-active",
-        "date": "2026-12-27T14:53:40Z"
+        "sha": "d72f16003914af9fa1c0ce753ae9ed7f0adb74fa",
+        "title": "Merge pull request #1631 from nuttycom/zip-0316-receiver-support",
+        "date": "2026-12-29T21:57:58Z"
       },
       {
-        "sha": "57c24cc83f12579d291c7c4ffcb58ace6a9affc9",
-        "title": "Merge pull request #1618 from aphelionz/fix-zip-typos",
-        "date": "2026-12-24T01:30:33Z"
+        "sha": "d0675edfffa62cc7439220ebba64be43fa0a6f23",
+        "title": "README: Mark NU8 as the settled Network Upgrade",
+        "date": "2026-12-29T21:49:23Z"
       },
       {
-        "sha": "8363e5cd99e317d7f1d9b6be094a5c32f5bcdcbe",
-        "title": "README: Describe ZIP 2009 as outside any Network Upgrade",
-        "date": "2026-12-23T20:49:01Z"
+        "sha": "922a7bbf32c354475c1d9f34cb641b39b77679eb",
+        "title": "ZIP 1018: Change status to Proposed",
+        "date": "2026-12-29T21:49:23Z"
       },
       {
-        "sha": "53f3d32cce8c2be32361b4322cea4fbcea43a672",
-        "title": "ZIP 2009: Change status to Active",
-        "date": "2026-12-23T20:42:28Z"
+        "sha": "a277092972eda9a4948432604a5c39b2ffb10c10",
+        "title": "Record Final and Active ZIP statuses after NU8 Mainnet activation",
+        "date": "2026-12-29T21:49:23Z"
       },
       {
-        "sha": "ee61952e515b970499dbda58136cb14fc94a7b45",
-        "title": "ZIP 2005: fix typo \"Sinemilla\" -> \"Sinsemilla\"",
-        "date": "2026-12-23T13:22:46Z"
+        "sha": "73812ae54d594bfd47d546c84894bd2e378dfe80",
+        "title": "Record the NU8 PQ receiver and key derivation registrations",
+        "date": "2026-12-29T21:49:22Z"
       },
       {
-        "sha": "fead0716142ab54f214ad6a12511024e87fff439",
-        "title": "ZIP 2005: fix typo \"Sinsimilla\" -> \"Sinsemilla\"",
-        "date": "2026-12-23T13:22:46Z"
+        "sha": "463ab83d9bf56f493dab1ef7d933f6f0c1786dc9",
+        "title": "Align NU8 deployment sections and implementation references with ZIP 280",
+        "date": "2026-12-29T21:48:05Z"
       },
       {
-        "sha": "100f56caa02f18768fc3ea4576590ea3efbcfb0f",
-        "title": "ZIP 2005: fix typo \"procotol\" -> \"protocol\"",
-        "date": "2026-12-23T13:22:46Z"
+        "sha": "db552ea6f38044265a4df15037ecb6922e026ec6",
+        "title": "ZIP 209, ZIP 248, ZIP 280: Refer to ZIPs 207 and 214 for the NU8 lockbox",
+        "date": "2026-12-29T21:48:05Z"
       }
     ],
     "zcash/zcash_script": [
