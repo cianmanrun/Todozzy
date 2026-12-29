@@ -1,46 +1,46 @@
 {
-  "checked": "2026-12-28T13:30:45.402683+00:00",
+  "checked": "2026-12-29T00:42:17.424190+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
-        "sha": "fd14d635e531de5ea1aebf51dde06e0f7daa2a5a",
-        "title": "fix: new release 3.1.2 (212)",
-        "date": "2026-12-27T04:34:40Z"
+        "sha": "3bd12e236cfdf06a491180e85400cabfac9da374",
+        "title": "Merge pull request #557 from zingolabs/feat/new-version-notice",
+        "date": "2026-12-28T16:07:15Z"
       },
       {
-        "sha": "70fd80436d069c04a23a2a789479be9ae339dde1",
-        "title": "Merge pull request #554 from zingolabs/feat/tester-wallet-feedback",
-        "date": "2026-12-26T23:11:40Z"
+        "sha": "3a3dc71bbed90ad25ba7f235d957c081f2eaec2b",
+        "title": "A note under Other wallets; Send names a wallet that is also a contact",
+        "date": "2026-12-28T04:54:39Z"
       },
       {
-        "sha": "c2578b4a1e7fb3e00d4b8f3d783dabda7a9f2890",
-        "title": "One status pill in a transfer's detail; a soft wallet mark",
-        "date": "2026-12-26T22:16:01Z"
+        "sha": "4802f324a4ca8cca5103bb29e85f384c226c0a63",
+        "title": "Put the version back to 3.1.2 (212)",
+        "date": "2026-12-28T03:17:52Z"
       },
       {
-        "sha": "3f8f79e9a27dfbf6f121cb679bde5608fe13ff87",
-        "title": "Drop the pools note from the Other wallets tab",
-        "date": "2026-12-26T22:11:49Z"
+        "sha": "b3efe6c4247ecf70d61074a7746ae09d778ee527",
+        "title": "The version under the sidebar's logo says whether it is the latest",
+        "date": "2026-12-28T02:56:58Z"
       },
       {
-        "sha": "a9cde9eff24deab515dee2db7ee36f7b6b314d22",
-        "title": "Keep the coin and turn the amount around when a swap is reversed",
-        "date": "2026-12-26T20:47:39Z"
+        "sha": "4cec50692d8014f4af30a70b942e70836c35e81c",
+        "title": "A version pill on the server card that brings the notice back, lit",
+        "date": "2026-12-28T02:43:50Z"
       },
       {
-        "sha": "eb99c9942285728db89c6818957c6907d0d0da61",
-        "title": "Name the user's other wallet in a sent transfer's detail",
-        "date": "2026-12-26T20:42:27Z"
+        "sha": "0f718751a06c95660e23f3b6860ad60bf74e16c2",
+        "title": "Say in About & Help whether a newer release is out",
+        "date": "2026-12-28T02:08:35Z"
       },
       {
-        "sha": "c1fa51b1a328fb464ef4f0c0a6d2d616c1bd60a3",
-        "title": "Mark the user's other wallet as the review designed it",
-        "date": "2026-12-26T18:58:47Z"
+        "sha": "a84fb3f97c14914ba9e32dad6f061f62cfbf0aed",
+        "title": "Say for 5 s that this is the latest version, when the feed was just read",
+        "date": "2026-12-28T02:02:36Z"
       },
       {
-        "sha": "c533d2c8e5fd6b981a5df880091c6dd6ff282efd",
-        "title": "Keep info tips inside the window",
-        "date": "2026-12-26T18:00:04Z"
+        "sha": "33efb6a06ba41a5db17c19393a14aae754e31c66",
+        "title": "Put the server URL under its label on the Dashboard",
+        "date": "2026-12-28T01:54:26Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -171,6 +171,31 @@
     ],
     "zcash/librustzcash": [
       {
+        "sha": "63e336516e319904d31ab8273560988208c894b7",
+        "title": "Merge pull request #3872 from zcash/ironwood-scan-progress",
+        "date": "2026-12-28T18:24:42Z"
+      },
+      {
+        "sha": "512ba6350e38213957ef497eed232c94db3e6686",
+        "title": "zcash_client_sqlite: Count Ironwood notes in scan and recovery progress",
+        "date": "2026-12-28T17:27:51Z"
+      },
+      {
+        "sha": "a1be3204a668736f4e2cb52485ed8924cb61b4df",
+        "title": "zcash_client_sqlite: Count the activation block when estimating tree sizes",
+        "date": "2026-12-28T17:27:51Z"
+      },
+      {
+        "sha": "3bb3a08fc4c4dd8b7a725070b6be55c7e0acd8e9",
+        "title": "zcash_client_sqlite: Correct the tree sizes that bound recovery progress",
+        "date": "2026-12-28T17:27:51Z"
+      },
+      {
+        "sha": "e24c81aa87f119c7c929cde97ef6d3b5406412a3",
+        "title": "Merge pull request #3851 from zcash/harry/priority-recovery",
+        "date": "2026-12-28T16:10:46Z"
+      },
+      {
         "sha": "dbb8f8094defdeb46a057e8d9a8a1c179935abd9",
         "title": "Merge pull request #3847 from zcash/dw/pool-migration-sapling-preparation",
         "date": "2026-12-28T09:32:51Z"
@@ -184,31 +209,6 @@
         "sha": "96863a0b292a9c94084b9af26393ceeda88adf51",
         "title": "Merge pull request #3846 from zcash/dw/pool-migration-preparation-limit",
         "date": "2026-12-28T09:04:14Z"
-      },
-      {
-        "sha": "ea7be6d11d8960acc02308389ac0c74d2889e805",
-        "title": "Merge pull request #3836 from zcash/dw/pool-migration-generic-store",
-        "date": "2026-12-28T08:55:34Z"
-      },
-      {
-        "sha": "e84e0143f0f8ad324ff7bdc9ad97400b7338cdeb",
-        "title": "zcash_pool_migration_memory: Refuse more Sapling notes than their leaves",
-        "date": "2026-12-24T19:36:37Z"
-      },
-      {
-        "sha": "f7fedab4213df513b350e8f2824568e21d2e30ab",
-        "title": "zcash_pool_migration: Clarify the documentation of the preparation limit",
-        "date": "2026-12-24T19:35:22Z"
-      },
-      {
-        "sha": "fab7ea4404cec8aa7ff0c1c848f704ce70b88934",
-        "title": "zcash_pool_migration: Keep only what the prover reads of each held note",
-        "date": "2026-12-24T19:35:20Z"
-      },
-      {
-        "sha": "56273da9bddbf80eda8129c7f9b44be1f2e04e73",
-        "title": "zcash_pool_migration: Copy a `SaplingProver` of any proving parameters",
-        "date": "2026-12-24T19:35:20Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -381,6 +381,16 @@
     ],
     "zcash/lightwalletd": [
       {
+        "sha": "3ca56d4f91ba5d6f8394ccfc8161144f095ed29f",
+        "title": "Merge pull request #670 from zcash/propose-deprecation",
+        "date": "2026-12-28T18:40:21Z"
+      },
+      {
+        "sha": "1b0bd2e131a009dcca4e57114fd6ee41217d9622",
+        "title": "[#669] Announce deprecation proposal for NU9",
+        "date": "2026-12-28T18:21:13Z"
+      },
+      {
         "sha": "f8914be9e49b19616eeec0be2099f569891ec44d",
         "title": "Merge pull request #667 from acxxcxx/fix/hash32-fromslice-error",
         "date": "2026-12-23T06:13:56Z"
@@ -409,16 +419,6 @@
         "sha": "c8085e553c282ce916f90516f5459a9d5e90fabe",
         "title": "Merge pull request #665 from ridloabelian/fix/bytestring-negative-length",
         "date": "2026-12-22T06:34:29Z"
-      },
-      {
-        "sha": "3b9c0de5b066c6a51d7745f73f8b63268e2acfe0",
-        "title": "parser/bytestring: guard against negative length in read and Skip",
-        "date": "2026-12-21T22:31:59Z"
-      },
-      {
-        "sha": "dbb06fbb66a2b17bfdddc87edd7357415a9d6ff2",
-        "title": "Merge pull request #661 from Kenbak/zakura-readme",
-        "date": "2026-12-21T18:28:13Z"
       }
     ],
     "zingolabs/zaino": [
@@ -717,47 +717,52 @@
     ],
     "ZecHub/zechub": [
       {
-        "sha": "253d5c94a3aae53d11981dae48d505ce188bbfde",
-        "title": "Merge pull request #3265 from bloxster/i18n/sync-9f5193c4d",
-        "date": "2026-12-28T10:06:09Z"
+        "sha": "03b05cd16409ce0540e109652cc816d37f7a3427",
+        "title": "Merge pull request #3273 from Adeolu05/guide/sapling-exit",
+        "date": "2026-12-28T22:08:18Z"
       },
       {
-        "sha": "0bac751c5086d79de4df8492cada3324dcd9b022",
-        "title": "i18n sync 6fbe53996 — auto-clean v2 cycle 2 (parallel x4)",
-        "date": "2026-12-28T10:02:11Z"
+        "sha": "898a48b9c23bd538e84f6941b3c55a8c0617a5b7",
+        "title": "Merge branch 'main' into guide/sapling-exit",
+        "date": "2026-12-28T21:37:41Z"
       },
       {
-        "sha": "6fbe5399693bf2adacde73d3b2664906379112ac",
-        "title": "i18n sync 9f5193c4d — auto-clean v2 cycle 2 (parallel x4)",
-        "date": "2026-12-28T09:58:11Z"
+        "sha": "22047dc218aa3b2572e089c91453f6903a8178c3",
+        "title": "Merge pull request #3277 from ZecHub/zksquirrel-patch-12",
+        "date": "2026-12-28T21:36:53Z"
       },
       {
-        "sha": "9f5193c4d859b3a5e24cee22405e6f5a1d504779",
-        "title": "Merge pull request #3264 from bloxster/translation/sync-run-20261228g",
-        "date": "2026-12-28T09:53:00Z"
+        "sha": "ef4dce83cf8bc753d9b84b5e197c89a0801a1e83",
+        "title": "Update Wallets.md feature list for wizard",
+        "date": "2026-12-28T21:28:29Z"
       },
       {
-        "sha": "fcccb265b58dc280b6dbde882eb1e659377a0bd9",
-        "title": "i18n: settle fa Non-Custodial_Exchanges wording flip-flop to upstream state",
-        "date": "2026-12-28T09:51:08Z"
+        "sha": "567669d21b1badb04ba67078d1b0badcba620a64",
+        "title": "Merge pull request #3276 from zksquirrel/fix/nu8-compatible-wallets-zallet-logo",
+        "date": "2026-12-28T20:36:53Z"
       },
       {
-        "sha": "14596a6074d5df5ef647048c7ada3d6b855f3799",
-        "title": "i18n sync 353a728e8 — auto-clean v2 cycle 1 (parallel x4)",
-        "date": "2026-12-28T09:43:11Z"
+        "sha": "82873ac8acd6f232f21186a2957d3f4ba24278be",
+        "title": "Update NU8 compatibility for eight wallets and Zallet logo",
+        "date": "2026-12-28T20:33:30Z"
       },
       {
-        "sha": "353a728e80953c2924219814e87e81ad4ac1e02e",
-        "title": "Merge pull request #3263 from bloxster/i18n/sync-ff82335a9",
-        "date": "2026-12-28T09:40:40Z"
+        "sha": "38e9401a16947caddb3c87f1d03b8c443f04037b",
+        "title": "Merge pull request #3275 from zksquirrel/fix/nu8-wallet-rating-order",
+        "date": "2026-12-28T19:52:58Z"
       },
       {
-        "sha": "36c103e3d0b192fc9ad7560b04b15e1fe52f9524",
-        "title": "i18n sync ff82335a9 — auto-clean v2 cycle 3 (parallel x4)",
-        "date": "2026-12-28T09:37:27Z"
+        "sha": "3fd7365ed322865345cbd034f110764bc5f5d0eb",
+        "title": "Update wallet compatibility metadata to NU8",
+        "date": "2026-12-28T19:48:30Z"
       }
     ],
     "zcash/zips": [
+      {
+        "sha": "9f89535baced6ffd668f709c62d2a11c70e02de5",
+        "title": "Merge pull request #1479 from zcash/zip-0318-nu7-spacing-convention",
+        "date": "2026-12-28T17:51:03Z"
+      },
       {
         "sha": "c7dcf4501fd02430dad61797230191fb44bd5ad8",
         "title": "Merge pull request #1620 from nuttycom/zip-2009-active",
@@ -791,11 +796,6 @@
       {
         "sha": "100f56caa02f18768fc3ea4576590ea3efbcfb0f",
         "title": "ZIP 2005: fix typo \"procotol\" -> \"protocol\"",
-        "date": "2026-12-23T13:22:46Z"
-      },
-      {
-        "sha": "fc4b6af8699ca040d825e4ccc06e14982403643e",
-        "title": "ZIP 324: fix typo \"many not know\" -> \"may not know\"",
         "date": "2026-12-23T13:22:46Z"
       }
     ],
