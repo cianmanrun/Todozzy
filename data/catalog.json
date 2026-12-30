@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T12:03:48.275121+00:00",
+  "checked": "2026-12-30T22:16:33.830263+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-30T04:47:47Z",
+      "updated": "2026-12-30T18:39:53Z",
       "issues": [
         {
           "num": 555,
@@ -49,8 +49,8 @@
         {
           "num": 2232,
           "title": "Beta.6: Check for any breaking database changes, and bump MIN_COMPATIBLE_ZALLET_VERSION if necessary",
-          "updated": "2026-12-16T11:58:57Z",
-          "comments": 1,
+          "updated": "2026-12-30T21:56:47Z",
+          "comments": 2,
           "labels": []
         },
         {
@@ -333,94 +333,94 @@
       "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-30T05:29:20Z",
+      "updated": "2026-12-30T21:49:04Z",
       "issues": [
         {
-          "num": 3817,
-          "title": "zcash_client_backend: Sapling Freeze Support",
-          "updated": "2026-12-30T11:42:16Z",
+          "num": 3767,
+          "title": "zcash_keys: Derive PQ incoming viewing keys and select receivers from ZIP 316 full viewing keys",
+          "updated": "2026-12-30T21:49:18Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3891,
+          "title": "zcash_keys, zcash_client_backend, zcash_client_sqlite: select the receivers of the default address by current height",
+          "updated": "2026-12-30T21:17:52Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3900,
+          "title": "zcash_client_sqlite: record each address that the wallet derives at a diversifier index",
+          "updated": "2026-12-30T21:09:25Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3840,
+          "title": "zcash_client_backend: let callers tell whether a proposal contains a canonical ZIP 318 crossing",
+          "updated": "2026-12-30T20:10:36Z",
           "comments": 2,
           "labels": []
         },
         {
-          "num": 3477,
-          "title": "Migrate Sapling funds to Ironwood through `zcash_pool_migration`",
-          "updated": "2026-12-30T11:34:20Z",
-          "comments": 4,
-          "labels": []
-        },
-        {
-          "num": 3339,
-          "title": "Proposal: cargo-fuzz targets for untrusted-input parsers (tx, PCZT, ZIP-321, note decryption)",
-          "updated": "2026-12-30T07:59:31Z",
+          "num": 3895,
+          "title": "zcash_client_backend: Let a caller propose a transfer that pays more than the ZIP 317 conventional fee",
+          "updated": "2026-12-30T19:53:22Z",
           "comments": 3,
+          "labels": [
+            "filed using AI"
+          ]
+        },
+        {
+          "num": 2380,
+          "title": "zcash_client_backend: expose APIs for custom ZIP 317 fees and transaction expiry deltas",
+          "updated": "2026-12-30T18:17:21Z",
+          "comments": 13,
           "labels": []
         },
         {
-          "num": 3767,
-          "title": "zcash_keys: Derive PQ incoming viewing keys and select receivers from ZIP 316 full viewing keys",
-          "updated": "2026-12-30T04:57:14Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3666,
-          "title": "zcash_keys: Encode ZIP 48 Revision 1 key batches and partial wallet policy exports",
-          "updated": "2026-12-30T02:41:42Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3884,
-          "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy in the UFVK of a wallet account",
-          "updated": "2026-12-30T02:32:08Z",
+          "num": 3894,
+          "title": "zcash_client_backend: Let a caller set the expiry height of the transactions built from a proposal",
+          "updated": "2026-12-30T18:17:12Z",
           "comments": 1,
           "labels": [
             "filed using AI"
           ]
         },
         {
-          "num": 3883,
-          "title": "zcash_keys, zcash_client_sqlite: default addresses of new accounts keep a Sapling receiver after NU8 (ZIP 219)",
-          "updated": "2026-12-30T02:19:25Z",
+          "num": 3888,
+          "title": "Saving a pool migration can undo a truncation that happened after it was read",
+          "updated": "2026-12-30T15:27:36Z",
           "comments": 1,
-          "labels": [
-            "filed using AI"
-          ]
-        },
-        {
-          "num": 3748,
-          "title": "zcash_client_sqlite: gap-limit unified addresses keep a Sapling receiver after NU8 (ZIP 219)",
-          "updated": "2026-12-30T02:19:22Z",
-          "comments": 3,
           "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3794,
-          "title": "zcash_client_sqlite: Reject conflicting coin data for an existing transparent outpoint",
-          "updated": "2026-12-30T06:00:56Z"
-        },
-        {
-          "num": 3887,
-          "title": "zcash_client_sqlite: Add `WalletMigrator::pending_migrations`",
-          "updated": "2026-12-30T05:29:25Z"
-        },
-        {
           "num": 3886,
           "title": "zcash_keys: Derive incoming viewing keys from post-quantum full viewing key items",
-          "updated": "2026-12-30T04:57:21Z"
+          "updated": "2026-12-30T21:49:17Z"
         },
         {
-          "num": 3885,
-          "title": "Agent guidelines: correct stale instructions and tag releases only after publication",
-          "updated": "2026-12-30T04:25:20Z"
+          "num": 1186,
+          "title": "Use mermaid for migrations graph",
+          "updated": "2026-12-30T21:45:40Z"
         },
         {
-          "num": 3877,
-          "title": "zcash_address: Encode ZIP 316 PQ full viewing key items and index mappings",
-          "updated": "2026-12-30T03:51:54Z"
+          "num": 3899,
+          "title": "zcash_client_backend: Add a design and a Lean model of wallet input selection",
+          "updated": "2026-12-30T21:24:44Z"
+        },
+        {
+          "num": 3896,
+          "title": "zcash_keys, zcash_client_backend, zcash_client_sqlite: Select the receivers of the default address by height",
+          "updated": "2026-12-30T21:17:52Z"
+        },
+        {
+          "num": 3897,
+          "title": "zcash_keys: Move the ZIP 273 keys to `keys::zip273`, and name them after ZIP 273",
+          "updated": "2026-12-30T20:44:37Z"
         }
       ]
     },
@@ -433,7 +433,7 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-30T08:54:57Z",
+      "updated": "2026-12-30T20:43:32Z",
       "issues": [
         {
           "num": 3251,
@@ -520,7 +520,12 @@
         {
           "num": 3473,
           "title": "Nym: a slowed link is stepped to the lesser of its 60 s rate and its last 15 s rate",
-          "updated": "2026-12-30T03:44:13Z"
+          "updated": "2026-12-30T20:43:45Z"
+        },
+        {
+          "num": 3498,
+          "title": "Nym: send rate left to nym, exits filtered by role, https requests replace failed exits",
+          "updated": "2026-12-30T20:43:34Z"
         },
         {
           "num": 3130,
@@ -536,11 +541,6 @@
           "num": 3133,
           "title": "feat(ffi)!: one error contract for the four ways to load a wallet",
           "updated": "2026-12-26T00:38:42Z"
-        },
-        {
-          "num": 3380,
-          "title": "test(zingolib): let the send assertions hold on a live chain",
-          "updated": "2026-12-26T00:23:07Z"
         }
       ]
     },
@@ -1132,7 +1132,7 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-30T11:29:56Z",
+      "updated": "2026-12-30T20:39:12Z",
       "issues": [
         {
           "num": 565,
@@ -1255,18 +1255,8 @@
       "forks": 46,
       "lang": "Rust",
       "license": "Apache-2.0",
-      "updated": "2026-12-30T05:29:23Z",
+      "updated": "2026-12-30T22:14:57Z",
       "issues": [
-        {
-          "num": 305,
-          "title": "Refuse to open a wallet database that has unapplied migrations, and name `wallet upgrade`",
-          "updated": "2026-12-30T05:29:40Z",
-          "comments": 1,
-          "labels": [
-            "enhancement",
-            "filed using AI"
-          ]
-        },
         {
           "num": 303,
           "title": "README: show how to get a file for inspect --previous-transaction",
@@ -1315,18 +1305,20 @@
           "updated": "2026-12-18T16:21:47Z",
           "comments": 1,
           "labels": []
+        },
+        {
+          "num": 292,
+          "title": "The camera scan of a hardware signer is hard to make work on Linux",
+          "updated": "2026-12-18T14:46:37Z",
+          "comments": 1,
+          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 306,
-          "title": "Refuse a wallet database that lacks a migration",
-          "updated": "2026-12-30T05:29:45Z"
-        },
-        {
           "num": 297,
           "title": "Show the coins of a threshold wallet in `wallet sync` and `wallet balance`",
-          "updated": "2026-12-30T04:51:18Z"
+          "updated": "2026-12-30T16:47:04Z"
         },
         {
           "num": 304,
@@ -1342,6 +1334,11 @@
           "num": 302,
           "title": "inspect: recognise Nano (XNO) addresses as a foreign token class",
           "updated": "2026-12-25T01:34:03Z"
+        },
+        {
+          "num": 288,
+          "title": "Explain PQ-only refusals and show PQ payments in proposals",
+          "updated": "2026-12-17T19:09:14Z"
         }
       ]
     },
@@ -1589,11 +1586,20 @@
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
       "stars": 115,
-      "forks": 427,
+      "forks": 425,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-30T07:16:35Z",
       "issues": [
+        {
+          "num": 3152,
+          "title": "Chain freshness dashboard",
+          "updated": "2026-12-30T15:34:42Z",
+          "comments": 0,
+          "labels": [
+            "chain-freshness"
+          ]
+        },
         {
           "num": 1889,
           "title": "🌐 Translation staleness dashboard",
@@ -1609,15 +1615,6 @@
           "updated": "2026-12-29T17:58:44Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 3152,
-          "title": "Chain freshness dashboard",
-          "updated": "2026-12-29T15:57:11Z",
-          "comments": 0,
-          "labels": [
-            "chain-freshness"
-          ]
         },
         {
           "num": 3241,
@@ -1652,29 +1649,29 @@
       ],
       "prs": [
         {
-          "num": 3290,
-          "title": "Crosslink Feature Net guide: update the steps to version 23 (RPC password, slash rule, seed folder, mining switch)",
-          "updated": "2026-12-30T11:57:22Z"
-        },
-        {
-          "num": 3280,
-          "title": "Zaino, RPC and NixOS pages: say which pinned versions predate NU8",
-          "updated": "2026-12-30T08:54:24Z"
-        },
-        {
-          "num": 3240,
-          "title": "Fix the zcashd to Zallet migration steps, the first setup commands, and outdated Zallet statements",
-          "updated": "2026-12-30T04:59:50Z"
-        },
-        {
-          "num": 3239,
-          "title": "Viewing key export, BTCPay and Recovering Funds guides: use wallet versions that work since NU8",
-          "updated": "2026-12-30T04:59:48Z"
-        },
-        {
           "num": 3188,
           "title": "Four pages still say Zcash Community Grants gets 8% of the block reward (it ended at NU8)",
-          "updated": "2026-12-30T04:48:20Z"
+          "updated": "2026-12-30T21:55:32Z"
+        },
+        {
+          "num": 3294,
+          "title": "docs(guides): point expired zavax-oracle.red.dev link to existing archive snapshot",
+          "updated": "2026-12-30T20:41:51Z"
+        },
+        {
+          "num": 3293,
+          "title": "docs(zap1): update moved live API URL from pay.frontiercompute.io (503) to api.frontiercompute.cash",
+          "updated": "2026-12-30T20:41:46Z"
+        },
+        {
+          "num": 3292,
+          "title": "i18n(de): translate Using_Zcash/Wallets.md (last non-archive German gap)",
+          "updated": "2026-12-30T20:07:32Z"
+        },
+        {
+          "num": 3286,
+          "title": "ci: wire omitted test suites and harden revalidation",
+          "updated": "2026-12-30T14:36:41Z"
         }
       ]
     },
@@ -1752,9 +1749,19 @@
       ],
       "prs": [
         {
+          "num": 1605,
+          "title": "Draft ZIP: Opaque Output Payloads for Ironwood",
+          "updated": "2026-12-30T17:20:09Z"
+        },
+        {
+          "num": 1439,
+          "title": "Add draft ZIP: Coinholder Grants for Ecosystem Work",
+          "updated": "2026-12-30T13:53:23Z"
+        },
+        {
           "num": 1438,
           "title": "Add ZIP draft: ZEC Vaults for Dollar-Denominated Debt",
-          "updated": "2026-12-30T11:18:18Z"
+          "updated": "2026-12-30T12:13:09Z"
         },
         {
           "num": 1634,
@@ -1765,16 +1772,6 @@
           "num": 1633,
           "title": "Draft: Light Client Protocol v2",
           "updated": "2026-12-30T01:13:34Z"
-        },
-        {
-          "num": 1605,
-          "title": "Draft ZIP: Opaque Action Payloads for Ironwood",
-          "updated": "2026-12-29T22:49:24Z"
-        },
-        {
-          "num": 1202,
-          "title": "[ZIP 307] Update out-of-date light client protocol definition.",
-          "updated": "2026-12-29T21:25:05Z"
         }
       ]
     },
@@ -1879,7 +1876,7 @@
       "owner": 16122764,
       "desc": "The canonical source of truth for the Zcash light wallet GRPC interface and associated protobuf definitions.",
       "stars": 2,
-      "forks": 10,
+      "forks": 11,
       "lang": null,
       "license": "MIT",
       "updated": "2026-12-15T04:31:42Z",
@@ -1977,7 +1974,7 @@
       "forks": 94,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-30T03:10:36Z",
+      "updated": "2026-12-30T17:55:02Z",
       "issues": [
         {
           "num": 619,
@@ -2044,6 +2041,11 @@
       ],
       "prs": [
         {
+          "num": 614,
+          "title": "Prove soundness and completeness of the Action circuits, in Lean",
+          "updated": "2026-12-30T17:55:04Z"
+        },
+        {
           "num": 622,
           "title": "SaplingRecovery circuit",
           "updated": "2026-12-30T03:16:09Z"
@@ -2052,11 +2054,6 @@
           "num": 621,
           "title": "OrchardRecovery circuit",
           "updated": "2026-12-30T03:16:08Z"
-        },
-        {
-          "num": 614,
-          "title": "Prove soundness and completeness of the Action circuits, in Lean",
-          "updated": "2026-12-29T05:45:00Z"
         },
         {
           "num": 616,
@@ -2548,7 +2545,7 @@
       "owner": 26173891,
       "desc": "Rust implementation of FROST (Flexible Round-Optimised Schnorr Threshold signatures) by the Zcash Foundation",
       "stars": 285,
-      "forks": 99,
+      "forks": 98,
       "lang": "Rust",
       "license": "NOASSERTION",
       "updated": "2026-12-24T18:11:59Z",
