@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T12:33:30.872296+00:00",
+  "checked": "2026-12-31T22:00:15.366745+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-31T03:58:55Z",
+      "updated": "2026-12-31T18:56:15Z",
       "issues": [
         {
           "num": 555,
@@ -28,6 +28,21 @@
         }
       ],
       "prs": [
+        {
+          "num": 564,
+          "title": "feat(native): open a wallet whose server does not answer",
+          "updated": "2026-12-31T18:56:16Z"
+        },
+        {
+          "num": 563,
+          "title": "refactor(native): match the mobile ffi's send surface",
+          "updated": "2026-12-31T16:08:59Z"
+        },
+        {
+          "num": 562,
+          "title": "Reject native failures with the mobile binding's typed errors",
+          "updated": "2026-12-31T15:30:47Z"
+        },
         {
           "num": 561,
           "title": "Align the native crate's internals with the mobile binding",
@@ -338,8 +353,31 @@
       "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-31T11:24:39Z",
+      "updated": "2026-12-31T16:35:36Z",
       "issues": [
+        {
+          "num": 3894,
+          "title": "zcash_client_backend: Let a caller set the expiry height of the transactions built from a proposal",
+          "updated": "2026-12-31T21:43:50Z",
+          "comments": 1,
+          "labels": [
+            "filed using AI"
+          ]
+        },
+        {
+          "num": 3902,
+          "title": "zcash_protocol: Add the closure state of each shielded value pool",
+          "updated": "2026-12-31T21:32:32Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3437,
+          "title": "Support NU9 Ironwood payments in wallet libraries",
+          "updated": "2026-12-31T17:09:31Z",
+          "comments": 2,
+          "labels": []
+        },
         {
           "num": 3909,
           "title": "zcash_protocol: `testing::arb_protocol` never yields Ironwood",
@@ -369,59 +407,38 @@
           "labels": []
         },
         {
-          "num": 3902,
-          "title": "zcash_protocol: Add the closure state of each shielded value pool",
-          "updated": "2026-12-31T02:57:21Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
           "num": 2952,
           "title": "zcash_client_backend: opt-in multi-transaction proposals for spends that exceed the transaction size bound",
           "updated": "2026-12-31T02:47:57Z",
           "comments": 5,
           "labels": []
-        },
-        {
-          "num": 3904,
-          "title": "zcash_primitives: Add the relay dust threshold of a transparent output",
-          "updated": "2026-12-31T01:48:28Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3903,
-          "title": "zcash_primitives: Add the floor of a logical action and of a transparent input to `FeeRule`",
-          "updated": "2026-12-31T01:27:22Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3913,
-          "title": "zcash_client_backend: Give the Lean model the rule of the first stage of closure",
-          "updated": "2026-12-31T11:24:59Z"
+          "num": 3915,
+          "title": "zcash_primitives: Check the ZIP 203 expiry height bound for every transaction version",
+          "updated": "2026-12-31T21:43:49Z"
+        },
+        {
+          "num": 3906,
+          "title": "zcash_protocol: Add the closure state of each shielded value pool",
+          "updated": "2026-12-31T21:33:28Z"
         },
         {
           "num": 3783,
           "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy as a wallet account",
-          "updated": "2026-12-31T11:07:49Z"
+          "updated": "2026-12-31T19:43:24Z"
         },
         {
           "num": 1441,
           "title": "Report proposal errors earlier and more precisely where possible",
-          "updated": "2026-12-31T10:41:12Z"
+          "updated": "2026-12-31T16:53:21Z"
         },
         {
-          "num": 3795,
-          "title": "zcash_client_sqlite: Check WIF spending keys of uncompressed ZeWIF transparent entries",
-          "updated": "2026-12-31T09:38:55Z"
-        },
-        {
-          "num": 3899,
-          "title": "zcash_client_backend: Add a design and a Lean model of wallet input selection",
-          "updated": "2026-12-31T08:03:53Z"
+          "num": 3794,
+          "title": "zcash_client_sqlite: Reject conflicting coin data for an existing transparent outpoint",
+          "updated": "2026-12-31T14:40:02Z"
         }
       ]
     },
@@ -434,8 +451,15 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-31T08:58:08Z",
+      "updated": "2026-12-31T21:40:07Z",
       "issues": [
+        {
+          "num": 3499,
+          "title": "ffi: gaps found comparing it with zingo-pc's native crate",
+          "updated": "2026-12-31T15:57:49Z",
+          "comments": 0,
+          "labels": []
+        },
         {
           "num": 3251,
           "title": "ffi: uninitialized-client tests race the tests that store a client",
@@ -503,25 +527,13 @@
             "follow-up",
             "triage"
           ]
-        },
-        {
-          "num": 3477,
-          "title": "pepper-sync: sync holds the whole engine in one function",
-          "updated": "2026-12-24T00:57:10Z",
-          "comments": 0,
-          "labels": [
-            "enhancement",
-            "sync",
-            "follow-up",
-            "triage"
-          ]
         }
       ],
       "prs": [
         {
           "num": 3498,
-          "title": "Nym: exits filtered by role, failed exits replaced, send rate left to nym with one ping-driven slow rate",
-          "updated": "2026-12-31T01:04:53Z"
+          "title": "Nym: exit reliability & send rate improvements",
+          "updated": "2026-12-31T21:40:09Z"
         },
         {
           "num": 3473,
@@ -831,6 +843,16 @@
       ],
       "prs": [
         {
+          "num": 12936,
+          "title": "feat(state,consensus)!: store a verified header chain ahead of the block bodies",
+          "updated": "2026-12-31T20:40:03Z"
+        },
+        {
+          "num": 12968,
+          "title": "feat(zebrad): list unset config options as comments in `zebrad generate`",
+          "updated": "2026-12-31T14:40:03Z"
+        },
+        {
           "num": 12967,
           "title": "fix(network): do not warn on batched ban-threshold misbehavior scores",
           "updated": "2026-12-31T09:38:57Z"
@@ -844,16 +866,6 @@
           "num": 12678,
           "title": "feat(state)!: add a ChainTips read request for the best and side chain tips",
           "updated": "2026-12-27T07:25:57Z"
-        },
-        {
-          "num": 12968,
-          "title": "feat(zebrad): list unset config options as comments in `zebrad generate`",
-          "updated": "2026-12-26T23:22:38Z"
-        },
-        {
-          "num": 12944,
-          "title": "ci(release): keep release candidates as pre-releases",
-          "updated": "2026-12-26T21:36:21Z"
         }
       ]
     },
@@ -1133,7 +1145,7 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-31T11:47:38Z",
+      "updated": "2026-12-31T21:20:24Z",
       "issues": [
         {
           "num": 568,
@@ -1357,8 +1369,8 @@
         {
           "num": 170,
           "title": "Add ZIP 48 policy and ZIP 316 PQ viewing key interoperability vectors",
-          "updated": "2026-12-31T03:47:57Z",
-          "comments": 3,
+          "updated": "2026-12-31T20:07:37Z",
+          "comments": 4,
           "labels": []
         },
         {
@@ -1414,8 +1426,8 @@
       "prs": [
         {
           "num": 172,
-          "title": "Add ZIP 48 Revision 1 key and key batch (Z48B) vectors",
-          "updated": "2026-12-31T03:47:55Z"
+          "title": "Add ZIP 48 Revision 1 vectors: keys, key batches, wallet policies and refused encodings",
+          "updated": "2026-12-31T20:07:36Z"
         },
         {
           "num": 166,
@@ -1586,8 +1598,8 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 117,
-      "forks": 427,
+      "stars": 120,
+      "forks": 428,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-30T07:16:35Z",
@@ -1595,7 +1607,7 @@
         {
           "num": 3152,
           "title": "Chain freshness dashboard",
-          "updated": "2026-12-30T15:34:42Z",
+          "updated": "2026-12-31T15:42:56Z",
           "comments": 0,
           "labels": [
             "chain-freshness"
@@ -1650,29 +1662,29 @@
       ],
       "prs": [
         {
-          "num": 3295,
-          "title": "Add Crypto Dispensers to Centralized Swap Platforms",
-          "updated": "2026-12-31T04:18:02Z"
+          "num": 3280,
+          "title": "Zaino, RPC and NixOS pages: say which pinned versions predate NU8",
+          "updated": "2026-12-31T15:59:36Z"
         },
         {
-          "num": 3188,
-          "title": "Four pages still say Zcash Community Grants gets 8% of the block reward (it ended at NU8)",
-          "updated": "2026-12-30T21:55:32Z"
+          "num": 3197,
+          "title": "Node guides: Zebra 8.0.1 for NU8, Zallet beta.6 setup on the Pi 4, binstall signature check",
+          "updated": "2026-12-31T15:59:03Z"
         },
         {
-          "num": 3294,
-          "title": "docs(guides): point expired zavax-oracle.red.dev link to existing archive snapshot",
-          "updated": "2026-12-30T20:41:51Z"
+          "num": 3203,
+          "title": "Zallet memos: port the Magic-Wormhole demo, say that memos must be hex, and fix the Shielded Newsletter setup",
+          "updated": "2026-12-31T15:58:41Z"
         },
         {
-          "num": 3293,
-          "title": "docs(zap1): update moved live API URL from pay.frontiercompute.io (503) to api.frontiercompute.cash",
-          "updated": "2026-12-30T20:41:46Z"
+          "num": 3198,
+          "title": "Verifying Zcash Releases: re-run the examples on Zebra v8.0.1 and Zallet v0.1.0-beta.6",
+          "updated": "2026-12-31T15:58:16Z"
         },
         {
-          "num": 3292,
-          "title": "i18n(de): translate Using_Zcash/Wallets.md (last non-archive German gap)",
-          "updated": "2026-12-30T20:07:32Z"
+          "num": 3240,
+          "title": "Fix the zcashd to Zallet migration steps, the first setup commands, and outdated Zallet statements",
+          "updated": "2026-12-31T15:28:40Z"
         }
       ]
     },
@@ -2349,14 +2361,14 @@
       ],
       "prs": [
         {
+          "num": 261,
+          "title": "builder: Allow a transactional bundle with spends and no outputs",
+          "updated": "2026-12-31T21:36:49Z"
+        },
+        {
           "num": 263,
           "title": "builder: Keep the value balance unchanged when a spend or an output is refused",
           "updated": "2026-12-31T07:01:56Z"
-        },
-        {
-          "num": 261,
-          "title": "builder: Allow a transactional bundle with spends and no outputs",
-          "updated": "2026-12-31T04:50:32Z"
         },
         {
           "num": 204,
@@ -2549,6 +2561,13 @@
       "updated": "2026-12-24T18:11:59Z",
       "issues": [
         {
+          "num": 1114,
+          "title": "frost-ed25519 and frost-ristretto255 3.0.0 pin curve25519-dalek `=4.1.3`, so the fix for RUSTSEC-2026-0620 cannot be selected",
+          "updated": "2026-12-31T20:03:35Z",
+          "comments": 0,
+          "labels": []
+        },
+        {
           "num": 1094,
           "title": "Rerandomized FROST for Zcash: no public API accepts a transaction-supplied randomizer, and FVK derivation under Ironwood",
           "updated": "2026-12-20T03:22:52Z",
@@ -2598,16 +2617,14 @@
           "updated": "2026-10-24T13:10:31Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 1082,
-          "title": "Add threshold key resharing - changing `n of m` to `n+1 of m+1` and keep group public key unchanged",
-          "updated": "2026-10-04T17:53:56Z",
-          "comments": 14,
-          "labels": []
         }
       ],
       "prs": [
+        {
+          "num": 1107,
+          "title": "fix(core): reject trailing bytes in deserialize",
+          "updated": "2026-12-31T20:37:14Z"
+        },
         {
           "num": 1111,
           "title": "fix(core): wipe Nonce and SerializableScalar with a volatile write",
@@ -2622,11 +2639,6 @@
           "num": 1108,
           "title": "docs: repair share messages need a confidential channel (closes #1066)",
           "updated": "2026-11-17T10:42:17Z"
-        },
-        {
-          "num": 1107,
-          "title": "fix(core): reject trailing bytes in deserialize",
-          "updated": "2026-11-09T11:27:07Z"
         },
         {
           "num": 1106,

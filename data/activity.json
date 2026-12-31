@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T12:33:33.939800+00:00",
+  "checked": "2026-12-31T22:00:18.159308+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -171,44 +171,44 @@
     ],
     "zcash/librustzcash": [
       {
-        "sha": "c10877be9917a84733746c315507bb23fe33157e",
-        "title": "Merge pull request #3896 from zcash/default-address-by-height",
-        "date": "2026-12-31T02:32:20Z"
+        "sha": "756bafa70392a26479c97a12e52653507aca3e9a",
+        "title": "Merge pull request #3914 from zcash/release/zcash_client_sqlite-0.25.0-pre.0",
+        "date": "2026-12-31T16:34:37Z"
       },
       {
-        "sha": "f9a0b2ce6c8f33d3292e93c5aa66f09d226eaad3",
-        "title": "zcash_client_sqlite: Record the addresses of an account when its key gains an item",
-        "date": "2026-12-31T00:49:57Z"
+        "sha": "2596e7210eb2f01c7261758fe161750c6459076b",
+        "title": "Release zcash_client_sqlite version 0.25.0-pre.0",
+        "date": "2026-12-31T15:42:27Z"
       },
       {
-        "sha": "7c3a8d7bc13ba355e3658935741a2d0290d41964",
-        "title": "zcash_client_backend, zcash_client_sqlite: Return account addresses by block height",
-        "date": "2026-12-31T00:49:57Z"
+        "sha": "1f62a33735d90806bd5b1d514d819f55993c7bcc",
+        "title": "Release zcash_pool_migration version 0.4.0-pre.0",
+        "date": "2026-12-31T15:42:13Z"
       },
       {
-        "sha": "cce881e83ccc560903c5fe17e5958b8b73e37fdb",
-        "title": "zcash_keys: Select the default address of a key by block height",
-        "date": "2026-12-31T00:49:57Z"
+        "sha": "c9001a8581bf8beb24406188539ec6021791aed7",
+        "title": "Release zcash_client_backend version 0.27.0-pre.0",
+        "date": "2026-12-31T15:41:58Z"
       },
       {
-        "sha": "f50034b452acbaafe370a7537a9614969ca9f4de",
-        "title": "Merge pull request #3886 from zcash/pq-uivk-derivation",
-        "date": "2026-12-31T00:49:53Z"
+        "sha": "3af57cf0ade9669251019f29ea9f150fc3b453c4",
+        "title": "Release pczt version 0.12.0-pre.0",
+        "date": "2026-12-31T15:41:39Z"
       },
       {
-        "sha": "e856f0a7ba12037e72a3a61aceff93e05639a2dd",
-        "title": "zcash_keys: Derive incoming viewing keys from post-quantum full viewing key items",
-        "date": "2026-12-31T00:12:37Z"
+        "sha": "6f6aaf51606a80fdda9362be15fd6adccd37973c",
+        "title": "Release zcash_keys version 0.19.0-pre.0",
+        "date": "2026-12-31T15:41:18Z"
       },
       {
-        "sha": "3bbc7bf0b13b8ed18cd765cde365bb04b2fd704c",
-        "title": "Merge pull request #3897 from zcash/zip273-key-names",
-        "date": "2026-12-30T23:16:49Z"
+        "sha": "0adbc0ce8ca6e34387fa3a655594985f48fd32cd",
+        "title": "Release zcash_primitives version 0.33.0-pre.0",
+        "date": "2026-12-31T15:40:57Z"
       },
       {
-        "sha": "1999fe4198343f9c5eb06ad443e96bcf33851fe2",
-        "title": "zcash_keys: Move the ZIP 273 keys to `keys::zip273`, and name them after ZIP 273",
-        "date": "2026-12-30T20:15:55Z"
+        "sha": "77d200b3e4e4350e69b5cbf0d9c60fdc1036d4c3",
+        "title": "Release zcash_transparent version 0.13.2",
+        "date": "2026-12-31T15:40:35Z"
       }
     ],
     "zingolabs/zingolib": [
