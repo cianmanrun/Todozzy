@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30T22:16:33.830263+00:00",
+  "checked": "2026-12-31T12:33:30.872296+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-30T18:39:53Z",
+      "updated": "2026-12-31T03:58:55Z",
       "issues": [
         {
           "num": 555,
@@ -28,6 +28,11 @@
         }
       ],
       "prs": [
+        {
+          "num": 561,
+          "title": "Align the native crate's internals with the mobile binding",
+          "updated": "2026-12-31T03:59:08Z"
+        },
         {
           "num": 538,
           "title": "feat: Zcash.me profiles and ZNS names for recipients",
@@ -333,94 +338,90 @@
       "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-30T21:49:04Z",
+      "updated": "2026-12-31T11:24:39Z",
       "issues": [
         {
-          "num": 3767,
-          "title": "zcash_keys: Derive PQ incoming viewing keys and select receivers from ZIP 316 full viewing keys",
-          "updated": "2026-12-30T21:49:18Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3891,
-          "title": "zcash_keys, zcash_client_backend, zcash_client_sqlite: select the receivers of the default address by current height",
-          "updated": "2026-12-30T21:17:52Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3900,
-          "title": "zcash_client_sqlite: record each address that the wallet derives at a diversifier index",
-          "updated": "2026-12-30T21:09:25Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3840,
-          "title": "zcash_client_backend: let callers tell whether a proposal contains a canonical ZIP 318 crossing",
-          "updated": "2026-12-30T20:10:36Z",
+          "num": 3909,
+          "title": "zcash_protocol: `testing::arb_protocol` never yields Ironwood",
+          "updated": "2026-12-31T10:42:36Z",
           "comments": 2,
           "labels": []
         },
         {
-          "num": 3895,
-          "title": "zcash_client_backend: Let a caller propose a transfer that pays more than the ZIP 317 conventional fee",
-          "updated": "2026-12-30T19:53:22Z",
-          "comments": 3,
-          "labels": [
-            "filed using AI"
-          ]
-        },
-        {
-          "num": 2380,
-          "title": "zcash_client_backend: expose APIs for custom ZIP 317 fees and transaction expiry deltas",
-          "updated": "2026-12-30T18:17:21Z",
-          "comments": 13,
+          "num": 3911,
+          "title": "zcash_primitives: Build shielded bundles without outputs where the closure state of a value pool requires it",
+          "updated": "2026-12-31T04:24:07Z",
+          "comments": 1,
           "labels": []
         },
         {
-          "num": 3894,
-          "title": "zcash_client_backend: Let a caller set the expiry height of the transactions built from a proposal",
-          "updated": "2026-12-30T18:17:12Z",
+          "num": 3910,
+          "title": "zcash_client_sqlite: a note that fails the confirmations rule counts toward the target of note selection",
+          "updated": "2026-12-31T03:16:23Z",
           "comments": 1,
-          "labels": [
-            "filed using AI"
-          ]
+          "labels": []
         },
         {
-          "num": 3888,
-          "title": "Saving a pool migration can undo a truncation that happened after it was read",
-          "updated": "2026-12-30T15:27:36Z",
+          "num": 3908,
+          "title": "Links to sections of ZIPs name anchors that the published ZIPs do not have",
+          "updated": "2026-12-31T03:16:21Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3902,
+          "title": "zcash_protocol: Add the closure state of each shielded value pool",
+          "updated": "2026-12-31T02:57:21Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 2952,
+          "title": "zcash_client_backend: opt-in multi-transaction proposals for spends that exceed the transaction size bound",
+          "updated": "2026-12-31T02:47:57Z",
+          "comments": 5,
+          "labels": []
+        },
+        {
+          "num": 3904,
+          "title": "zcash_primitives: Add the relay dust threshold of a transparent output",
+          "updated": "2026-12-31T01:48:28Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3903,
+          "title": "zcash_primitives: Add the floor of a logical action and of a transparent input to `FeeRule`",
+          "updated": "2026-12-31T01:27:22Z",
           "comments": 1,
           "labels": []
         }
       ],
       "prs": [
         {
-          "num": 3886,
-          "title": "zcash_keys: Derive incoming viewing keys from post-quantum full viewing key items",
-          "updated": "2026-12-30T21:49:17Z"
+          "num": 3913,
+          "title": "zcash_client_backend: Give the Lean model the rule of the first stage of closure",
+          "updated": "2026-12-31T11:24:59Z"
         },
         {
-          "num": 1186,
-          "title": "Use mermaid for migrations graph",
-          "updated": "2026-12-30T21:45:40Z"
+          "num": 3783,
+          "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy as a wallet account",
+          "updated": "2026-12-31T11:07:49Z"
+        },
+        {
+          "num": 1441,
+          "title": "Report proposal errors earlier and more precisely where possible",
+          "updated": "2026-12-31T10:41:12Z"
+        },
+        {
+          "num": 3795,
+          "title": "zcash_client_sqlite: Check WIF spending keys of uncompressed ZeWIF transparent entries",
+          "updated": "2026-12-31T09:38:55Z"
         },
         {
           "num": 3899,
           "title": "zcash_client_backend: Add a design and a Lean model of wallet input selection",
-          "updated": "2026-12-30T21:24:44Z"
-        },
-        {
-          "num": 3896,
-          "title": "zcash_keys, zcash_client_backend, zcash_client_sqlite: Select the receivers of the default address by height",
-          "updated": "2026-12-30T21:17:52Z"
-        },
-        {
-          "num": 3897,
-          "title": "zcash_keys: Move the ZIP 273 keys to `keys::zip273`, and name them after ZIP 273",
-          "updated": "2026-12-30T20:44:37Z"
+          "updated": "2026-12-31T08:03:53Z"
         }
       ]
     },
@@ -433,7 +434,7 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2026-12-30T20:43:32Z",
+      "updated": "2026-12-31T08:58:08Z",
       "issues": [
         {
           "num": 3251,
@@ -518,14 +519,14 @@
       ],
       "prs": [
         {
+          "num": 3498,
+          "title": "Nym: exits filtered by role, failed exits replaced, send rate left to nym with one ping-driven slow rate",
+          "updated": "2026-12-31T01:04:53Z"
+        },
+        {
           "num": 3473,
           "title": "Nym: a slowed link is stepped to the lesser of its 60 s rate and its last 15 s rate",
           "updated": "2026-12-30T20:43:45Z"
-        },
-        {
-          "num": 3498,
-          "title": "Nym: send rate left to nym, exits filtered by role, https requests replace failed exits",
-          "updated": "2026-12-30T20:43:34Z"
         },
         {
           "num": 3130,
@@ -830,9 +831,14 @@
       ],
       "prs": [
         {
+          "num": 12967,
+          "title": "fix(network): do not warn on batched ban-threshold misbehavior scores",
+          "updated": "2026-12-31T09:38:57Z"
+        },
+        {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
-          "updated": "2026-12-30T05:47:24Z"
+          "updated": "2026-12-31T05:47:13Z"
         },
         {
           "num": 12678,
@@ -848,11 +854,6 @@
           "num": 12944,
           "title": "ci(release): keep release candidates as pre-releases",
           "updated": "2026-12-26T21:36:21Z"
-        },
-        {
-          "num": 12909,
-          "title": "fix(log): hash peer IPs in logs, and stop leaking them in mempool spans",
-          "updated": "2026-12-26T21:36:20Z"
         }
       ]
     },
@@ -1132,8 +1133,38 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2026-12-30T20:39:12Z",
+      "updated": "2026-12-31T11:47:38Z",
       "issues": [
+        {
+          "num": 568,
+          "title": "Wallet: a second Unstake, Withdraw or Retarget click replaces the first one if it hasn't been sent yet, without an error",
+          "updated": "2026-12-31T09:23:26Z",
+          "comments": 1,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:medium"
+          ]
+        },
+        {
+          "num": 567,
+          "title": "Wallet hashes its whole note tree again each time new blocks arrive: slow restore after a restart, sends and stakes take minutes",
+          "updated": "2026-12-31T06:15:55Z",
+          "comments": 1,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:high"
+          ]
+        },
+        {
+          "num": 534,
+          "title": "Node wallet takes 2-3 minutes per send and takes in new blocks 1-3 blocks late",
+          "updated": "2026-12-31T06:14:55Z",
+          "comments": 2,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:medium"
+          ]
+        },
         {
           "num": 565,
           "title": "GUI: Edit Stake offers Unstake on a bond that is still inside the action delay",
@@ -1186,36 +1217,6 @@
             "area: Wallet",
             "bot-prio:low"
           ]
-        },
-        {
-          "num": 509,
-          "title": "Test format: a state or mempool expectation under SHOULD_FAIL passes when the node never answers",
-          "updated": "2026-12-27T00:18:50Z",
-          "comments": 2,
-          "labels": [
-            "area: Testing",
-            "bot-prio:medium"
-          ]
-        },
-        {
-          "num": 470,
-          "title": "v20: lightwallet_server logs an ERROR at every start on a host without IPv6, then serves fine on 127.0.0.1",
-          "updated": "2026-12-26T19:50:10Z",
-          "comments": 2,
-          "labels": [
-            "area: Wallet",
-            "bot-prio:low"
-          ]
-        },
-        {
-          "num": 505,
-          "title": "Tests: the diagram scene test rewrites three tracked files on every run",
-          "updated": "2026-12-26T19:50:07Z",
-          "comments": 2,
-          "labels": [
-            "area: Testing",
-            "bot-prio:medium"
-          ]
         }
       ],
       "prs": [
@@ -1255,8 +1256,15 @@
       "forks": 46,
       "lang": "Rust",
       "license": "Apache-2.0",
-      "updated": "2026-12-30T22:14:57Z",
+      "updated": "2026-12-31T00:30:43Z",
       "issues": [
+        {
+          "num": 295,
+          "title": "Use librustzcash threshold accounts for Bonsai policy registration, sync and balances",
+          "updated": "2026-12-30T23:33:55Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 303,
           "title": "README: show how to get a file for inspect --previous-transaction",
@@ -1286,13 +1294,6 @@
           "labels": []
         },
         {
-          "num": 295,
-          "title": "Use librustzcash threshold accounts for Bonsai policy registration, sync and balances",
-          "updated": "2026-12-19T12:44:22Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
           "num": 296,
           "title": "Migrate Bonsai multisig policy exchange and acceptance to the ZIP 48 identifier and range encodings",
           "updated": "2026-12-19T00:16:44Z",
@@ -1318,7 +1319,7 @@
         {
           "num": 297,
           "title": "Show the coins of a threshold wallet in `wallet sync` and `wallet balance`",
-          "updated": "2026-12-30T16:47:04Z"
+          "updated": "2026-12-31T00:30:44Z"
         },
         {
           "num": 304,
@@ -1354,16 +1355,16 @@
       "updated": "2026-12-27T14:50:23Z",
       "issues": [
         {
-          "num": 146,
-          "title": "Publish shared NU8 conformance vectors",
-          "updated": "2026-12-30T06:10:41Z",
-          "comments": 2,
+          "num": 170,
+          "title": "Add ZIP 48 policy and ZIP 316 PQ viewing key interoperability vectors",
+          "updated": "2026-12-31T03:47:57Z",
+          "comments": 3,
           "labels": []
         },
         {
-          "num": 170,
-          "title": "Add ZIP 48 policy and ZIP 316 PQ viewing key interoperability vectors",
-          "updated": "2026-12-21T03:38:10Z",
+          "num": 146,
+          "title": "Publish shared NU8 conformance vectors",
+          "updated": "2026-12-30T06:10:41Z",
           "comments": 2,
           "labels": []
         },
@@ -1412,6 +1413,16 @@
       ],
       "prs": [
         {
+          "num": 172,
+          "title": "Add ZIP 48 Revision 1 key and key batch (Z48B) vectors",
+          "updated": "2026-12-31T03:47:55Z"
+        },
+        {
+          "num": 166,
+          "title": "Add negative PQ transaction and script vectors for ZIPs 248 and 273",
+          "updated": "2026-12-31T01:38:29Z"
+        },
+        {
           "num": 171,
           "title": "zip_0320_invalid: label the texregtest case as a Regtest address given to a Mainnet Consumer",
           "updated": "2026-12-28T05:48:39Z"
@@ -1422,19 +1433,9 @@
           "updated": "2026-12-25T01:38:29Z"
         },
         {
-          "num": 166,
-          "title": "Add negative PQ transaction and script vectors for ZIPs 248 and 273",
-          "updated": "2026-12-19T07:05:04Z"
-        },
-        {
           "num": 168,
           "title": "Check ZIP 333 keys against Bonsai in CI",
           "updated": "2026-12-14T17:49:55Z"
-        },
-        {
-          "num": 136,
-          "title": "Add test vectors for FROST member backup strings",
-          "updated": "2026-12-13T11:56:36Z"
         }
       ]
     },
@@ -1585,8 +1586,8 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 115,
-      "forks": 425,
+      "stars": 117,
+      "forks": 427,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-30T07:16:35Z",
@@ -1649,6 +1650,11 @@
       ],
       "prs": [
         {
+          "num": 3295,
+          "title": "Add Crypto Dispensers to Centralized Swap Platforms",
+          "updated": "2026-12-31T04:18:02Z"
+        },
+        {
           "num": 3188,
           "title": "Four pages still say Zcash Community Grants gets 8% of the block reward (it ended at NU8)",
           "updated": "2026-12-30T21:55:32Z"
@@ -1667,11 +1673,6 @@
           "num": 3292,
           "title": "i18n(de): translate Using_Zcash/Wallets.md (last non-archive German gap)",
           "updated": "2026-12-30T20:07:32Z"
-        },
-        {
-          "num": 3286,
-          "title": "ci: wire omitted test suites and harden revalidation",
-          "updated": "2026-12-30T14:36:41Z"
         }
       ]
     },
@@ -1751,7 +1752,7 @@
         {
           "num": 1605,
           "title": "Draft ZIP: Opaque Output Payloads for Ironwood",
-          "updated": "2026-12-30T17:20:09Z"
+          "updated": "2026-12-31T01:47:29Z"
         },
         {
           "num": 1439,
@@ -2076,7 +2077,7 @@
       "forks": 627,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-29T03:46:22Z",
+      "updated": "2026-12-31T10:21:54Z",
       "issues": [
         {
           "num": 1022,
@@ -2141,29 +2142,29 @@
       ],
       "prs": [
         {
+          "num": 1074,
+          "title": "Bump codecov/codecov-action from 6.0.1 to 7.2.0",
+          "updated": "2026-12-31T10:21:49Z"
+        },
+        {
           "num": 1073,
           "title": "halo2_gadgets: Add the Jubjub gadgets of the SaplingRecovery statement",
-          "updated": "2026-12-30T03:16:06Z"
+          "updated": "2026-12-31T03:42:24Z"
         },
         {
           "num": 1072,
           "title": "halo2_gadgets: Add the gadgets of the OrchardRecovery statement",
-          "updated": "2026-12-30T03:16:05Z"
+          "updated": "2026-12-31T03:42:24Z"
         },
         {
           "num": 1019,
           "title": "halo2_gadgets: Add complete-addition, BLAKE2b, BLAKE3 and limb-reduction gadgets",
-          "updated": "2026-12-29T02:10:15Z"
+          "updated": "2026-12-31T00:11:46Z"
         },
         {
           "num": 1039,
           "title": "Update Lean library for Ironwood recovery circuit",
-          "updated": "2026-12-29T02:05:14Z"
-        },
-        {
-          "num": 1038,
-          "title": "Add Hinoki verifier fingerprint capture and Lean fixture export",
-          "updated": "2026-12-29T01:46:39Z"
+          "updated": "2026-12-31T00:07:39Z"
         }
       ]
     },
@@ -2282,8 +2283,22 @@
       "forks": 85,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-23T17:33:08Z",
+      "updated": "2026-12-31T07:01:39Z",
       "issues": [
+        {
+          "num": 262,
+          "title": "builder: `Builder::value_balance` can panic, and a refused spend or output stays in the value balance",
+          "updated": "2026-12-31T07:01:19Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 260,
+          "title": "builder: Allow a transactional bundle with spends and no outputs",
+          "updated": "2026-12-31T04:50:27Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 256,
           "title": "pczt: Check every spend and output before `Bundle::create_proofs` creates any proof",
@@ -2330,26 +2345,19 @@
             "tests wanted",
             "to bellman repo"
           ]
-        },
-        {
-          "num": 84,
-          "title": "Ticket to keep track of Daira's review",
-          "updated": "2026-02-02T18:23:30Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 73,
-          "title": "Move hstar personalization to constants",
-          "updated": "2026-02-02T18:23:30Z",
-          "comments": 0,
-          "labels": [
-            "code improvement",
-            "to librustzcash repo"
-          ]
         }
       ],
       "prs": [
+        {
+          "num": 263,
+          "title": "builder: Keep the value balance unchanged when a spend or an output is refused",
+          "updated": "2026-12-31T07:01:56Z"
+        },
+        {
+          "num": 261,
+          "title": "builder: Allow a transactional bundle with spends and no outputs",
+          "updated": "2026-12-31T04:50:32Z"
+        },
         {
           "num": 204,
           "title": "Bundle & Output/Spend Encoding",
@@ -2364,16 +2372,6 @@
           "num": 231,
           "title": "Defer value commitment decompression inside an opt-in trusted scope",
           "updated": "2026-12-08T23:34:27Z"
-        },
-        {
-          "num": 229,
-          "title": "Parse Sapling proofs in parallel when a bundle has many of them",
-          "updated": "2026-12-08T20:23:53Z"
-        },
-        {
-          "num": 221,
-          "title": "ZIP 304: Message signing and verification for Sapling addresses",
-          "updated": "2026-10-13T09:41:15Z"
         }
       ]
     },
