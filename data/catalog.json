@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T13:00:51.563837+00:00",
+  "checked": "2027-01-01T22:22:54.688948+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -10,7 +10,7 @@
       "forks": 21,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2026-12-31T18:56:15Z",
+      "updated": "2027-01-01T21:15:07Z",
       "issues": [
         {
           "num": 555,
@@ -29,24 +29,9 @@
       ],
       "prs": [
         {
-          "num": 564,
-          "title": "feat(native): open a wallet whose server does not answer",
-          "updated": "2026-12-31T18:56:16Z"
-        },
-        {
-          "num": 563,
-          "title": "refactor(native): match the mobile ffi's send surface",
-          "updated": "2026-12-31T16:08:59Z"
-        },
-        {
-          "num": 562,
-          "title": "Reject native failures with the mobile binding's typed errors",
-          "updated": "2026-12-31T15:30:47Z"
-        },
-        {
-          "num": 561,
-          "title": "Align the native crate's internals with the mobile binding",
-          "updated": "2026-12-31T03:59:08Z"
+          "num": 567,
+          "title": "Offline mode; wallet settings change server in place",
+          "updated": "2027-01-01T21:19:43Z"
         },
         {
           "num": 538,
@@ -349,96 +334,96 @@
       "group": "Wallets",
       "owner": 16122764,
       "desc": "Rust-language assets for Zcash",
-      "stars": 420,
+      "stars": 421,
       "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2027-01-01T09:07:14Z",
+      "updated": "2027-01-01T22:19:34Z",
       "issues": [
         {
-          "num": 3911,
-          "title": "zcash_primitives: Let the caller of the transaction builder state the form of each shielded bundle",
-          "updated": "2027-01-01T09:05:43Z",
+          "num": 3933,
+          "title": "zcash_client_backend: Record the form of each shielded bundle in a transaction proposal",
+          "updated": "2027-01-01T20:59:05Z",
           "comments": 1,
           "labels": []
         },
         {
-          "num": 3918,
-          "title": "zcash_client_sqlite: `create_account` fails for a seed that has the zcashd legacy account (index 0x7FFFFFFF)",
-          "updated": "2027-01-01T05:15:43Z",
+          "num": 3932,
+          "title": "zcash_client_sqlite: List unspent notes without the reconstruction of each note",
+          "updated": "2027-01-01T20:57:03Z",
           "comments": 1,
           "labels": []
         },
         {
-          "num": 3916,
-          "title": "zcash_keys: The `zip48::AccountPubKey` equality fix from #3429 is not on `main`",
-          "updated": "2027-01-01T01:50:03Z",
-          "comments": 2,
+          "num": 3931,
+          "title": "zcash_client_backend: Add `WalletWrite::store_decrypted_txs` to store several transactions at once",
+          "updated": "2027-01-01T20:57:02Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3930,
+          "title": "zcash_client_sqlite: The wallet derives the same address again for each received note",
+          "updated": "2027-01-01T20:57:01Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3929,
+          "title": "zcash_client_sqlite: Each scanned block reads the complete `transactions` table",
+          "updated": "2027-01-01T20:57:00Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3928,
+          "title": "zcash_client_sqlite: The data of a spend without change is never requested if the wallet scans the spend first",
+          "updated": "2027-01-01T20:56:59Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3927,
+          "title": "zcash_client_sqlite: the result of a ZeWIF import depends on transaction order and on earlier imports",
+          "updated": "2027-01-01T20:56:38Z",
+          "comments": 1,
           "labels": []
         },
         {
           "num": 3894,
           "title": "zcash_client_backend: Let a caller set the expiry height of the transactions built from a proposal",
-          "updated": "2026-12-31T21:43:50Z",
+          "updated": "2027-01-01T20:05:16Z",
           "comments": 1,
           "labels": [
             "filed using AI"
           ]
-        },
-        {
-          "num": 3902,
-          "title": "zcash_protocol: Add the closure state of each shielded value pool",
-          "updated": "2026-12-31T21:32:32Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3437,
-          "title": "Support NU9 Ironwood payments in wallet libraries",
-          "updated": "2026-12-31T17:09:31Z",
-          "comments": 2,
-          "labels": []
-        },
-        {
-          "num": 3909,
-          "title": "zcash_protocol: `testing::arb_protocol` never yields Ironwood",
-          "updated": "2026-12-31T10:42:36Z",
-          "comments": 2,
-          "labels": []
-        },
-        {
-          "num": 3910,
-          "title": "zcash_client_sqlite: a note that fails the confirmations rule counts toward the target of note selection",
-          "updated": "2026-12-31T03:16:23Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 1852,
-          "title": "zcash_client_backend: Add Near Intents 1Click API as a cryptex source",
-          "updated": "2027-01-01T12:12:07Z"
+          "num": 3925,
+          "title": "zcash_client_sqlite: Make a view-only account spending when an import has its key",
+          "updated": "2027-01-01T22:20:46Z"
         },
         {
-          "num": 3921,
-          "title": "zcash_client_backend: Give the Lean model the further attempt with the notes of one closing pool",
-          "updated": "2027-01-01T09:07:15Z"
+          "num": 3919,
+          "title": "zcash_client_sqlite: Create accounts beside the zcashd legacy account",
+          "updated": "2027-01-01T19:47:26Z"
         },
         {
-          "num": 3920,
-          "title": "zcash_client_backend: Give the Lean model the fee test for free inputs and the check of a request that pays nothing",
-          "updated": "2027-01-01T09:07:12Z"
-        },
-        {
-          "num": 3899,
-          "title": "zcash_client_backend: Add a design and a Lean model of wallet input selection",
-          "updated": "2027-01-01T09:06:46Z"
+          "num": 3926,
+          "title": "zcash_client_backend, zcash_client_sqlite: Read notes and witnesses at a past height through `InputSource`",
+          "updated": "2027-01-01T19:44:02Z"
         },
         {
           "num": 3912,
           "title": "zcash_primitives: Add builders that build the bundle forms their caller states",
-          "updated": "2027-01-01T09:05:42Z"
+          "updated": "2027-01-01T18:55:19Z"
+        },
+        {
+          "num": 1852,
+          "title": "zcash_client_backend: Add Near Intents 1Click API as a cryptex source",
+          "updated": "2027-01-01T12:12:07Z"
         }
       ]
     },
@@ -456,9 +441,11 @@
         {
           "num": 3499,
           "title": "ffi: gaps found comparing it with zingo-pc's native crate",
-          "updated": "2026-12-31T15:57:49Z",
+          "updated": "2027-01-01T16:46:37Z",
           "comments": 0,
-          "labels": []
+          "labels": [
+            "enhancement"
+          ]
         },
         {
           "num": 3251,
@@ -768,7 +755,7 @@
       "owner": 26173891,
       "desc": "Zcash - Financial Privacy in Rust 🦓",
       "stars": 651,
-      "forks": 308,
+      "forks": 309,
       "lang": "Rust",
       "license": "Apache-2.0",
       "updated": "2026-12-24T17:10:35Z",
@@ -1145,7 +1132,7 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2027-01-01T00:54:26Z",
+      "updated": "2027-01-01T17:34:40Z",
       "issues": [
         {
           "num": 568,
@@ -1268,8 +1255,53 @@
       "forks": 46,
       "lang": "Rust",
       "license": "Apache-2.0",
-      "updated": "2027-01-01T06:08:43Z",
+      "updated": "2027-01-01T22:05:44Z",
       "issues": [
+        {
+          "num": 225,
+          "title": "Track wire-format compatibility coverage after dependency updates",
+          "updated": "2027-01-01T21:34:41Z",
+          "comments": 2,
+          "labels": [
+            "filed using AI",
+            "tracking"
+          ]
+        },
+        {
+          "num": 329,
+          "title": "Show the total balance of each account in `wallet balance`",
+          "updated": "2027-01-01T21:00:07Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 325,
+          "title": "Remove the workarounds for repeated ZeWIF imports when librustzcash supports them",
+          "updated": "2027-01-01T18:53:51Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 324,
+          "title": "Spend coins at the standalone transparent addresses of a zcashd wallet",
+          "updated": "2027-01-01T18:53:50Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 322,
+          "title": "Import the spending keys of a ZeWIF file",
+          "updated": "2027-01-01T17:33:49Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 323,
+          "title": "Add a `wallet send-max` command",
+          "updated": "2027-01-01T17:33:15Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 300,
           "title": "list-unspent omits dust, unmined and immature outputs that send-manual can spend",
@@ -1283,75 +1315,33 @@
           "updated": "2026-12-22T13:30:38Z",
           "comments": 0,
           "labels": []
-        },
-        {
-          "num": 298,
-          "title": "Threshold wallets: write ZIP 48 Rev 1 Z48B/Z48P encodings for key batches and policies",
-          "updated": "2026-12-20T19:04:43Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 296,
-          "title": "Migrate Bonsai multisig policy exchange and acceptance to the ZIP 48 identifier and range encodings",
-          "updated": "2026-12-19T00:16:44Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 294,
-          "title": "Unable to scan QR for keystone pairing on Linux",
-          "updated": "2026-12-18T16:21:47Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 292,
-          "title": "The camera scan of a hardware signer is hard to make work on Linux",
-          "updated": "2026-12-18T14:46:37Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 281,
-          "title": "Wallet commands for post-quantum transparent funds",
-          "updated": "2026-12-17T21:37:32Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 277,
-          "title": "Upgrade to NU7",
-          "updated": "2026-11-19T11:31:34Z",
-          "comments": 4,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 321,
-          "title": "Import the spending keys of a ZeWIF file",
-          "updated": "2027-01-01T06:08:46Z"
-        },
-        {
-          "num": 302,
-          "title": "inspect: recognise Nano (XNO) addresses as a foreign token class",
-          "updated": "2026-12-25T01:34:03Z"
+          "num": 262,
+          "title": "Bump iso_currency from 0.5.3 to 0.7.1",
+          "updated": "2027-01-01T22:18:11Z"
         },
         {
           "num": 265,
           "title": "Bump ripemd from 0.1.3 to 0.2.0",
-          "updated": "2026-12-11T21:00:06Z"
+          "updated": "2027-01-01T22:06:53Z"
         },
         {
           "num": 264,
-          "title": "Bump bip0039 from 0.14.0 to 0.14.2",
-          "updated": "2026-12-11T21:00:05Z"
+          "title": "Bump bip0039 from 0.14.2 to 0.15.0",
+          "updated": "2027-01-01T22:06:52Z"
         },
         {
           "num": 263,
           "title": "Bump toml from 0.8.23 to 1.1.8+spec-1.1.0",
-          "updated": "2026-12-11T21:00:05Z"
+          "updated": "2027-01-01T22:02:18Z"
+        },
+        {
+          "num": 233,
+          "title": "Bump image from 0.25.9 to 0.25.10",
+          "updated": "2027-01-01T21:55:54Z"
         }
       ]
     },
@@ -1425,6 +1415,11 @@
       ],
       "prs": [
         {
+          "num": 173,
+          "title": "Add ZIP 316 viewing key vectors with PQ Items",
+          "updated": "2027-01-01T16:20:26Z"
+        },
+        {
           "num": 172,
           "title": "Add ZIP 48 Revision 1 vectors: keys, key batches, wallet policies and refused encodings",
           "updated": "2026-12-31T20:07:36Z"
@@ -1443,11 +1438,6 @@
           "num": 165,
           "title": "Add ZIP 273 and ZIP 274 test vectors for a Bonsai spend",
           "updated": "2026-12-25T01:38:29Z"
-        },
-        {
-          "num": 168,
-          "title": "Check ZIP 333 keys against Bonsai in CI",
-          "updated": "2026-12-14T17:49:55Z"
         }
       ]
     },
@@ -1598,8 +1588,8 @@
       "group": "Tools",
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
-      "stars": 120,
-      "forks": 428,
+      "stars": 124,
+      "forks": 430,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-30T07:16:35Z",
@@ -1607,7 +1597,7 @@
         {
           "num": 3152,
           "title": "Chain freshness dashboard",
-          "updated": "2026-12-31T15:42:56Z",
+          "updated": "2027-01-01T16:01:38Z",
           "comments": 0,
           "labels": [
             "chain-freshness"
@@ -1655,29 +1645,29 @@
       ],
       "prs": [
         {
-          "num": 2936,
-          "title": "Thus Spoke Zakura local guide: update to v0.6.0 (NU8, --detach) and fix the mining and NU7 sections",
-          "updated": "2027-01-01T01:06:46Z"
-        },
-        {
           "num": 2946,
           "title": "Add a zecstack guide (Zcash Labs' Helm chart for ztreamer, Zakura and Wallet PIR) and link it from Lightwallet Nodes and Zcash Labs",
-          "updated": "2027-01-01T01:05:59Z"
+          "updated": "2027-01-01T21:25:46Z"
         },
         {
-          "num": 3290,
-          "title": "Crosslink Feature Net guide: update the steps to version 23 (RPC password, slash rule, seed folder, mining switch)",
-          "updated": "2027-01-01T00:24:49Z"
+          "num": 3208,
+          "title": "Zakura Node: NU8 (1.10.0+) and 1.11.0 end of support",
+          "updated": "2027-01-01T21:22:37Z"
         },
         {
-          "num": 3280,
-          "title": "Zaino, RPC and NixOS pages: say which pinned versions predate NU8",
-          "updated": "2026-12-31T15:59:36Z"
+          "num": 3299,
+          "title": "Docs/frost advisory migration",
+          "updated": "2027-01-01T19:56:03Z"
         },
         {
-          "num": 3197,
-          "title": "Node guides: Zebra 8.0.1 for NU8, Zallet beta.6 setup on the Pi 4, binstall signature check",
-          "updated": "2026-12-31T15:59:03Z"
+          "num": 3298,
+          "title": "Add Zcash Ecosystem Digest for January 2, 2027",
+          "updated": "2027-01-01T15:45:02Z"
+        },
+        {
+          "num": 3016,
+          "title": "feat(wallets): Add Zcash Names wallet features",
+          "updated": "2027-01-01T13:51:41Z"
         }
       ]
     },
@@ -1974,7 +1964,7 @@
       "group": "Research",
       "owner": 16122764,
       "desc": "Implementation of the Zcash Orchard Protocol",
-      "stars": 80,
+      "stars": 81,
       "forks": 94,
       "lang": "Rust",
       "license": "NOASSERTION",
@@ -2291,7 +2281,7 @@
         {
           "num": 260,
           "title": "builder: Allow a transactional bundle with spends and no outputs",
-          "updated": "2027-01-01T03:05:30Z",
+          "updated": "2027-01-01T17:10:05Z",
           "comments": 1,
           "labels": []
         },
@@ -2354,7 +2344,7 @@
         {
           "num": 261,
           "title": "builder: Allow a transactional bundle with spends and no outputs",
-          "updated": "2027-01-01T03:05:29Z"
+          "updated": "2027-01-01T17:10:06Z"
         },
         {
           "num": 263,

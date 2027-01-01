@@ -1,46 +1,46 @@
 {
-  "checked": "2027-01-01T13:00:55.147211+00:00",
+  "checked": "2027-01-01T22:22:58.036805+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
-        "sha": "39b06e5e86f3efb60701a01acc233a3fb6829ad1",
-        "title": "Merge pull request #560 from zingolabs/fix/swap-retry-countdown",
-        "date": "2026-12-30T18:39:48Z"
+        "sha": "2f4a61a27c1f5f8e7a50e0e2ffe85ce915fcf220",
+        "title": "Merge pull request #566 from zingolabs/feat/change-server",
+        "date": "2027-01-01T19:07:37Z"
       },
       {
-        "sha": "db993c96844865d74757b9ed518565797f26795e",
-        "title": "Show the seconds left before Try again takes another quote",
-        "date": "2026-12-30T17:55:20Z"
+        "sha": "32bd1d895dfe2c6cbb77ba9af166a1ba970ffa68",
+        "title": "feat: change server without reopening the wallet",
+        "date": "2027-01-01T18:53:36Z"
       },
       {
-        "sha": "ed227fec06a6fb043e65c1876a071557f555f9eb",
-        "title": "fix: new release 3.1.3 (213)",
-        "date": "2026-12-30T04:47:43Z"
+        "sha": "c6ec06a2013bd8cad109e2417f8a43df75e1943f",
+        "title": "Merge pull request #561 from zingolabs/refactor/native-ffi-parity",
+        "date": "2027-01-01T18:32:14Z"
       },
       {
-        "sha": "e78260e9b081215919c6bd415d9b2e38bb4efadc",
-        "title": "Merge pull request #559 from zingolabs/fix/swap-try-again",
-        "date": "2026-12-30T00:53:50Z"
+        "sha": "5643c1665ecf49d38be69bc02cc9681f8915b47f",
+        "title": "Merge pull request #565 from zingolabs/chore/drop-autoprefixer",
+        "date": "2027-01-01T18:31:47Z"
       },
       {
-        "sha": "eeebc1e61d2081747219cbb84423b398889e80f2",
-        "title": "Let Try again take clicks again after a quote with no route",
-        "date": "2026-12-29T23:39:25Z"
+        "sha": "2b742d06d094949fd3b89652fbd897bb8a497c41",
+        "title": "Merge pull request #562 from zingolabs/refactor/native-typed-errors",
+        "date": "2027-01-01T16:43:46Z"
       },
       {
-        "sha": "5806d415adef399eb8d96e77a1f8bd29bb41a262",
-        "title": "Merge pull request #558 from zingolabs/fix/stale-wallet-fetches",
-        "date": "2026-12-29T04:18:26Z"
+        "sha": "11c87f9fbefc9a483b5154eb9e998932ab1b36a9",
+        "title": "Merge pull request #563 from zingolabs/refactor/native-surface-parity",
+        "date": "2027-01-01T16:43:42Z"
       },
       {
-        "sha": "5f3ad9c5dc74251ee8c8bd7d15fdb5930c48f6f8",
-        "title": "Never store an empty list as a wallet's seen transfers",
-        "date": "2026-12-29T04:12:16Z"
+        "sha": "7a568e7a9ac669f999c05ce67c9d8ea985d7de7d",
+        "title": "Merge pull request #564 from zingolabs/feat/tolerant-open",
+        "date": "2027-01-01T16:43:37Z"
       },
       {
-        "sha": "e7573b1d96949a72f2aebeb2b6ad80d46cd803d6",
-        "title": "Drop wallet reads that answer after the wallet changed",
-        "date": "2026-12-29T03:53:19Z"
+        "sha": "0bfc1505c83f6932f5c8fd62df8be35206a0ffb5",
+        "title": "chore(build): turn Autoprefixer off",
+        "date": "2026-12-31T19:03:35Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -171,6 +171,26 @@
     ],
     "zcash/librustzcash": [
       {
+        "sha": "163213a731e168281ed6c67667c3fccbe9560221",
+        "title": "Merge pull request #3924 from zcash/zewif-repeated-import",
+        "date": "2027-01-01T22:19:31Z"
+      },
+      {
+        "sha": "51456e6865c2d266e1d97c6a3c064e32eddd0717",
+        "title": "zcash_client_sqlite: Test which shielded payments expose transparent addresses",
+        "date": "2027-01-01T20:47:10Z"
+      },
+      {
+        "sha": "948b8e231db88d71e41681e892cf8cb88525bf39",
+        "title": "zcash_client_sqlite: Expose the addresses below one that a known payment reveals",
+        "date": "2027-01-01T20:36:10Z"
+      },
+      {
+        "sha": "2ebe3e7ea5e5491cb7ba0911f22be2c4a0b505fe",
+        "title": "zcash_client_sqlite: Accept a ZeWIF document whose accounts the wallet has",
+        "date": "2027-01-01T17:43:47Z"
+      },
+      {
         "sha": "0e9b034b9101d54e2d14eaa7fc1bad70c031b0fd",
         "title": "Merge pull request #3783 from zcash/pq-policy-accounts",
         "date": "2027-01-01T03:39:58Z"
@@ -189,26 +209,6 @@
         "sha": "abecc36356d05ebac5b3dc1e031d75e7d3cf7205",
         "title": "zcash_client_sqlite: Store one PQ receiver in its own function",
         "date": "2027-01-01T02:28:27Z"
-      },
-      {
-        "sha": "5b01d384c83447717553c1f21e0cf464369ee42f",
-        "title": "zcash_keys: Add the first range of addresses of a ZIP 48 policy",
-        "date": "2027-01-01T02:28:27Z"
-      },
-      {
-        "sha": "bef5de79a8e3c3669d42bda3ae2e7d88180c7428",
-        "title": "zcash_keys: Add the receiver of a ZIP 48 policy child",
-        "date": "2027-01-01T02:28:27Z"
-      },
-      {
-        "sha": "756bafa70392a26479c97a12e52653507aca3e9a",
-        "title": "Merge pull request #3914 from zcash/release/zcash_client_sqlite-0.25.0-pre.0",
-        "date": "2026-12-31T16:34:37Z"
-      },
-      {
-        "sha": "2596e7210eb2f01c7261758fe161750c6459076b",
-        "title": "Release zcash_client_sqlite version 0.25.0-pre.0",
-        "date": "2026-12-31T15:42:27Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -549,44 +549,44 @@
     ],
     "zcash/zcash-devtool": [
       {
-        "sha": "00ad050cdc7543bd4b51a9fd432ec7bdc8863a91",
-        "title": "Merge pull request #320 from nuttycom/cargo_update",
-        "date": "2027-01-01T05:13:19Z"
+        "sha": "f39684ca01318a9c321a148b4086e21963787e08",
+        "title": "Merge pull request #235 from zcash/dependabot/cargo/bech32-0.12.0",
+        "date": "2027-01-01T22:05:43Z"
       },
       {
-        "sha": "068dab41145017099796a7d91b136b41abbbbf7c",
-        "title": "Run cargo update",
-        "date": "2027-01-01T04:59:33Z"
+        "sha": "78c8b485ec0020d76d6ba1f8ef44ce093d2acb8f",
+        "title": "Merge pull request #334 from zcash/qr-scan-feature",
+        "date": "2027-01-01T22:02:10Z"
       },
       {
-        "sha": "2b5b88238db7a4fdeb5cbbf5ee6f21e8e515666d",
-        "title": "Merge pull request #297 from zcash/pq-policy-wallet-accounts",
-        "date": "2027-01-01T04:58:29Z"
+        "sha": "502ec3e217a46eb10e0c17b68a811bf19f198a24",
+        "title": "Bump bech32 from 0.11.1 to 0.12.0",
+        "date": "2027-01-01T21:57:10Z"
       },
       {
-        "sha": "33f4ad1c20773057f7a8c26666c82a8ea7a343ff",
-        "title": "Merge pull request #288 from ChinmayGopal931/feat/pq-payment-ux",
-        "date": "2027-01-01T04:20:47Z"
+        "sha": "411a94952ed17ad02b95e5a1c798e45388258028",
+        "title": "Merge pull request #332 from zcash/sapling-extsk-from-qr",
+        "date": "2027-01-01T21:46:59Z"
       },
       {
-        "sha": "1e23c439a0dfddc685798735245a5bde23656764",
-        "title": "Merge pull request #271 from sankalp771/walkthrough-memos",
-        "date": "2027-01-01T04:11:57Z"
+        "sha": "d3a19cc16f12535aedd91e33b7ee47ba11966df7",
+        "title": "Test and lint with all features in CI, on Linux and macOS",
+        "date": "2027-01-01T21:34:29Z"
       },
       {
-        "sha": "a22bb656648e810b8486fd78bfd2a8e09bd2b21a",
-        "title": "Show the addresses of a policy account in `wallet list-addresses`",
-        "date": "2027-01-01T04:05:41Z"
+        "sha": "29757900acf877724f18da1e113413274730fc1c",
+        "title": "Rename the `pczt-qr` feature to `qr-scan`",
+        "date": "2027-01-01T21:22:41Z"
       },
       {
-        "sha": "d5816f59ef3167c3a0cd1fbfd0734a6bacb1f875",
-        "title": "Find transparent coins in every build, and never default to a policy account",
-        "date": "2027-01-01T04:05:41Z"
+        "sha": "6bd9a66c91f4bbdda3fdadfb4e389e6332008048",
+        "title": "Move the QR code scan out of the `pczt` commands",
+        "date": "2027-01-01T21:22:29Z"
       },
       {
-        "sha": "8df38e97a1da51fc6c92d13cdfc941bebf5bee69",
-        "title": "Explain PQ-only refusals and show the version of proposals",
-        "date": "2027-01-01T04:02:17Z"
+        "sha": "af7c493bea101f22101256281202451f866f530e",
+        "title": "Read a Sapling spending key from a QR code with a camera",
+        "date": "2027-01-01T21:15:48Z"
       }
     ],
     "zcash/zcash-test-vectors": [
