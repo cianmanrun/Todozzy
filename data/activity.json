@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T22:00:18.159308+00:00",
+  "checked": "2027-01-01T13:00:55.147211+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
@@ -171,6 +171,36 @@
     ],
     "zcash/librustzcash": [
       {
+        "sha": "0e9b034b9101d54e2d14eaa7fc1bad70c031b0fd",
+        "title": "Merge pull request #3783 from zcash/pq-policy-accounts",
+        "date": "2027-01-01T03:39:58Z"
+      },
+      {
+        "sha": "4d8daa7dff02b1e98fe66116e41ed3424a1806d8",
+        "title": "zcash_client_sqlite: Refuse a stored policy whose cosigners are in another order",
+        "date": "2027-01-01T02:56:11Z"
+      },
+      {
+        "sha": "2fb27fa9ebf943bfe7119df958f5a0aa775bda0b",
+        "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy as a wallet account",
+        "date": "2027-01-01T02:28:27Z"
+      },
+      {
+        "sha": "abecc36356d05ebac5b3dc1e031d75e7d3cf7205",
+        "title": "zcash_client_sqlite: Store one PQ receiver in its own function",
+        "date": "2027-01-01T02:28:27Z"
+      },
+      {
+        "sha": "5b01d384c83447717553c1f21e0cf464369ee42f",
+        "title": "zcash_keys: Add the first range of addresses of a ZIP 48 policy",
+        "date": "2027-01-01T02:28:27Z"
+      },
+      {
+        "sha": "bef5de79a8e3c3669d42bda3ae2e7d88180c7428",
+        "title": "zcash_keys: Add the receiver of a ZIP 48 policy child",
+        "date": "2027-01-01T02:28:27Z"
+      },
+      {
         "sha": "756bafa70392a26479c97a12e52653507aca3e9a",
         "title": "Merge pull request #3914 from zcash/release/zcash_client_sqlite-0.25.0-pre.0",
         "date": "2026-12-31T16:34:37Z"
@@ -179,36 +209,6 @@
         "sha": "2596e7210eb2f01c7261758fe161750c6459076b",
         "title": "Release zcash_client_sqlite version 0.25.0-pre.0",
         "date": "2026-12-31T15:42:27Z"
-      },
-      {
-        "sha": "1f62a33735d90806bd5b1d514d819f55993c7bcc",
-        "title": "Release zcash_pool_migration version 0.4.0-pre.0",
-        "date": "2026-12-31T15:42:13Z"
-      },
-      {
-        "sha": "c9001a8581bf8beb24406188539ec6021791aed7",
-        "title": "Release zcash_client_backend version 0.27.0-pre.0",
-        "date": "2026-12-31T15:41:58Z"
-      },
-      {
-        "sha": "3af57cf0ade9669251019f29ea9f150fc3b453c4",
-        "title": "Release pczt version 0.12.0-pre.0",
-        "date": "2026-12-31T15:41:39Z"
-      },
-      {
-        "sha": "6f6aaf51606a80fdda9362be15fd6adccd37973c",
-        "title": "Release zcash_keys version 0.19.0-pre.0",
-        "date": "2026-12-31T15:41:18Z"
-      },
-      {
-        "sha": "0adbc0ce8ca6e34387fa3a655594985f48fd32cd",
-        "title": "Release zcash_primitives version 0.33.0-pre.0",
-        "date": "2026-12-31T15:40:57Z"
-      },
-      {
-        "sha": "77d200b3e4e4350e69b5cbf0d9c60fdc1036d4c3",
-        "title": "Release zcash_transparent version 0.13.2",
-        "date": "2026-12-31T15:40:35Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -549,44 +549,44 @@
     ],
     "zcash/zcash-devtool": [
       {
-        "sha": "234c968626397d12e3aa98712d459aa830292b7a",
-        "title": "Merge pull request #306 from zcash/check-wallet-migrations",
-        "date": "2026-12-30T22:14:53Z"
+        "sha": "00ad050cdc7543bd4b51a9fd432ec7bdc8863a91",
+        "title": "Merge pull request #320 from nuttycom/cargo_update",
+        "date": "2027-01-01T05:13:19Z"
       },
       {
-        "sha": "02d2a892310194fee1fc4285bf27bcd484d95316",
-        "title": "Merge pull request #307 from zcash/update-librustzcash",
-        "date": "2026-12-30T20:37:28Z"
+        "sha": "068dab41145017099796a7d91b136b41abbbbf7c",
+        "title": "Run cargo update",
+        "date": "2027-01-01T04:59:33Z"
       },
       {
-        "sha": "24175d66bd55db98e8522d94571d71418d1f357c",
-        "title": "Refuse a wallet database that lacks a migration",
-        "date": "2026-12-30T19:32:33Z"
+        "sha": "2b5b88238db7a4fdeb5cbbf5ee6f21e8e515666d",
+        "title": "Merge pull request #297 from zcash/pq-policy-wallet-accounts",
+        "date": "2027-01-01T04:58:29Z"
       },
       {
-        "sha": "782877e716987af81d2d0a2d4dce8e079d6061f3",
-        "title": "Build against the `main` branch of librustzcash",
-        "date": "2026-12-30T19:32:17Z"
+        "sha": "33f4ad1c20773057f7a8c26666c82a8ea7a343ff",
+        "title": "Merge pull request #288 from ChinmayGopal931/feat/pq-payment-ux",
+        "date": "2027-01-01T04:20:47Z"
       },
       {
-        "sha": "893474a63ff70faa60d9f4073fdcc22546a84226",
-        "title": "Merge pull request #290 from zcash/pq-multisig-keystone",
-        "date": "2026-12-30T04:16:05Z"
+        "sha": "1e23c439a0dfddc685798735245a5bde23656764",
+        "title": "Merge pull request #271 from sankalp771/walkthrough-memos",
+        "date": "2027-01-01T04:11:57Z"
       },
       {
-        "sha": "a587b4b38e4418e4ce8b9d8fad0c5d305ba67360",
-        "title": "Run the Bonsai regtests and threshold wallet tutorial with Zinder",
-        "date": "2026-12-28T23:10:10Z"
+        "sha": "a22bb656648e810b8486fd78bfd2a8e09bd2b21a",
+        "title": "Show the addresses of a policy account in `wallet list-addresses`",
+        "date": "2027-01-01T04:05:41Z"
       },
       {
-        "sha": "aef9cfe911ced7e6642c638de85839d3b0dde254",
-        "title": "Allow Testnet viewing keys in keystone read-accounts",
-        "date": "2026-12-28T23:09:50Z"
+        "sha": "d5816f59ef3167c3a0cd1fbfd0734a6bacb1f875",
+        "title": "Find transparent coins in every build, and never default to a policy account",
+        "date": "2027-01-01T04:05:41Z"
       },
       {
-        "sha": "626baa5e7d27291c2c252629941f8ba01bc28a19",
-        "title": "bonsai_local_chain: clear lightwalletd's log and cache at start",
-        "date": "2026-12-28T23:09:49Z"
+        "sha": "8df38e97a1da51fc6c92d13cdfc941bebf5bee69",
+        "title": "Explain PQ-only refusals and show the version of proposals",
+        "date": "2027-01-01T04:02:17Z"
       }
     ],
     "zcash/zcash-test-vectors": [
