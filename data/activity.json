@@ -1,46 +1,46 @@
 {
-  "checked": "2027-01-01T22:22:58.036805+00:00",
+  "checked": "2027-01-02T11:39:35.030323+00:00",
   "repos": {
     "zingolabs/zingo-pc": [
       {
-        "sha": "2f4a61a27c1f5f8e7a50e0e2ffe85ce915fcf220",
-        "title": "Merge pull request #566 from zingolabs/feat/change-server",
-        "date": "2027-01-01T19:07:37Z"
+        "sha": "488ec34a5a01ec827d1af4dc2f4eb7e84dd91283",
+        "title": "Merge pull request #568 from zingolabs/feat/probe-server",
+        "date": "2027-01-02T05:26:59Z"
       },
       {
-        "sha": "32bd1d895dfe2c6cbb77ba9af166a1ba970ffa68",
-        "title": "feat: change server without reopening the wallet",
-        "date": "2027-01-01T18:53:36Z"
+        "sha": "f3553c223f5a9b80e417447697971f8dc083aaad",
+        "title": "feat(native): probe_server, the ffi's wallet-less server check",
+        "date": "2027-01-02T00:52:04Z"
       },
       {
-        "sha": "c6ec06a2013bd8cad109e2417f8a43df75e1943f",
-        "title": "Merge pull request #561 from zingolabs/refactor/native-ffi-parity",
-        "date": "2027-01-01T18:32:14Z"
+        "sha": "18dc091b6ea86ecf606d91e0c7d7aa54492525ca",
+        "title": "Merge pull request #567 from zingolabs/feat/ffi-leftovers",
+        "date": "2027-01-02T00:41:36Z"
       },
       {
-        "sha": "5643c1665ecf49d38be69bc02cc9681f8915b47f",
-        "title": "Merge pull request #565 from zingolabs/chore/drop-autoprefixer",
-        "date": "2027-01-01T18:31:47Z"
+        "sha": "ec232c1fe9079c3341e038d66893cdec3a67646e",
+        "title": "test: uris suite survives the missing wallet file again",
+        "date": "2027-01-01T23:08:19Z"
       },
       {
-        "sha": "2b742d06d094949fd3b89652fbd897bb8a497c41",
-        "title": "Merge pull request #562 from zingolabs/refactor/native-typed-errors",
-        "date": "2027-01-01T16:43:46Z"
+        "sha": "15d2cbda18d09c3224e8327dffa27b296ceffaa6",
+        "title": "fix: Offline loose ends",
+        "date": "2027-01-01T21:15:06Z"
       },
       {
-        "sha": "11c87f9fbefc9a483b5154eb9e998932ab1b36a9",
-        "title": "Merge pull request #563 from zingolabs/refactor/native-surface-parity",
-        "date": "2027-01-01T16:43:42Z"
+        "sha": "82b28a5a82a7c5291156fd3d4a4c3230b449dae2",
+        "title": "fix: saving the wallet settings keeps the seed backup mark",
+        "date": "2027-01-01T20:40:54Z"
       },
       {
-        "sha": "7a568e7a9ac669f999c05ce67c9d8ea985d7de7d",
-        "title": "Merge pull request #564 from zingolabs/feat/tolerant-open",
-        "date": "2027-01-01T16:43:37Z"
+        "sha": "c614293d38396b40c2533cd05f6d9b2814596fa7",
+        "title": "fix: leaving Offline on a network with no default server stays in the Server panel",
+        "date": "2027-01-01T20:29:06Z"
       },
       {
-        "sha": "0bfc1505c83f6932f5c8fd62df8be35206a0ffb5",
-        "title": "chore(build): turn Autoprefixer off",
-        "date": "2026-12-31T19:03:35Z"
+        "sha": "93072a1f9c063c060c9f07a5bc90618e8520d150",
+        "title": "feat: Offline mode, a wallet that connects to no server",
+        "date": "2027-01-01T20:08:23Z"
       }
     ],
     "zcash/zcash-android-wallet-sdk": [
@@ -171,6 +171,16 @@
     ],
     "zcash/librustzcash": [
       {
+        "sha": "9925ec9cae8e8ec5f32b5a9d437dc9da891a8806",
+        "title": "Merge pull request #3917 from zcash/merge/maint-zcash_transparent-0.11.x",
+        "date": "2027-01-01T23:09:13Z"
+      },
+      {
+        "sha": "72e285f839b1d93944e15099fc52720688360fde",
+        "title": "Merge pull request #3919 from zcash/create-account-zcashd-legacy-index",
+        "date": "2027-01-01T22:41:20Z"
+      },
+      {
         "sha": "163213a731e168281ed6c67667c3fccbe9560221",
         "title": "Merge pull request #3924 from zcash/zewif-repeated-import",
         "date": "2027-01-01T22:19:31Z"
@@ -191,24 +201,14 @@
         "date": "2027-01-01T17:43:47Z"
       },
       {
-        "sha": "0e9b034b9101d54e2d14eaa7fc1bad70c031b0fd",
-        "title": "Merge pull request #3783 from zcash/pq-policy-accounts",
-        "date": "2027-01-01T03:39:58Z"
+        "sha": "29bacca01fb3fa6720b4a083b877e1e918605066",
+        "title": "zcash_client_sqlite: Create accounts beside the zcashd legacy account",
+        "date": "2027-01-01T05:01:50Z"
       },
       {
-        "sha": "4d8daa7dff02b1e98fe66116e41ed3424a1806d8",
-        "title": "zcash_client_sqlite: Refuse a stored policy whose cosigners are in another order",
-        "date": "2027-01-01T02:56:11Z"
-      },
-      {
-        "sha": "2fb27fa9ebf943bfe7119df958f5a0aa775bda0b",
-        "title": "zcash_client_backend, zcash_client_sqlite: Store a ZIP 48 Revision 1 policy as a wallet account",
-        "date": "2027-01-01T02:28:27Z"
-      },
-      {
-        "sha": "abecc36356d05ebac5b3dc1e031d75e7d3cf7205",
-        "title": "zcash_client_sqlite: Store one PQ receiver in its own function",
-        "date": "2027-01-01T02:28:27Z"
+        "sha": "f96531cacbff58c4ac5614b6a2eff112178f1870",
+        "title": "zcash_client_backend: Exclude the zcashd legacy index from `create_account`",
+        "date": "2027-01-01T05:01:50Z"
       }
     ],
     "zingolabs/zingolib": [
@@ -549,9 +549,19 @@
     ],
     "zcash/zcash-devtool": [
       {
+        "sha": "0b447bc33187a77f548742d6c604a75305a413af",
+        "title": "Merge pull request #262 from zcash/dependabot/cargo/iso_currency-0.7.1",
+        "date": "2027-01-01T22:35:59Z"
+      },
+      {
         "sha": "f39684ca01318a9c321a148b4086e21963787e08",
         "title": "Merge pull request #235 from zcash/dependabot/cargo/bech32-0.12.0",
         "date": "2027-01-01T22:05:43Z"
+      },
+      {
+        "sha": "2372d0a2e80b1794ee8629f9938d1bf1aa33047b",
+        "title": "Bump iso_currency from 0.5.3 to 0.7.1",
+        "date": "2027-01-01T22:03:10Z"
       },
       {
         "sha": "78c8b485ec0020d76d6ba1f8ef44ce093d2acb8f",
@@ -577,16 +587,6 @@
         "sha": "29757900acf877724f18da1e113413274730fc1c",
         "title": "Rename the `pczt-qr` feature to `qr-scan`",
         "date": "2027-01-01T21:22:41Z"
-      },
-      {
-        "sha": "6bd9a66c91f4bbdda3fdadfb4e389e6332008048",
-        "title": "Move the QR code scan out of the `pczt` commands",
-        "date": "2027-01-01T21:22:29Z"
-      },
-      {
-        "sha": "af7c493bea101f22101256281202451f866f530e",
-        "title": "Read a Sapling spending key from a QR code with a camera",
-        "date": "2027-01-01T21:15:48Z"
       }
     ],
     "zcash/zcash-test-vectors": [

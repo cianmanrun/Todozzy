@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T22:22:54.688948+00:00",
+  "checked": "2027-01-02T11:39:31.616059+00:00",
   "projects": [
     {
       "name": "zingolabs/zingo-pc",
@@ -7,10 +7,10 @@
       "owner": 70598323,
       "desc": "A desktop Zingo",
       "stars": 17,
-      "forks": 21,
+      "forks": 22,
       "lang": "TypeScript",
       "license": "MIT",
-      "updated": "2027-01-01T21:15:07Z",
+      "updated": "2027-01-02T05:27:03Z",
       "issues": [
         {
           "num": 555,
@@ -29,9 +29,9 @@
       ],
       "prs": [
         {
-          "num": 567,
-          "title": "Offline mode; wallet settings change server in place",
-          "updated": "2027-01-01T21:19:43Z"
+          "num": 569,
+          "title": "feat(servers): add rpc.fastz.cash and testnet.fastz.cash to the server list",
+          "updated": "2027-01-02T08:51:45Z"
         },
         {
           "num": 538,
@@ -338,12 +338,26 @@
       "forks": 412,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2027-01-01T22:19:34Z",
+      "updated": "2027-01-02T05:24:13Z",
       "issues": [
+        {
+          "num": 3922,
+          "title": "zcash_client_sqlite: a view-only account stays view-only after a ZeWIF import with its spending key",
+          "updated": "2027-01-02T03:38:09Z",
+          "comments": 1,
+          "labels": []
+        },
+        {
+          "num": 3937,
+          "title": "zcash_client_backend: A TEX payment after a non-TEX payment fails with `PaymentPoolsMismatch`",
+          "updated": "2027-01-02T02:44:31Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 3933,
           "title": "zcash_client_backend: Record the form of each shielded bundle in a transaction proposal",
-          "updated": "2027-01-01T20:59:05Z",
+          "updated": "2027-01-01T23:31:45Z",
           "comments": 1,
           "labels": []
         },
@@ -381,49 +395,33 @@
           "updated": "2027-01-01T20:56:59Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 3927,
-          "title": "zcash_client_sqlite: the result of a ZeWIF import depends on transaction order and on earlier imports",
-          "updated": "2027-01-01T20:56:38Z",
-          "comments": 1,
-          "labels": []
-        },
-        {
-          "num": 3894,
-          "title": "zcash_client_backend: Let a caller set the expiry height of the transactions built from a proposal",
-          "updated": "2027-01-01T20:05:16Z",
-          "comments": 1,
-          "labels": [
-            "filed using AI"
-          ]
         }
       ],
       "prs": [
         {
+          "num": 3938,
+          "title": "zcash_keys: Ignore unencoded parent_fingerprint in ExternalIvk PartialEq",
+          "updated": "2027-01-02T07:24:30Z"
+        },
+        {
+          "num": 3058,
+          "title": "Replace stored account spend authority with a caller-supplied SpendAuthority",
+          "updated": "2027-01-02T05:24:15Z"
+        },
+        {
           "num": 3925,
           "title": "zcash_client_sqlite: Make a view-only account spending when an import has its key",
-          "updated": "2027-01-01T22:20:46Z"
+          "updated": "2027-01-02T03:38:08Z"
         },
         {
-          "num": 3919,
-          "title": "zcash_client_sqlite: Create accounts beside the zcashd legacy account",
-          "updated": "2027-01-01T19:47:26Z"
+          "num": 3713,
+          "title": "zcash_keys: Preserve source ZIP 316 revision when re-encoding unified containers",
+          "updated": "2027-01-02T03:35:30Z"
         },
         {
-          "num": 3926,
-          "title": "zcash_client_backend, zcash_client_sqlite: Read notes and witnesses at a past height through `InputSource`",
-          "updated": "2027-01-01T19:44:02Z"
-        },
-        {
-          "num": 3912,
-          "title": "zcash_primitives: Add builders that build the bundle forms their caller states",
-          "updated": "2027-01-01T18:55:19Z"
-        },
-        {
-          "num": 1852,
-          "title": "zcash_client_backend: Add Near Intents 1Click API as a cryptex source",
-          "updated": "2027-01-01T12:12:07Z"
+          "num": 3795,
+          "title": "zcash_client_sqlite: Check WIF spending keys of uncompressed ZeWIF transparent entries",
+          "updated": "2027-01-02T03:23:48Z"
         }
       ]
     },
@@ -436,12 +434,12 @@
       "forks": 63,
       "lang": "Rust",
       "license": "MIT",
-      "updated": "2027-01-01T08:57:52Z",
+      "updated": "2027-01-02T08:52:43Z",
       "issues": [
         {
           "num": 3499,
           "title": "ffi: gaps found comparing it with zingo-pc's native crate",
-          "updated": "2027-01-01T16:46:37Z",
+          "updated": "2027-01-01T23:08:29Z",
           "comments": 0,
           "labels": [
             "enhancement"
@@ -761,6 +759,16 @@
       "updated": "2026-12-24T17:10:35Z",
       "issues": [
         {
+          "num": 10636,
+          "title": "main branch CI failed: push in Integration Tests on GCP",
+          "updated": "2027-01-02T10:11:17Z",
+          "comments": 162,
+          "labels": [
+            "external-contribution",
+            "ci-fail/main"
+          ]
+        },
+        {
           "num": 8328,
           "title": "Restore arti support and create a tutorial",
           "updated": "2027-01-01T03:38:33Z",
@@ -819,20 +827,13 @@
           "labels": [
             "ci-fail/advisory"
           ]
-        },
-        {
-          "num": 12543,
-          "title": "Give the metrics and tracing HTTP listeners a connection limit and a header read timeout",
-          "updated": "2026-12-26T14:52:22Z",
-          "comments": 1,
-          "labels": []
         }
       ],
       "prs": [
         {
           "num": 12891,
           "title": "chore(chain): update checkpoints",
-          "updated": "2027-01-01T05:47:18Z"
+          "updated": "2027-01-02T05:47:13Z"
         },
         {
           "num": 12678,
@@ -1132,12 +1133,23 @@
       "forks": 23,
       "lang": "Rust",
       "license": null,
-      "updated": "2027-01-01T17:34:40Z",
+      "updated": "2027-01-01T22:49:51Z",
       "issues": [
         {
-          "num": 568,
-          "title": "Wallet: a second Unstake, Withdraw or Retarget click replaces the first one if it hasn't been sent yet, without an error",
-          "updated": "2026-12-31T09:23:26Z",
+          "num": 524,
+          "title": "Tenderlink/BFT: Start proposal timeout only after it becomes locally possible to create a valid proposal, if this does not violate any invariants of Tendermint",
+          "updated": "2027-01-02T03:00:57Z",
+          "comments": 3,
+          "labels": [
+            "area: BFT",
+            "bot-prio:medium",
+            "BFT stall"
+          ]
+        },
+        {
+          "num": 569,
+          "title": "The built-in server closes the wallet's connection while the wallet hashes; a send right after that can be dropped as \"Rejected by the node\"",
+          "updated": "2027-01-02T02:11:34Z",
           "comments": 1,
           "labels": [
             "area: Wallet",
@@ -1147,11 +1159,21 @@
         {
           "num": 567,
           "title": "Wallet hashes its whole note tree again each time new blocks arrive: slow restore after a restart, sends and stakes take minutes",
-          "updated": "2026-12-31T06:15:55Z",
-          "comments": 1,
+          "updated": "2027-01-02T00:50:28Z",
+          "comments": 3,
           "labels": [
             "area: Wallet",
             "bot-prio:high"
+          ]
+        },
+        {
+          "num": 568,
+          "title": "Wallet: a second Unstake, Withdraw or Retarget click replaces the first one if it hasn't been sent yet, without an error",
+          "updated": "2026-12-31T09:23:26Z",
+          "comments": 1,
+          "labels": [
+            "area: Wallet",
+            "bot-prio:medium"
           ]
         },
         {
@@ -1195,27 +1217,6 @@
             "bot-prio:high",
             "BFT stall"
           ]
-        },
-        {
-          "num": 524,
-          "title": "Tenderlink/BFT: Start proposal timeout only after it becomes locally possible to create a valid proposal, if this does not violate any invariants of Tendermint",
-          "updated": "2026-12-29T22:36:30Z",
-          "comments": 2,
-          "labels": [
-            "area: BFT",
-            "bot-prio:medium",
-            "BFT stall"
-          ]
-        },
-        {
-          "num": 563,
-          "title": "Adapt Merge Notes expiry to the number of blocks produced during preparation",
-          "updated": "2026-12-27T14:25:29Z",
-          "comments": 1,
-          "labels": [
-            "area: Wallet",
-            "bot-prio:low"
-          ]
         }
       ],
       "prs": [
@@ -1255,8 +1256,15 @@
       "forks": 46,
       "lang": "Rust",
       "license": "Apache-2.0",
-      "updated": "2027-01-01T22:05:44Z",
+      "updated": "2027-01-02T03:43:10Z",
       "issues": [
+        {
+          "num": 335,
+          "title": "`wallet sync` hangs, and ignores Ctrl-C, if the server does not respond",
+          "updated": "2027-01-01T22:42:43Z",
+          "comments": 1,
+          "labels": []
+        },
         {
           "num": 225,
           "title": "Track wire-format compatibility coverage after dependency updates",
@@ -1308,20 +1316,23 @@
           "updated": "2026-12-22T17:33:43Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 104,
-          "title": "Add commands to spend P2SH multisig funds",
-          "updated": "2026-12-22T13:30:38Z",
-          "comments": 0,
-          "labels": []
         }
       ],
       "prs": [
         {
-          "num": 262,
-          "title": "Bump iso_currency from 0.5.3 to 0.7.1",
-          "updated": "2027-01-01T22:18:11Z"
+          "num": 330,
+          "title": "Show the total balance of each account in `wallet balance`",
+          "updated": "2027-01-02T03:43:11Z"
+        },
+        {
+          "num": 327,
+          "title": "Spend coins at the standalone transparent addresses of a zcashd wallet",
+          "updated": "2027-01-02T03:42:02Z"
+        },
+        {
+          "num": 336,
+          "title": "Stop `wallet sync` on Ctrl-C, and limit the wait for a server that does not reply",
+          "updated": "2027-01-01T22:42:48Z"
         },
         {
           "num": 265,
@@ -1332,16 +1343,6 @@
           "num": 264,
           "title": "Bump bip0039 from 0.14.2 to 0.15.0",
           "updated": "2027-01-01T22:06:52Z"
-        },
-        {
-          "num": 263,
-          "title": "Bump toml from 0.8.23 to 1.1.8+spec-1.1.0",
-          "updated": "2027-01-01T22:02:18Z"
-        },
-        {
-          "num": 233,
-          "title": "Bump image from 0.25.9 to 0.25.10",
-          "updated": "2027-01-01T21:55:54Z"
         }
       ]
     },
@@ -1589,7 +1590,7 @@
       "owner": 108132802,
       "desc": "A decentralized education hub for Zcash.",
       "stars": 124,
-      "forks": 430,
+      "forks": 431,
       "lang": "Rust",
       "license": "CC-BY-SA-4.0",
       "updated": "2026-12-30T07:16:35Z",
@@ -1632,42 +1633,33 @@
           "updated": "2026-12-28T15:47:42Z",
           "comments": 1,
           "labels": []
-        },
-        {
-          "num": 1923,
-          "title": "🔗 Link health dashboard",
-          "updated": "2026-12-28T14:41:39Z",
-          "comments": 6,
-          "labels": [
-            "link-health"
-          ]
         }
       ],
       "prs": [
         {
-          "num": 2946,
-          "title": "Add a zecstack guide (Zcash Labs' Helm chart for ztreamer, Zakura and Wallet PIR) and link it from Lightwallet Nodes and Zcash Labs",
-          "updated": "2027-01-01T21:25:46Z"
+          "num": 3301,
+          "title": "Add Stablecoins, Bitcoin and Zcash, Explained Simply",
+          "updated": "2027-01-02T10:34:53Z"
         },
         {
-          "num": 3208,
-          "title": "Zakura Node: NU8 (1.10.0+) and 1.11.0 end of support",
-          "updated": "2027-01-01T21:22:37Z"
+          "num": 3304,
+          "title": "Standardize Zero Knowledge vs Decoy based Systems",
+          "updated": "2027-01-02T10:13:29Z"
         },
         {
-          "num": 3299,
-          "title": "Docs/frost advisory migration",
-          "updated": "2027-01-01T19:56:03Z"
+          "num": 3303,
+          "title": "Standardize Using ZEC, privately",
+          "updated": "2027-01-02T10:12:59Z"
         },
         {
-          "num": 3298,
-          "title": "Add Zcash Ecosystem Digest for January 2, 2027",
-          "updated": "2027-01-01T15:45:02Z"
+          "num": 3302,
+          "title": "fix(links): replace unavailable mainnet.zcashexplorer.app links",
+          "updated": "2027-01-02T09:41:33Z"
         },
         {
-          "num": 3016,
-          "title": "feat(wallets): Add Zcash Names wallet features",
-          "updated": "2027-01-01T13:51:41Z"
+          "num": 3300,
+          "title": "Update the fastz.cash entry on the light wallet nodes page",
+          "updated": "2027-01-02T08:36:43Z"
         }
       ]
     },
@@ -2070,7 +2062,7 @@
       "forks": 627,
       "lang": "Rust",
       "license": "NOASSERTION",
-      "updated": "2026-12-31T10:21:54Z",
+      "updated": "2027-01-02T07:23:00Z",
       "issues": [
         {
           "num": 1022,
@@ -2135,29 +2127,29 @@
       ],
       "prs": [
         {
-          "num": 1074,
-          "title": "Bump codecov/codecov-action from 6.0.1 to 7.2.0",
-          "updated": "2026-12-31T10:21:49Z"
-        },
-        {
-          "num": 1073,
-          "title": "halo2_gadgets: Add the Jubjub gadgets of the SaplingRecovery statement",
-          "updated": "2026-12-31T03:42:24Z"
-        },
-        {
-          "num": 1072,
-          "title": "halo2_gadgets: Add the gadgets of the OrchardRecovery statement",
-          "updated": "2026-12-31T03:42:24Z"
+          "num": 1039,
+          "title": "Update Lean library for Ironwood recovery circuit",
+          "updated": "2027-01-02T07:23:01Z"
         },
         {
           "num": 1019,
           "title": "halo2_gadgets: Add complete-addition, BLAKE2b, BLAKE3 and limb-reduction gadgets",
-          "updated": "2026-12-31T00:11:46Z"
+          "updated": "2027-01-02T07:22:44Z"
         },
         {
-          "num": 1039,
-          "title": "Update Lean library for Ironwood recovery circuit",
-          "updated": "2026-12-31T00:07:39Z"
+          "num": 1072,
+          "title": "halo2_gadgets: Add the gadgets of the OrchardRecovery statement",
+          "updated": "2027-01-02T07:21:28Z"
+        },
+        {
+          "num": 1073,
+          "title": "halo2_gadgets: Add the Jubjub gadgets of the SaplingRecovery statement",
+          "updated": "2027-01-02T07:21:27Z"
+        },
+        {
+          "num": 1038,
+          "title": "Add Hinoki verifier fingerprint capture and Lean fixture export",
+          "updated": "2027-01-02T07:21:27Z"
         }
       ]
     },
